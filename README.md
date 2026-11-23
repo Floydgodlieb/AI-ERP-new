@@ -60,7 +60,7 @@ The demo company (De Zevende Boon Koffiebranders B.V., 12 months of fictional da
 
 - **In the app:** Instellingen > Opnieuw beginnen > "Demo opnieuw laden" (about 12 seconds). This replaces whatever is in the database.
 - **From PowerShell** (stop the app first): `npm run seed`, see below.
-- **The exact demo database as it was**, including the documents read into the inbox, is saved in `data\demo-backup`. To put it back, stop the app and run:
+- **A saved copy of a demo database**, if you made one in `data\demo-backup` (the `data` folder is never part of the repository, so a fresh clone has none). To put it back, stop the app and run:
 
 ```powershell
 Remove-Item data\helder.db*, data\uploads -Recurse -ErrorAction SilentlyContinue
