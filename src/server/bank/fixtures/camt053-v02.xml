@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-made demo statement (fictional), written from memory of camt.053.001.02: not a real bank export. -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.02">
+  <BkToCstmrStmt>
+    <GrpHdr><MsgId>DEMO-20260731-1</MsgId><CreDtTm>2026-07-31T23:10:00</CreDtTm></GrpHdr>
+    <Stmt>
+      <Id>DEMO-STMT-0731</Id>
+      <CreDtTm>2026-07-31T23:10:00</CreDtTm>
+      <Acct><Id><IBAN>NL12BANK0123456789</IBAN></Id><Ccy>EUR</Ccy></Acct>
+      <Bal><Tp><CdOrPrtry><Cd>OPBD</Cd></CdOrPrtry></Tp><Amt Ccy="EUR">5000.00</Amt><CdtDbtInd>CRDT</CdtDbtInd><Dt><Dt>2026-07-28</Dt></Dt></Bal>
+      <!-- 1: money in from a customer, invoice number in the free text -->
+      <Ntry>
+        <Amt Ccy="EUR">739.80</Amt>
+        <CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-07-30</Dt></BookgDt>
+        <ValDt><Dt>2026-07-30</Dt></ValDt>
+        <AcctSvcrRef>DEMO0730000001</AcctSvcrRef>
+        <NtryDtls><TxDtls>
+          <Refs><EndToEndId>NOTPROVIDED</EndToEndId></Refs>
+          <RltdPties>
+            <Dbtr><Nm>Café De Gouden Lepel</Nm></Dbtr>
+            <DbtrAcct><Id><IBAN>NL04BANK0417164300</IBAN></Id></DbtrAcct>
+            <Cdtr><Nm>Noordkade Koffie B.V.</Nm></Cdtr>
+            <CdtrAcct><Id><IBAN>NL12BANK0123456789</IBAN></Id></CdtrAcct>
+          </RltdPties>
+          <RmtInf><Ustrd>Factuur 2026-0002</Ustrd><Ustrd>bedankt</Ustrd></RmtInf>
+        </TxDtls></NtryDtls>
+      </Ntry>
+      <!-- 2: money out to a supplier, structured creditor reference -->
+      <Ntry>
+        <Amt Ccy="EUR">1526.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-07-28</Dt></BookgDt>
+        <AcctSvcrRef>DEMO0728000002</AcctSvcrRef>
+        <NtryDtls><TxDtls>
+          <Refs><EndToEndId>INK-2026-0001</EndToEndId></Refs>
+          <RltdPties>
+            <Dbtr><Nm>Noordkade Koffie B.V.</Nm></Dbtr>
+            <DbtrAcct><Id><IBAN>NL12BANK0123456789</IBAN></Id></DbtrAcct>
+            <Cdtr><Nm>Branderij Van Dijk B.V.</Nm></Cdtr>
+            <CdtrAcct><Id><IBAN>NL94BANK0502030405</IBAN></Id></CdtrAcct>
+          </RltdPties>
+          <RmtInf><Strd><CdtrRefInf><Tp><CdOrPrtry><Cd>SCOR</Cd></CdOrPrtry></Tp><Ref>VD-1001</Ref></CdtrRefInf></Strd></RmtInf>
+        </TxDtls></NtryDtls>
+      </Ntry>
+      <!-- 3: a batch of two payments booked as one amount -->
+      <Ntry>
+        <Amt Ccy="EUR">350.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-07-29</Dt></BookgDt>
+        <AcctSvcrRef>DEMO0729000003</AcctSvcrRef>
+        <NtryDtls>
+          <Btch><NbOfTxs>2</NbOfTxs></Btch>
+          <TxDtls>
+            <Refs><EndToEndId>BATCH-A</EndToEndId></Refs>
+            <AmtDtls><TxAmt><Amt Ccy="EUR">120.99</Amt></TxAmt></AmtDtls>
+            <RltdPties><Cdtr><Nm>Branderij Van Dijk B.V.</Nm></Cdtr><CdtrAcct><Id><IBAN>NL94BANK0502030405</IBAN></Id></CdtrAcct></RltdPties>
+            <RmtInf><Ustrd>VD-1002</Ustrd></RmtInf>
+          </TxDtls>
+          <TxDtls>
+            <Refs><EndToEndId>BATCH-B</EndToEndId></Refs>
+            <AmtDtls><TxAmt><Amt Ccy="EUR">229.01</Amt></TxAmt></AmtDtls>
+            <RltdPties><Cdtr><Nm>Jansen &amp; Zn. Verpakkingen</Nm></Cdtr><CdtrAcct><Id><IBAN>NL42BANK0700100200</IBAN></Id></CdtrAcct></RltdPties>
+            <RmtInf><Ustrd>Dozen juli</Ustrd></RmtInf>
+          </TxDtls>
+        </NtryDtls>
+      </Ntry>
+      <!-- 4: not booked yet: must be skipped -->
+      <Ntry>
+        <Amt Ccy="EUR">50.00</Amt>
+        <CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts>PDNG</Sts>
+        <BookgDt><Dt>2026-07-31</Dt></BookgDt>
+        <AcctSvcrRef>DEMO0731000004</AcctSvcrRef>
+      </Ntry>
+      <!-- 5: bank costs: no counterparty, only the bank's own text -->
+      <Ntry>
+        <Amt Ccy="EUR">9.95</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts>BOOK</Sts>
+        <BookgDt><Dt>2026-07-31</Dt></BookgDt>
+        <AcctSvcrRef>DEMO0731000005</AcctSvcrRef>
+        <AddtlNtryInf>Kosten zakelijk betaalpakket juli</AddtlNtryInf>
+      </Ntry>
+    </Stmt>
+  </BkToCstmrStmt>
+</Document>

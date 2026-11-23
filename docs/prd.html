@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRD — Helder docs</title>
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('helder.docs.theme');if(t)d.dataset.theme=t}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!window.Helder)d.classList.remove('motion')},2500)}})();</script>
+<style>
+/* PRD page only. Every class is prefixed prd- so it cannot collide with a visual module. */
+main { padding-bottom: 56px; }
+.prd-note { max-width: 76ch; margin-top: 20px; color: var(--text-secondary); font-size: 0.95rem; }
+.prd-h3 { margin: clamp(32px, 4.5vw, 52px) 0 10px; font-size: 1.3rem; }
+.prd-lead { max-width: 76ch; color: var(--text-secondary); margin-bottom: 18px; }
+.prd-gap { margin-top: clamp(20px, 3vw, 32px); }
+.prd-k { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); margin-right: 6px; }
+.card ul { margin: 10px 0 0; padding-left: 1.1em; color: var(--text-secondary); font-size: 0.93rem; }
+.card p.prd-ans { color: var(--text-primary); }
+.card p.prd-why { font-size: 0.88rem; }
+.prd-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 6px; }
+.prd-card-head h3 { margin: 0; }
+.prd-jump { margin-bottom: 4px; }
+.prd-later { border-style: dashed; }
+.prd-live .seg { flex-wrap: wrap; }
+.prd-live .seg button { min-height: 40px; }
+
+/* status of the build, and any three-up of plain cards */
+.prd-cols { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.prd-cols.wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+
+/* rows that are a table on a wide screen and a stack on a phone */
+.prd-rows { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--border); }
+.prd-rows > li { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--border); display: grid; gap: 4px 28px; grid-template-columns: minmax(0, 1fr); }
+.prd-rows > li:last-child { border-bottom: 0; padding-bottom: 0; }
+.prd-rows p { margin: 0; font-size: 0.94rem; }
+.prd-rows p + p { color: var(--text-secondary); }
+.prd-id { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--text-muted); margin-right: 8px; }
+@media (min-width: 900px) {
+  .prd-rows.c3 > li { grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(190px, 2.6fr); }
+  .prd-rows.c2 > li { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
+}
+.prd-outcome { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(16px, 2vw, 24px); margin-top: 20px; }
+.prd-outcome > h3 { font-size: 1.25rem; }
+.prd-outcome > h3 + p { color: var(--text-secondary); margin: 6px 0 0; max-width: 76ch; }
+.prd-try { margin-top: 16px; }
+
+/* 1. fields typed: unit squares */
+.prd-fields-top { display: grid; gap: 14px 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); align-items: end; margin-bottom: 16px; }
+.prd-fields-top .stat { padding: 12px 14px; }
+.prd-sq-hand { fill: var(--series-2); }
+.prd-sq-read { fill: var(--surface-1); stroke: var(--series-1); stroke-width: 1.5; }
+.prd-sq-ok { fill: var(--series-1); }
+.prd-legend { margin-top: 12px; }
+.prd-legend i.hollow { background: var(--surface-1); outline: 1.5px solid var(--series-1); outline-offset: -1.5px; }
+.prd-legend i.round { border-radius: 50%; }
+
+/* 2. benchmark patterns: one row per pattern, one dot per startup */
+.prd-pats { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.prd-pats > li { margin: 0; padding: 12px 16px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.prd-pats > li > p { margin: 6px 0 0; font-size: 0.94rem; color: var(--text-secondary); }
+.prd-pats.is-live > li { padding: 0; }
+.prd-pat-btn { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px 18px; align-items: center; min-height: 48px; padding: 10px 14px; border: 0; border-radius: var(--radius-sm); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.prd-pat-btn:hover { background: var(--surface-2); }
+.prd-pat-name { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.prd-pat-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding-left: 26px; }
+@media (min-width: 860px) {
+  .prd-pat-btn { grid-template-columns: minmax(0, 1fr) auto; }
+  .prd-pat-meta { padding-left: 0; flex-wrap: nowrap; }
+  .prd-pat-meta .tag { min-width: 9.5em; justify-content: center; }
+}
+.prd-dots { display: inline-flex; gap: 3px; flex: none; }
+.prd-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--surface-3); }
+.prd-dots i.on { background: var(--series-1); }
+.prd-pat-n { font-size: 0.82rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 4.6em; }
+.prd-pat-body { padding: 0 14px 14px 40px; }
+.prd-pat-body p { margin: 0 0 8px; font-size: 0.94rem; color: var(--text-secondary); }
+.prd-pat-body p:last-child { margin-bottom: 0; }
+.prd-chev { flex: none; width: 8px; height: 8px; margin: 0 4px 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 0.2s; }
+[aria-expanded="true"] .prd-chev { transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .prd-chev { transition: none; } }
+
+/* 3. one day: four moments, each a short vertical swimlane */
+.prd-day-wrap { container-type: inline-size; }
+.prd-day-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 8px; }
+.prd-day-status { margin: 0 0 16px; min-height: 1.5em; font-size: 0.9rem; color: var(--text-secondary); max-width: 90ch; }
+.prd-day { display: grid; gap: 24px 28px; grid-template-columns: minmax(0, 1fr); }
+@container (min-width: 640px) { .prd-day { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 1240px) { .prd-day { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.prd-moment h4 { margin-bottom: 12px; font-size: 1rem; }
+.prd-moment ol { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.prd-moment li { margin: 0; font-size: 0.92rem; color: var(--text-secondary); transition: opacity 0.25s; }
+.prd-moment li strong { display: block; color: var(--text-primary); font-size: 0.96rem; }
+.prd-lane { display: inline-flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 650; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); }
+.prd-lane::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--series-1); }
+[data-lane="you"] .prd-lane::before { background: var(--series-2); }
+[data-lane="books"] .prd-lane::before { background: var(--series-3); }
+.prd-day.is-live ol { padding-left: 72px; }
+.prd-day.is-live .prd-lane::before { display: none; }
+.prd-day svg.prd-rails { position: absolute; left: 0; top: 0; width: 64px; height: 100%; overflow: visible; }
+.prd-rail { stroke: var(--grid); stroke-width: 2; }
+.prd-link { fill: none; stroke: var(--axis); stroke-width: 1.5; }
+.prd-node { fill: var(--series-1); stroke: var(--surface-1); stroke-width: 2; transition: opacity 0.25s; }
+.prd-node[data-lane="you"] { fill: var(--series-2); }
+.prd-node[data-lane="books"] { fill: var(--series-3); }
+.prd-moment li.is-dim, .prd-node.is-dim { opacity: 0.28; }
+.prd-moment li.is-now strong { color: var(--accent-ink); }
+@media (prefers-reduced-motion: reduce) { .prd-moment li, .prd-node { transition: none; } }
+
+/* 5. scope map */
+.prd-scope-grid { display: grid; gap: 20px 36px; align-items: start; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) { .prd-scope-grid { grid-template-columns: minmax(320px, 440px) minmax(0, 1fr); } }
+/* the map stays in view beside a long list, but only where the whole map fits on the screen */
+@media (min-width: 1000px) and (min-height: 760px) { .prd-scope-side { position: sticky; top: calc(var(--topbar-h) + 16px); } }
+.prd-map .prd-row text { font-size: 13px; }
+.prd-scope-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 12px; }
+.prd-scope-head { margin: 0 0 10px; font-weight: 600; min-height: 1.6em; }
+.prd-stories { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.prd-stories li { margin: 0; display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 4px 12px; align-items: baseline; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-1); font-size: 0.93rem; color: var(--text-secondary); }
+.prd-stories li b { color: var(--text-primary); font-weight: 600; margin-right: 6px; }
+.prd-stories .tag { justify-content: center; }
+.prd-map svg { touch-action: pan-y; }
+.prd-map .prd-row { cursor: pointer; }
+.prd-map .prd-row-bg { fill: transparent; }
+.prd-map .prd-row:hover .prd-row-bg { fill: var(--surface-2); }
+.prd-map .prd-row.on .prd-row-bg { fill: var(--accent-wash); stroke: var(--accent); }
+.prd-map .prd-row.on text { fill: var(--text-primary); font-weight: 650; }
+.prd-map text.prd-col { font-weight: 600; fill: var(--text-secondary); }
+.prd-map .prd-dot { stroke-width: 1.5; transition: opacity 0.2s; }
+.prd-map .prd-dot.must { fill: var(--series-1); stroke: var(--series-1); }
+.prd-map .prd-dot.should { fill: var(--seq-lo); stroke: var(--series-1); }
+.prd-map .prd-dot.later { fill: var(--surface-1); stroke: var(--text-muted); stroke-dasharray: 2 2; }
+.prd-map .prd-dot.off { opacity: 0.18; }
+@media (prefers-reduced-motion: reduce) { .prd-map .prd-dot { transition: none; } }
+
+.foot { padding: 18px clamp(16px, 4vw, 56px) 36px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.85rem; }
+
+@media print {
+  /* paper has no filter: every story and every pattern is printed */
+  .prd-stories li[hidden] { display: grid !important; }
+  .prd-pat-body[hidden] { display: block !important; }
+  .prd-moment li.is-dim { opacity: 1; }
+}
+</style>
+</head>
+<body data-page="prd">
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Helder <small>docs</small></a>
+<nav class="nav" aria-label="Documents"><a href="index.html" data-nav="index">Overview</a><a href="prd.html" data-nav="prd">PRD</a><a href="architecture.html" data-nav="blueprint">Blueprint</a><a href="build-plan.html" data-nav="plan">Build plan</a></nav>
+<button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></header>
+
+<div class="doc"><nav class="toc" id="toc" aria-label="On this page"></nav><main>
+
+<!-- ============================================================ summary -->
+<section class="sec" id="summary" data-title="Summary">
+  <div class="sec-head">
+    <div class="eyebrow">PRD</div>
+    <h1>Product requirements</h1>
+    <p>A PRD (product requirements document) says who a product is for, what it must do and how we will know that it does. This one is for Helder: an ERP for Dutch small businesses in which AI on the owner's own computer prepares the bookkeeping and a person approves it. An ERP (enterprise resource planning) is one system for invoices, purchases, stock, bank and tax.</p>
+  </div>
+
+  <noscript>
+    <p class="callout warn"><strong>The diagrams and demos need JavaScript.</strong> With scripts off, every list on this page is still readable as text, but the charts and the three demos do not run.</p>
+  </noscript>
+
+  <div class="prd-cols reveal" data-stagger>
+    <div class="card">
+      <div class="prd-card-head"><h3>Built and tested</h3><span class="status good">745 tests pass</span></div>
+      <ul>
+        <li>The financial core: ledger, invoices and bills, stock, payments, bank matching, purchase orders, proposals, the tax return, reports and integrity checks.</li>
+        <li>The Dutch rules pack and e-invoicing.</li>
+        <li>The local AI engine: reading documents, reading invoices, understanding commands and picking cost categories, each with a fallback that needs no AI.</li>
+        <li>The forecast maths: cash, demand per product and unusual figures.</li>
+        <li>The frame of the screens: design system, charts and drill-down.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="prd-card-head"><h3>Being built now</h3><span class="status warn">In progress</span></div>
+      <ul>
+        <li>The API: the doors between the screens and the core.</li>
+        <li>Importing a bank file and matching its lines.</li>
+        <li>The document pipeline: from a dropped file to a proposal.</li>
+        <li>The insights and forecast services.</li>
+        <li>Twelve months of demo data for a fictional company.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="prd-card-head"><h3>Not started</h3><span class="status">Planned</span></div>
+      <ul>
+        <li>The twelve screens.</li>
+        <li>The final review, in which people who did not write the code try to break it.</li>
+        <li>The instructions for starting the product.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="prd-note reveal">Status on 16 November 2026. This page describes the product as designed and says where something exists only on paper. The demos run inside this page with made-up numbers; they are not the product. Every name, amount and document shown is fictional. The full task list is in the <a href="build-plan.html">build plan</a>; how the parts fit together is in the <a href="architecture.html">blueprint</a>.</p>
+</section>
+
+<!-- ============================================================ 1. problem -->
+<section class="sec" id="problem" data-title="1. The problem">
+  <div class="sec-head">
+    <div class="eyebrow">1 · The problem</div>
+    <h2>Bookkeeping software asks the owner to be a bookkeeper</h2>
+    <p>On 16 November 2026 we read the public reviews of seven packages that Dutch small businesses use: Exact, Odoo, NetSuite, Moneybird, AFAS, e-Boekhouden and SnelStart. Reviews are written by people who chose to write one. Read them as a list of complaints that keep coming back, not as a measure of how common each one is.</p>
+  </div>
+
+  <div class="grid reveal" data-stagger style="--min: 280px">
+    <div class="card">
+      <div class="card-num">PAIN 1</div>
+      <h3>Prices that creep, meters that run</h3>
+      <p>Exact reviewers report a rise of about 25% in April 2025 and 14% more at renewal in January 2026. Moneybird's smaller plans cap bank transactions at 20 or 50 a month.</p>
+      <p class="prd-ans"><span class="prd-k">Helder</span>One install with every module on. Local AI has no cost per document, so nothing is metered.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">PAIN 2</div>
+      <h3>Too many clicks, no overview</h3>
+      <p>An Exact reviewer in March 2026 wrote that it takes &ldquo;far too many clicks to reach basic functions&rdquo; and that there is no dashboard.</p>
+      <p class="prd-ans"><span class="prd-k">Helder</span>The first screen is the overview. Booking a bill is: drop the file, check the filled-in proposal, press Enter.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">PAIN 3</div>
+      <h3>Bank links that break</h3>
+      <p>Under the European bank rules (PSD2) a link between a bank and a bookkeeping package needs fresh consent every 180 days, so the feed can stop without warning. Reviewers of Exact, e-Boekhouden and SnelStart report links that stopped working.</p>
+      <p class="prd-ans"><span class="prd-k">Helder</span>Importing a bank file comes first. It needs no outside service, and importing the same file twice adds nothing.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">PAIN 4</div>
+      <h3>Recognition that gets it wrong</h3>
+      <p>SnelStart reviewers report scans that mix up the invoice number, date, amount and category. Moneybird reviewers report wrong bookings made by its AI.</p>
+      <p class="prd-ans"><span class="prd-k">Helder</span>The AI never books. It proposes, plain code checks the sums, and a person approves.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">PAIN 5</div>
+      <h3>VAT mistakes</h3>
+      <p>The common ones: using the payment date instead of the invoice date, booking in the wrong period, and leaving out foreign invoices. A return that has been filed cannot be edited. (VAT is called BTW in Dutch.)</p>
+      <p class="prd-ans"><span class="prd-k">Helder</span>No tax codes on screen, only situations such as &ldquo;21%&rdquo; or &ldquo;0%, within the EU&rdquo;. The return is computed from the bookings, and each box opens them.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">PAIN 6</div>
+      <h3>Your own data held back</h3>
+      <p>Exact reviewers report invoices that kept coming after they cancelled, and a blocked account. An Odoo reviewer reports a live database that was blocked during a dispute over a quote.</p>
+      <p class="prd-ans"><span class="prd-k">Helder</span>The books are one file on your own computer. Every table can be exported as a CSV file.</p>
+    </div>
+  </div>
+  <p class="prd-note reveal"><strong>What people like, and Helder must keep.</strong> The best-rated packages, e-Boekhouden (4.5 out of 5 from 2,072 reviews) and SnelStart (4.1 from 2,301), are praised for being easy to use and for a helpdesk that answers. Across the packages, people also value bank lines that match themselves and a VAT return that comes straight from the books. Helder has no helpdesk, so it has to explain itself: every figure and every proposal gets a &ldquo;why&rdquo;. Source for this section: <code>research/pains.md</code>, which links every review page.</p>
+
+  <figure class="fig prd-gap reveal" aria-labelledby="prd-fields-title">
+    <div class="fig-head">
+      <div>
+        <div class="fig-title" id="prd-fields-title">Booking one supplier bill: what the person has to do</div>
+        <div class="fig-sub">Move the slider. The top row grows with the bill; the bottom row does not.</div>
+      </div>
+      <span class="demo-badge">A count, not a stopwatch</span>
+    </div>
+    <div class="fig-body" data-mount="prd-fields">
+      <p>A supplier bill has four fields at the top (supplier, invoice number, invoice date, due date) and five per line (description, quantity, unit price, cost account, VAT rate). Typed by hand, a bill with three lines is 4 + 3 &times; 5 = 19 fields. With Helder the same 19 fields are read and checked for you, and you give one approval. A bill with ten lines is 54 fields by hand and still one approval with Helder.</p>
+    </div>
+    <figcaption class="fig-foot">Counted on the kind of bill used in the demo further down. Nobody was timed, so no minutes are claimed. When a check fails or a field was read wrong, the person still corrects that field by hand. Reading takes the local model 4 to 6 seconds on a computer with a graphics card and 63 to 78 seconds without one (measured once, on one machine, with the model llama3.1:8b).</figcaption>
+  </figure>
+
+  <h3 class="prd-h3">What &ldquo;AI-native&rdquo; means here</h3>
+  <p class="prd-lead">Many packages add a chat window to the software they already had. We call that bolted on: the work stays the same and the chatbot answers questions about it. AI-native means the product is designed around the AI doing the preparation: reading, filling in, matching and checking. To see what that looks like in practice we read every finance and supply-chain startup in the 2026 and 2027 groups of Y Combinator, an American programme that funds young companies.</p>
+
+  <div class="grid reveal" data-stagger style="--min: 170px">
+    <div class="stat"><div class="stat-label">Startups read</div><div class="stat-value" data-count="21">21</div><div class="stat-note">all 21 profiles; 14 of their own websites</div></div>
+    <div class="stat"><div class="stat-label">Show a confidence percentage</div><div class="stat-value" data-count="0">0</div><div class="stat-note">they show reasons and status instead</div></div>
+    <div class="stat"><div class="stat-label">Run the AI on the customer's computer</div><div class="stat-value" data-count="0">0</div><div class="stat-note">most run models in the cloud</div></div>
+    <div class="stat"><div class="stat-label">Built for the Netherlands</div><div class="stat-value" data-count="0">0</div><div class="stat-note">one is built for another EU country, Finland</div></div>
+  </div>
+
+  <div class="prd-cols wide prd-gap reveal">
+    <div class="card">
+      <h3>A chatbot bolted on</h3>
+      <p>What the research warns against.</p>
+      <ul>
+        <li>A chat box is the way in to the AI.</li>
+        <li>You still type the invoice; the assistant answers questions about it.</li>
+        <li>The model hands you an amount it worked out itself.</li>
+        <li>Trust rests on a confidence percentage.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>AI-native</h3>
+      <p>What the strongest of the 21 do.</p>
+      <ul>
+        <li>The work arrives prepared, as drafts, matches and short queues. Chat is a side panel.</li>
+        <li>The first screen lists only the exceptions and says how much was checked.</li>
+        <li>The model fills in a form; plain code computes and checks every amount.</li>
+        <li>Trust rests on reasons and on arithmetic you can see.</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure class="fig prd-gap reveal" aria-labelledby="prd-pats-title">
+    <div class="fig-head">
+      <div>
+        <div class="fig-title" id="prd-pats-title">Fourteen patterns from the 21 startups, and what Helder does with each</div>
+        <div class="fig-sub">One dot is one startup where the pattern was seen. Open a row to read the pattern and Helder's answer.</div>
+      </div>
+    </div>
+    <div class="fig-body">
+      <ul class="prd-pats" data-mount="prd-patterns" data-total="21">
+        <li data-seen="Whitespace, Sintropix, Billow" data-in="v1">
+          <strong>A Today panel that lists only exceptions</strong>
+          <p>The first screen does not list the work. It says how much was checked automatically and how little needs the owner, as counts that link to the right queue.</p>
+          <p><span class="prd-k">Helder</span>A &ldquo;Vandaag&rdquo; (today) card with one sentence such as &ldquo;412 lines checked, 7 need you&rdquo; and at most four counts. The counts on the home screen, on the menu and in the queues come from one query, so they cannot disagree (decision 1).</p>
+        </li>
+        <li data-seen="Definite, Luca IQ, Donkey, TrueMile, OpEra" data-in="v1">
+          <strong>The model proposes, plain code decides and computes</strong>
+          <p>The language model only fills in a structured proposal. Rules and ordinary arithmetic decide whether it may go ahead, and compute every amount.</p>
+          <p><span class="prd-k">Helder</span>This is principle 1. AI code can only write proposals. Totals and tax are recomputed in whole cents by the core. Built and tested.</p>
+        </li>
+        <li data-seen="Rex, Whitespace, SpaceFlow" data-in="later">
+          <strong>Autonomy that is earned step by step</strong>
+          <p>Nothing starts automatic. A narrow task may be promoted once it has been approved unchanged often enough, within limits the owner sets.</p>
+          <p><span class="prd-k">Helder</span>Nothing is automatic by default. One exception the owner can switch on: an exact bank match may be booked without asking. Earning more autonomy per customer or supplier is a later step (decision 4).</p>
+        </li>
+        <li data-seen="Whitespace, Tarifflo, Billow, Definite" data-in="v1">
+          <strong>Show the arithmetic and the reason, not a score</strong>
+          <p>None of the 21 shows a confidence percentage. They show the calculation in plain numbers and the reason for a match.</p>
+          <p><span class="prd-k">Helder</span>Short reasons on every proposal and three levels of certainty that follow from which checks passed, never from the model's opinion of itself. Every figure gets a &ldquo;Waarom?&rdquo; (why) with the formula filled in (decision 2).</p>
+        </li>
+        <li data-seen="Whitespace, Organizely, SpaceFlow" data-in="later">
+          <strong>Two options side by side, with their effect on cash</strong>
+          <p>A decision is shown as two concrete options with what each costs and ties up, instead of one number to accept.</p>
+          <p><span class="prd-k">Helder</span>Not in version 1. Reorder advice gives one quantity and shows how it was worked out.</p>
+        </li>
+        <li data-seen="Asakana, Whitespace, Rex, Billow" data-in="v1">
+          <strong>Corrections become knowledge you can read</strong>
+          <p>What the system has learned about a customer or product is kept as readable data and shown on that customer or product, not hidden inside a model.</p>
+          <p><span class="prd-k">Helder</span>A contact page shows &ldquo;Wat Helder weet&rdquo; (what Helder knows): the usual account and VAT situation, the typical amount, payment behaviour and known bank accounts. It comes from approved history, and the fallback without AI uses the same facts (decision 5).</p>
+        </li>
+        <li data-seen="Definite, Luca IQ, ClaimKit, Sintropix" data-in="v1">
+          <strong>Click through to the source; what is filed is sealed</strong>
+          <p>Every figure opens the exact records that produced it. A finished filing is stored with its inputs, so it can be shown again as it was.</p>
+          <p><span class="prd-k">Helder</span>Every figure opens its bookings and the document behind them (principle 4). Filing the VAT return stores a snapshot and locks the period. Built in the core; the screens are not built yet.</p>
+        </li>
+        <li data-seen="Definite, Rex, SpaceFlow, Asakana" data-in="v1">
+          <strong>A trace of who prepared and who approved</strong>
+          <p>Each entry records who prepared it and who approved it, so the owner can audit a log instead of watching the system work.</p>
+          <p><span class="prd-k">Helder</span>Every proposal stores which engine made it and the checks it passed or failed. A booking that came from a proposal is marked <code>ai_approved</code>, and every business action writes one line in the audit log.</p>
+        </li>
+        <li data-seen="Sintropix, Bear, ClaimKit" data-in="v1">
+          <strong>Tax as a live checklist with a deadline</strong>
+          <p>Tax work is shown as a tracker that fills itself in: tasks done, next deadline, status. The last step is always a person signing off.</p>
+          <p><span class="prd-k">Helder</span>The overview has a VAT card with the deadline, an estimate and a checklist computed from the books. Filing stays a human step (decisions 1 and 3).</p>
+        </li>
+        <li data-seen="Sintropix, OpEra, Bear" data-in="v1">
+          <strong>Named scenarios, plain levers and a test on your own past</strong>
+          <p>A forecast is a few named scenarios, each reduced to one number to decide on, and it earns trust by replaying itself on the customer's own history.</p>
+          <p><span class="prd-k">Helder</span>Scenarios &ldquo;Basis&rdquo;, &ldquo;Groei&rdquo; (growth) and &ldquo;Tegenwind&rdquo; (headwind) plus your own levers. Each shows how long the money lasts and the lowest balance with its date, a likely range, and how far off the method was on your own past (decision 8).</p>
+        </li>
+        <li data-seen="Asakana, Bear, Waybill, Whitespace, Luca IQ" data-in="v1">
+          <strong>Capture work where it arrives; the result is a draft</strong>
+          <p>A short message, a photo, a PDF or a parts list becomes a filled-in draft shown next to its source. Never a blank form.</p>
+          <p><span class="prd-k">Helder</span>A drop zone and a command bar on every screen. A PDF, the text of an e-mail, an e-invoice or a typed sentence becomes a filled-in draft next to its source; what is unknown is a list to pick from (decision 6). Photos and scanned pages cannot be read yet.</p>
+        </li>
+        <li data-seen="Billow, Sintropix, Waybill" data-in="v1">
+          <strong>Matching in bulk, with &ldquo;N of M matched&rdquo; on top</strong>
+          <p>Matching runs without being asked. The screen leads with how many lines matched and lists only the leftovers, each with the reason it failed.</p>
+          <p><span class="prd-k">Helder</span>After a bank file is imported the header reads &ldquo;N van M gematcht&rdquo; (N of M matched), and every leftover line carries a reason (decision 7).</p>
+        </li>
+        <li data-seen="Organizely, Whitespace, SpaceFlow, TrueMile, Tarifflo, Waybill" data-in="v1">
+          <strong>One-key approval that says what it will do</strong>
+          <p>Approving is one key or one word, and the button says exactly what will happen. Steps that commit the business, such as paying or filing, stay a separate human decision.</p>
+          <p><span class="prd-k">Helder</span>The approve button states its consequence, for example &ldquo;Boek &euro; 1.210,00 op 4400, btw &euro; 210,00&rdquo;. Posting an invoice, filing the VAT return and marking something as paid are always a person's own step (decision 3).</p>
+        </li>
+        <li data-seen="Organizely, Whitespace, Waybill, Ekho Labs, Peer" data-in="partly">
+          <strong>Stock risk as a date to act by</strong>
+          <p>Stock risk is shown as a date, and supplier figures such as delivery time are measured from history instead of taken on trust.</p>
+          <p><span class="prd-k">Helder</span>Stock risk is a date, &ldquo;Bestel uiterlijk&rdquo; (order by), and the advised quantity shows its arithmetic (decision 9). Scoring suppliers on their real delivery times is not in version 1.</p>
+        </li>
+      </ul>
+    </div>
+    <figcaption class="fig-foot">Source: <code>research/yc.md</code>. Everything was read from public profiles and marketing pages on 16 November 2026; no product was used. A dot means the research found the pattern at that startup. A startup without a dot may still do it.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================ 2. who -->
+<section class="sec" id="who" data-title="2. Who it is for">
+  <div class="sec-head">
+    <div class="eyebrow">2 · Who it is for</div>
+    <h2>An owner, not a bookkeeper</h2>
+    <p>Helder is for the owner of a small Dutch company: a B.V. (a private limited company) or a V.O.F. (a partnership of two or more people). They know their trade and their internet banking. They have little experience with business software and no wish to learn bookkeeping words. Two made-up owners keep the design honest.</p>
+  </div>
+
+  <div class="prd-cols wide reveal" data-stagger>
+    <div class="card">
+      <div class="prd-card-head"><h3>Sanne, owner of a coffee roastery</h3><span class="tag">B.V. · fictional</span></div>
+      <p>Roasts coffee and sells it to caf&eacute;s and lunchrooms. Four employees. Keeps stock of green coffee and packaging.</p>
+      <p><span class="prd-k">Her week today</span></p>
+      <ul>
+        <li>Monday: types last week's supplier bills into the bookkeeping package.</li>
+        <li>Wednesday: logs in to the bank and ticks off who has paid.</li>
+        <li>Friday: counts stock by hand to decide what to order.</li>
+        <li>Once a quarter: a tense evening before the VAT deadline.</li>
+      </ul>
+      <p class="prd-ans prd-gap"><span class="prd-k">She wants</span>To know on Monday morning whether she can pay the next shipment of beans and still hire a second roaster.</p>
+    </div>
+    <div class="card">
+      <div class="prd-card-head"><h3>Bram and Yusuf, bicycle repair shop</h3><span class="tag">V.O.F. · fictional</span></div>
+      <p>Two partners, no staff. Repairs carry 9% VAT and new bicycles 21%, so every invoice needs the right rate. Bram does the paperwork at the counter between jobs.</p>
+      <p><span class="prd-k">Their week today</span></p>
+      <ul>
+        <li>Receipts pile up in a drawer until the accountant asks for them.</li>
+        <li>Invoices for business customers are typed in a word processor.</li>
+        <li>Nobody knows how much VAT has to be set aside.</li>
+        <li>They take money out for themselves without knowing what is left.</li>
+      </ul>
+      <p class="prd-ans prd-gap"><span class="prd-k">They want</span>To drop a bill, press approve and get back to the workbench. (A photo of a paper receipt cannot be read yet; see <a href="#scope">Scope</a>.)</p>
+    </div>
+  </div>
+  <p class="prd-note reveal"><strong>What this means for the design.</strong> Sensible defaults, and questions only where something deviates. Pick from a list instead of typing. The owner's words, such as &ldquo;Nog te ontvangen&rdquo; (still to receive), instead of the accountant's &ldquo;debiteuren&rdquo;.</p>
+
+  <figure class="fig prd-gap reveal" aria-labelledby="prd-day-title">
+    <div class="fig-head">
+      <div>
+        <div class="fig-title" id="prd-day-title">One day of the owner, as designed</div>
+        <div class="fig-sub">Look at who does each step: Helder prepares, you decide, the books follow.</div>
+      </div>
+      <span class="demo-badge">Design, not yet built</span>
+    </div>
+    <div class="fig-body prd-day-wrap" data-mount="prd-day"
+      data-note-all="Fifteen steps in one day. Read each column from top to bottom."
+      data-note-you="Your part: 8 of the 15 steps. You type one sentence, drop one file and move one lever. The other five are a look or an approval."
+      data-note-helder="Helder's part: 4 of the 15 steps. Each one ends in a draft, a proposal or advice. None of them changes the books."
+      data-note-books="The books change in 3 of the 15 steps, and each of those follows a step of your own.">
+      <div class="prd-day">
+        <div class="prd-moment">
+          <h4>08:30 · Start of the day</h4>
+          <ol>
+            <li data-lane="helder"><span class="prd-lane">Helder prepares</span><strong>Work is waiting, prepared</strong>The documents dropped yesterday have been read and checked. A reminder is drafted for an invoice that is a week overdue. Nothing has been booked.</li>
+            <li data-lane="you"><span class="prd-lane">You decide</span><strong>Look at the overview</strong>One sentence says how much was checked and how little needs you. Below it: the bank balance, the runway (how long the money lasts), the VAT deadline and stock at risk.</li>
+            <li data-lane="you"><span class="prd-lane">You decide</span><strong>Approve the queue</strong>Each proposal shows its reasons and how certain Helder is. You approve the sure ones with Enter and correct one. The button says what it will book.</li>
+            <li data-lane="books"><span class="prd-lane">The books</span><strong>Entries are posted</strong>For every approval the core checks the content again and posts one balanced, numbered entry. Stock and the VAT return follow from it.</li>
+          </ol>
+        </div>
+        <div class="prd-moment">
+          <h4>11:00 · A customer calls</h4>
+          <ol>
+            <li data-lane="you"><span class="prd-lane">You decide</span><strong>Type the order</strong>You open the command bar with Ctrl+K and type: &ldquo;factureer Demo Caf&eacute; Zuid 24 x espresso 1 kg&rdquo;.</li>
+            <li data-lane="helder"><span class="prd-lane">Helder prepares</span><strong>A draft invoice appears</strong>The customer and the product are looked up; price and VAT rate are filled in. It is a draft. Nothing is posted.</li>
+            <li data-lane="you"><span class="prd-lane">You decide</span><strong>Post the invoice</strong>Posting commits you to the customer, so it is always your own click. No command and no automatic rule can do it for you.</li>
+            <li data-lane="books"><span class="prd-lane">The books</span><strong>Numbered and booked</strong>The invoice gets the next number without a gap. The sale is booked and 24 bags leave stock at their average cost.</li>
+          </ol>
+        </div>
+        <div class="prd-moment">
+          <h4>14:00 · The bank</h4>
+          <ol>
+            <li data-lane="you"><span class="prd-lane">You decide</span><strong>Drop the bank file</strong>You download today's statement from your bank and drag the file onto the Bank screen. Importing the same file twice adds nothing.</li>
+            <li data-lane="helder"><span class="prd-lane">Helder prepares</span><strong>Matches are proposed</strong>The header says how many lines were matched, for example &ldquo;38 of 41&rdquo;. Each of the three left over carries a reason.</li>
+            <li data-lane="you"><span class="prd-lane">You decide</span><strong>Approve the matches</strong>One click for each matched line. For a leftover you pick from a short list.</li>
+            <li data-lane="books"><span class="prd-lane">The books</span><strong>Paid and matched</strong>Each bank line is booked against its invoice, and the invoice shows as paid.</li>
+          </ol>
+        </div>
+        <div class="prd-moment">
+          <h4>16:30 · Looking ahead</h4>
+          <ol>
+            <li data-lane="helder"><span class="prd-lane">Helder prepares</span><strong>A date to order by</strong>Green coffee is going to run out. Helder shows &ldquo;Order by 24 Nov&rdquo; and how the quantity was worked out. This is plain arithmetic, not the language model.</li>
+            <li data-lane="you"><span class="prd-lane">You decide</span><strong>Approve the purchase order</strong>A purchase order books nothing. The books change when the supplier's bill is posted.</li>
+            <li data-lane="you"><span class="prd-lane">You decide</span><strong>Ask &ldquo;what if?&rdquo;</strong>On the Forecast screen you move a lever: hire one person from March. The chart and the runway redraw at once.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <figcaption class="fig-foot">A drawing of the design in <a href="ARCHITECTURE.md">ARCHITECTURE.md</a>, section 9. The screens are not built yet, so nobody has lived this day. Names, times and numbers are made up.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================ 3. principles -->
+<section class="sec" id="principles" data-title="3. Principles">
+  <div class="sec-head">
+    <div class="eyebrow">3 · Vision and principles</div>
+    <h2>The owner approves instead of types</h2>
+    <p>The vision: the owner approves instead of types, sees what is coming instead of looking back, and can check every number. Nothing leaves their computer. Seven principles follow from it. They are section 1 of the architecture contract; here they are in plain words, each with its reason.</p>
+  </div>
+  <div class="grid reveal" data-stagger style="--min: 280px">
+    <div class="card">
+      <div class="card-num">01</div>
+      <h3>AI proposes, the core disposes</h3>
+      <p>The AI can only write a proposal. A person approves it, and then ordinary code (the core) does the booking. No output of the AI becomes a number in the books unchecked.</p>
+      <p class="prd-why"><span class="prd-k">Why</span>A language model can misread or invent. In our own test it made up a company number that was not on the invoice.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">02</div>
+      <h3>The database refuses bad books</h3>
+      <p>Rules inside the database reject an entry whose two sides differ, a change to something already posted, a gap in the numbering, a payment larger than the invoice, and stock below zero.</p>
+      <p class="prd-why"><span class="prd-k">Why</span>A rule in the database holds for every way in: the screens, the AI, the demo data and any bug.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">03</div>
+      <h3>Whole numbers only</h3>
+      <p>Money is counted in whole cents, quantities in thousandths and rates in hundredths of a percent. Rounding happens once, always the same way.</p>
+      <p class="prd-why"><span class="prd-k">Why</span>The usual computer numbers cannot hold an amount like 0.10 exactly, and small errors add up over a year.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">04</div>
+      <h3>One ledger, everything derived</h3>
+      <p>The ledger is the book that holds every booking. Reports, key figures, the tax return, forecasts and AI answers are all computed from it. Every figure on screen opens the bookings and the document behind it.</p>
+      <p class="prd-why"><span class="prd-k">Why</span>Figures with one source cannot contradict each other, and every one of them can be checked.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">05</div>
+      <h3>100% local</h3>
+      <p>Nothing leaves the computer. The only program Helder talks to is Ollama, a program on the same machine that runs the language model. Every AI feature has a fallback without AI.</p>
+      <p class="prd-why"><span class="prd-k">Why</span>The books are private. And a product that needs no cloud cannot be cut off, metered or switched off by someone else.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">06</div>
+      <h3>Country rules live in a pack</h3>
+      <p>The core knows general ideas such as &ldquo;tax code&rdquo; and &ldquo;box on the return&rdquo;. Only the Dutch pack knows what BTW, KVK or box 1a mean.</p>
+      <p class="prd-why"><span class="prd-k">Why</span>A second country is then a new pack, not a rewrite. See <a href="#nl">section 6</a>.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">07</div>
+      <h3>Exceptions first</h3>
+      <p>The first screen says what needs attention and what is coming. Routine work arrives filled in, ready for one click. Lists to pick from, sensible defaults, no jargon, in Dutch and English.</p>
+      <p class="prd-why"><span class="prd-k">Why</span>The owner has little time and little software experience. See <a href="#who">section 2</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 4. success -->
+<section class="sec" id="success" data-title="4. What success is">
+  <div class="sec-head">
+    <div class="eyebrow">4 · What success looks like</div>
+    <h2>Five outcomes, each with its checks</h2>
+    <p>The brief names five outcomes. Each one gets acceptance criteria: statements that are true or false, with the check that decides. Most checks are a task in the build plan, so meeting the criterion and ticking the task are the same event. The last part of every row says where it stands on 16 November 2026.</p>
+  </div>
+  <nav class="row prd-jump reveal" aria-label="The five outcomes">
+    <a class="btn" href="#o1">1 Instant clarity</a>
+    <a class="btn" href="#o2">2 Forecasting</a>
+    <a class="btn" href="#o3">3 Zero friction</a>
+    <a class="btn" href="#o4">4 Local AI</a>
+    <a class="btn" href="#o5">5 Integrity</a>
+  </nav>
+
+  <article class="prd-outcome reveal" id="o1">
+    <h3>1 · Instant clarity</h3>
+    <p>One screen tells the owner where the business stands and what needs attention, before they ask.</p>
+    <ul class="prd-rows c3">
+      <li>
+        <p><span class="prd-id">1.1</span>Every figure on the overview opens the bookings behind it, down to the source document.</p>
+        <p><span class="prd-k">Check</span>Build-plan <a href="build-plan.html#task-4-1">task 4.1</a>: click each figure and arrive at its journal lines.</p>
+        <p><span class="status warn">Data built, screen not started</span></p>
+      </li>
+      <li>
+        <p><span class="prd-id">1.2</span>The overview shows at most four counts of work that needs the owner. The same counts appear on the menu and in the queues, and they never differ.</p>
+        <p><span class="prd-k">Check</span>All three read one query. Compare the three places on the demo data.</p>
+        <p><span class="status warn">In progress</span></p>
+      </li>
+      <li>
+        <p><span class="prd-id">1.3</span>Four kinds of insight appear without being asked for: how long the money lasts, a shift in margin, a tax payment coming due and a product about to run out. Each links to its evidence and ends in one action.</p>
+        <p><span class="prd-k">Check</span><a href="build-plan.html#task-3-5">Task 3.5</a>: on the demo year every detector fires at least once.</p>
+        <p><span class="status warn">Maths built, service in progress</span></p>
+      </li>
+      <li>
+        <p><span class="prd-id">1.4</span>Every list and report appears within 200 milliseconds on the demo data.</p>
+        <p><span class="prd-k">Check</span>Time the screens on the seeded year. This is a target from the research, not yet a task in the plan.</p>
+        <p><span class="status">Not measured yet</span></p>
+      </li>
+    </ul>
+  </article>
+
+  <article class="prd-outcome reveal" id="o2">
+    <h3>2 · Predictive forecasting</h3>
+    <p>Helder shows the cash for the next 13 weeks and 12 months and the demand per product, and lets the owner try a decision before taking it.</p>
+    <ul class="prd-rows c3">
+      <li>
+        <p><span class="prd-id">2.1</span>With every lever at zero, the forecast starts at today's bank balance, and what is already known (open invoices, bills, VAT, repeating costs) lands on its expected date.</p>
+        <p><span class="prd-k">Check</span>The tests of <a href="build-plan.html#task-2-15">task 2.15</a>.</p>
+        <p><span class="status good">Built and tested</span></p>
+      </li>
+      <li>
+        <p><span class="prd-id">2.2</span>Moving a lever redraws the chart, the runway and the lowest balance at once, without a call to the server.</p>
+        <p><span class="prd-k">Check</span><a href="build-plan.html#task-4-8">Task 4.8</a>. The forecast code is written to run in the browser.</p>
+        <p><span class="status warn">Engine built, screen not started</span></p>
+      </li>
+      <li>
+        <p><span class="prd-id">2.3</span>The forecast shows a likely range, and says how far off its method was on the company's own past months. That replay is called a back-test.</p>
+        <p><span class="prd-k">Check</span>The engine returns its back-test error with every forecast; the screen prints it.</p>
+        <p><span class="status warn">Engine built, screen not started</span></p>
+      </li>
+      <li>
+        <p><span class="prd-id">2.4</span>For each stock item: the expected demand, the stock level at which to reorder, and a date to order by, with the arithmetic shown.</p>
+        <p><span class="prd-k">Check</span><a href="build-plan.html#task-2-16">Task 2.16</a> on made-up sales with a known pattern, then <a href="build-plan.html#task-4-6">task 4.6</a> on screen.</p>
+        <p><span class="status warn">Maths built, screen not started</span></p>
+      </li>
+    </ul>
+  </article>
+
+  <figure class="fig prd-try reveal" aria-labelledby="prd-fc-title">
+    <div class="fig-head">
+      <div>
+        <div class="fig-title" id="prd-fc-title">Try it: a what-if cash forecast</div>
+        <div class="fig-sub">Move a lever and watch the lowest balance, its date and the runway.</div>
+      </div>
+      <span class="demo-badge">Illustration · made-up numbers</span>
+    </div>
+    <div class="fig-body" data-mount="forecast">
+      <p>This demo draws the bank balance of a made-up coffee roastery for the next 13 weeks or 12 months. Sliders change sales growth, margin, how late customers pay and a one-off investment; two switches add a new employee or remove the biggest customer. The chart, the lowest balance and the runway are worked out again at every change. If you are reading this text, the chart did not load.</p>
+    </div>
+  </figure>
+
+  <article class="prd-outcome reveal" id="o3">
+    <h3>3 · Zero-friction operations</h3>
+    <p>Ledger, invoicing, purchasing, stock and contacts work as one system. Documents, e-mails and plain sentences become checked transactions, and a person approves each one.</p>
+    <ul class="prd-rows c3">
+      <li>
+        <p><span class="prd-id">3.1</span>Every transaction can also be entered by hand, without AI. A new invoice needs only a customer and its lines; the rest is filled in.</p>
+        <p><span class="prd-k">Check</span>The tests of the core, then <a href="build-plan.html#task-4-4">task 4.4</a> on screen.</p>
+        <p><span class="status warn">Core built, screens not started</span></p>
+      </li>
+      <li>
+        <p><span class="prd-id">3.2</span>A document dropped in the inbox becomes exactly one proposal, and none when it is dropped a second time. This holds for a PDF with text in it, the text of an e-mail and an e-invoice.</p>
+        <p><span class="prd-k">Check</span><a href="build-plan.html#task-3-3">Task 3.3</a> on the sample documents.</p>
+        <p><span class="status warn">In progress</span></p>
+      </li>
+      <li>
+        <p><span class="prd-id">3.3</span>A wrong sum on a document, even one cent, shows up as a failed check next to the field. It is never corrected in silence.</p>
+        <p><span class="prd-k">Check</span><a href="build-plan.html#task-3-3">Tasks 3.3</a> and <a href="build-plan.html#task-4-2">4.2</a>.</p>
+        <p><span class="status warn">Checks built, screen not started</span></p>
+      </li>
+      <li>
+        <p><span class="prd-id">3.4</span>A command typed in Dutch or in English is understood the same way with the language model on and off.</p>
+        <p><span class="prd-k">Check</span><a href="build-plan.html#task-3-4">Task 3.4</a>: the same test sentences in both modes.</p>
+        <p><span class="status warn">Reading built, service not finished</span></p>
+      </li>
+      <li>
+        <p><span class="prd-id">3.5</span>Approving a proposal writes exactly what typing the same transaction by hand would write, and marks it as approved from AI.</p>
+        <p><span class="prd-k">Check</span>The test of <a href="build-plan.html#task-2-10">task 2.10</a> compares the two.</p>
+        <p><span class="status good">Built and tested</span></p>
+      </li>
+    </ul>
+  </article>
+
+  <figure class="fig prd-try reveal" aria-labelledby="prd-inbox-title">
+    <div class="fig-head">
+      <div>
+        <div class="fig-title" id="prd-inbox-title">Try it: a document becomes a booking</div>
+        <div class="fig-sub">Press &ldquo;Read document&rdquo;, look at the checks and the reasons, then approve. Switch on the wrong total to see a check fail.</div>
+      </div>
+      <span class="demo-badge">Illustration · made-up bill</span>
+    </div>
+    <div class="fig-body" data-mount="inbox">
+      <p>This demo shows three steps side by side. Step 1 is a made-up purchase bill from a coffee importer with three lines. Step 2 is the proposal: the fields that were read, the checks that plain code ran on them (the sum, the supplier, a duplicate check, the bank account number, the VAT per rate), the reasons and the certainty. Step 3 appears after you approve: one journal entry whose debits and credits are equal. If you are reading this text, the demo did not load.</p>
+    </div>
+  </figure>
+
+  <figure class="fig prd-try reveal" aria-labelledby="prd-cmd-title">
+    <div class="fig-head">
+      <div>
+        <div class="fig-title" id="prd-cmd-title">Try it: say it in a sentence</div>
+        <div class="fig-sub">Pick an example. A command ends in a proposal to approve; a question ends in an answer with its sources.</div>
+      </div>
+      <span class="demo-badge">Illustration · four sentences</span>
+    </div>
+    <div class="fig-body" data-mount="command">
+      <p>This demo knows four sentences: two commands in Dutch (make an invoice, place a purchase order) and two questions in English (VAT owed this quarter, customers who still owe money). Each one is turned into a small form, the names in it are looked up, and the result is a proposal or an answer that lists what it is based on. If you are reading this text, the demo did not load.</p>
+    </div>
+  </figure>
+
+  <article class="prd-outcome reveal" id="o4">
+    <h3>4 · 100% local AI</h3>
+    <p>No cloud. The language model runs on the owner's computer, and the product still works with the model switched off.</p>
+    <ul class="prd-rows c3">
+      <li>
+        <p><span class="prd-id">4.1</span>No request leaves the computer. The only address Helder calls is Ollama on the same machine. No fonts from the web, no usage tracking.</p>
+        <p><span class="prd-k">Check</span><a href="build-plan.html#task-6-3">Task 6.3</a>: search the code and watch the running product for outgoing requests.</p>
+        <p><span class="status">Rule in force, review not started</span></p>
+      </li>
+      <li>
+        <p><span class="prd-id">4.2</span>The server answers only the computer it runs on and refuses a request that names any other host.</p>
+        <p><span class="prd-k">Check</span>Tests send a request that names another host and must be refused. Checked again in <a href="build-plan.html#task-6-3">task 6.3</a>.</p>
+        <p><span class="status good">Built and tested</span></p>
+      </li>
+      <li>
+        <p><span class="prd-id">4.3</span>When the model is off, slow or answers nonsense, Helder falls back to its rules. Nothing crashes and nothing waits forever.</p>
+        <p><span class="prd-k">Check</span>The tests of <a href="build-plan.html#task-2-13">tasks 2.13</a> and <a href="build-plan.html#task-2-14">2.14</a>.</p>
+        <p><span class="status good">Built and tested</span></p>
+      </li>
+      <li>
+        <p><span class="prd-id">4.4</span>With the model off, no screen shows an error and every proposal names the engine <code>rules</code>.</p>
+        <p><span class="prd-k">Check</span><a href="build-plan.html#task-5-2">Task 5.2</a>: every AI feature once with Ollama on, once with it off.</p>
+        <p><span class="status">Not started</span></p>
+      </li>
+    </ul>
+  </article>
+
+  <article class="prd-outcome reveal" id="o5">
+    <h3>5 · Financial integrity</h3>
+    <p>AI proposes, plain arithmetic decides, and everything can be traced afterwards.</p>
+    <ul class="prd-rows c3">
+      <li>
+        <p><span class="prd-id">5.1</span>The database itself refuses an entry whose two sides differ, a change to posted history, a gap in the numbering, a payment above what is owed, and stock below zero.</p>
+        <p><span class="prd-k">Check</span>A test tries each of them and must be refused (<a href="build-plan.html#task-2-1">tasks 2.1</a> to <a href="build-plan.html#task-2-6">2.6</a>).</p>
+        <p><span class="status good">Built and tested</span></p>
+      </li>
+      <li>
+        <p><span class="prd-id">5.2</span>The command <code>npm run verify</code> reports every check as ok: after long random series of transactions, and after the demo year.</p>
+        <p><span class="prd-k">Check</span><a href="build-plan.html#task-2-11">Task 2.11</a> for the random series, <a href="build-plan.html#task-3-7">task 3.7</a> for the demo year.</p>
+        <p><span class="status warn">Random series pass, demo year in progress</span></p>
+      </li>
+      <li>
+        <p><span class="prd-id">5.3</span>Every amount in the books is computed by plain code in whole cents. An amount read by the model is only an input that is recomputed and compared.</p>
+        <p><span class="prd-k">Check</span>The tests of the document checks; a planted wrong total must fail.</p>
+        <p><span class="status good">Built and tested</span></p>
+      </li>
+      <li>
+        <p><span class="prd-id">5.4</span>Every entry can be traced: what created it, a line in the audit log, and a fingerprint that links it to the entry before, so tampering shows.</p>
+        <p><span class="prd-k">Check</span>A test alters a posted row and the chain check must find it (<a href="build-plan.html#task-2-1">task 2.1</a>).</p>
+        <p><span class="status good">Built and tested</span></p>
+      </li>
+      <li>
+        <p><span class="prd-id">5.5</span>No text inside a document or a command can make Helder book something without approval, and no AI code can reach a function that writes to the books.</p>
+        <p><span class="prd-k">Check</span><a href="build-plan.html#task-6-2">Task 6.2</a>: a reviewer who did not write the code attacks it with hostile documents.</p>
+        <p><span class="status">Built by design, attack not started</span></p>
+      </li>
+    </ul>
+  </article>
+</section>
+
+<!-- ============================================================ 5. scope -->
+<section class="sec" id="scope" data-title="5. Scope">
+  <div class="sec-head">
+    <div class="eyebrow">5 · Scope</div>
+    <h2>Twelve areas, fifty stories, three priorities</h2>
+    <p>Version 1 has twelve areas. Each is described as user stories: one sentence from the owner's point of view. <strong>Must</strong> means version 1 fails without it. <strong>Should</strong> is designed and planned, and is the first to go if time runs out. <strong>Later</strong> is deliberately not in version 1.</p>
+  </div>
+
+  <figure class="fig reveal" aria-labelledby="prd-scope-title">
+    <div class="fig-head">
+      <div>
+        <div class="fig-title" id="prd-scope-title">Scope map</div>
+        <div class="fig-sub">One dot is one story. Pick an area or a priority to list its stories.</div>
+      </div>
+    </div>
+    <div class="fig-body" data-mount="prd-scope">
+      <ul class="prd-stories">
+        <li data-m="Overview" data-p="must"><span class="tag must">Must</span><span><b>Overview</b>I see bank balance, runway, margin, VAT due and stock at risk on one screen, and every figure opens the bookings behind it.</span></li>
+        <li data-m="Overview" data-p="must"><span class="tag must">Must</span><span><b>Overview</b>I am told what needs me today in at most four counts, each a link to that work.</span></li>
+        <li data-m="Overview" data-p="should"><span class="tag">Should</span><span><b>Overview</b>I read a short daily briefing in Dutch or English.</span></li>
+
+        <li data-m="AI inbox" data-p="must"><span class="tag must">Must</span><span><b>AI inbox</b>I drop a PDF, the text of an e-mail or an e-invoice and get a filled-in proposal next to the document.</span></li>
+        <li data-m="AI inbox" data-p="must"><span class="tag must">Must</span><span><b>AI inbox</b>I see why Helder is sure or unsure, and I approve, edit or reject. Nothing is booked before that.</span></li>
+        <li data-m="AI inbox" data-p="should"><span class="tag">Should</span><span><b>AI inbox</b>I work through the queue with the keyboard: J and K to move, Enter to approve, Shift+A to approve everything Helder is sure of.</span></li>
+        <li data-m="AI inbox" data-p="later"><span class="tag prd-later">Later</span><span><b>AI inbox</b>I photograph a paper receipt, or drop a scanned page.</span></li>
+        <li data-m="AI inbox" data-p="later"><span class="tag prd-later">Later</span><span><b>AI inbox</b>I forward an e-mail and Helder reads the invoice attached to it.</span></li>
+
+        <li data-m="Command bar" data-p="must"><span class="tag must">Must</span><span><b>Command bar</b>I type a command in Dutch or English and get a proposal to approve.</span></li>
+        <li data-m="Command bar" data-p="must"><span class="tag must">Must</span><span><b>Command bar</b>I ask a question about my figures and get an answer that lists the bookings it is based on.</span></li>
+        <li data-m="Command bar" data-p="should"><span class="tag">Should</span><span><b>Command bar</b>I describe a what-if in a sentence and see the levers it was turned into before they are applied.</span></li>
+
+        <li data-m="Sales" data-p="must"><span class="tag must">Must</span><span><b>Sales</b>I make an invoice by picking a customer and adding lines. The number, the VAT situation and the due date are filled in.</span></li>
+        <li data-m="Sales" data-p="must"><span class="tag must">Must</span><span><b>Sales</b>I cancel an invoice by crediting it in full with one action.</span></li>
+        <li data-m="Sales" data-p="should"><span class="tag">Should</span><span><b>Sales</b>I export an invoice as an e-invoice that another program can read.</span></li>
+        <li data-m="Sales" data-p="later"><span class="tag prd-later">Later</span><span><b>Sales</b>I credit only part of an invoice.</span></li>
+
+        <li data-m="Purchasing" data-p="must"><span class="tag must">Must</span><span><b>Purchasing</b>I book a supplier's bill by approving a proposal, or by typing it in.</span></li>
+        <li data-m="Purchasing" data-p="must"><span class="tag must">Must</span><span><b>Purchasing</b>I turn reorder advice into a purchase order in one step.</span></li>
+        <li data-m="Purchasing" data-p="should"><span class="tag">Should</span><span><b>Purchasing</b>Helder prepares a purchase order for me when a product reaches its reorder level.</span></li>
+        <li data-m="Purchasing" data-p="later"><span class="tag prd-later">Later</span><span><b>Purchasing</b>I book goods that arrive before the bill, or in several deliveries.</span></li>
+
+        <li data-m="Inventory" data-p="must"><span class="tag must">Must</span><span><b>Inventory</b>I see what is in stock, what it is worth and when each product is expected to run out.</span></li>
+        <li data-m="Inventory" data-p="must"><span class="tag must">Must</span><span><b>Inventory</b>I get a date to order by and a quantity, with the arithmetic shown.</span></li>
+        <li data-m="Inventory" data-p="must"><span class="tag must">Must</span><span><b>Inventory</b>I correct the stock after a count, and I cannot sell what I do not have.</span></li>
+        <li data-m="Inventory" data-p="later"><span class="tag prd-later">Later</span><span><b>Inventory</b>I see how reliable each supplier really is: delivery time and price changes.</span></li>
+
+        <li data-m="Bank" data-p="must"><span class="tag must">Must</span><span><b>Bank</b>I import a file from my bank. Importing it twice adds nothing.</span></li>
+        <li data-m="Bank" data-p="must"><span class="tag must">Must</span><span><b>Bank</b>I see how many lines were matched and approve each match with one click. A line that is left over carries a reason.</span></li>
+        <li data-m="Bank" data-p="should"><span class="tag">Should</span><span><b>Bank</b>If I switch it on, exact matches are booked for me, up to an amount I set, and I can undo each with one click.</span></li>
+        <li data-m="Bank" data-p="later"><span class="tag prd-later">Later</span><span><b>Bank</b>My bank is connected live, without files.</span></li>
+        <li data-m="Bank" data-p="later"><span class="tag prd-later">Later</span><span><b>Bank</b>I keep a bank account in a foreign currency.</span></li>
+
+        <li data-m="Forecast" data-p="must"><span class="tag must">Must</span><span><b>Forecast</b>I see my cash for the next 13 weeks and 12 months, with the lowest balance, its date and the runway.</span></li>
+        <li data-m="Forecast" data-p="must"><span class="tag must">Must</span><span><b>Forecast</b>I move levers (more or fewer sales, a price change, later payment, a new employee, an investment, losing my biggest customer) and the chart redraws at once.</span></li>
+        <li data-m="Forecast" data-p="must"><span class="tag must">Must</span><span><b>Forecast</b>I see a likely range and how far off the forecast was on my own past.</span></li>
+        <li data-m="Forecast" data-p="should"><span class="tag">Should</span><span><b>Forecast</b>I switch between named scenarios: Basis, Groei and Tegenwind.</span></li>
+        <li data-m="Forecast" data-p="later"><span class="tag prd-later">Later</span><span><b>Forecast</b>I add a loan to an investment, or try cheaper or dearer purchasing.</span></li>
+
+        <li data-m="Books" data-p="must"><span class="tag must">Must</span><span><b>Books</b>I open the journal, the trial balance, profit and loss and the balance sheet, and every line shows where it came from.</span></li>
+        <li data-m="Books" data-p="must"><span class="tag must">Must</span><span><b>Books</b>I run the integrity check and see every check with its result.</span></li>
+        <li data-m="Books" data-p="should"><span class="tag">Should</span><span><b>Books</b>I book an entry by hand and undo it with a mirror entry.</span></li>
+        <li data-m="Books" data-p="should"><span class="tag">Should</span><span><b>Books</b>I export any table as a CSV file.</span></li>
+        <li data-m="Books" data-p="later"><span class="tag prd-later">Later</span><span><b>Books</b>I export the audit file that Dutch accountants and the tax office ask for.</span></li>
+
+        <li data-m="VAT return" data-p="must"><span class="tag must">Must</span><span><b>VAT return</b>I see the return in the boxes of the Dutch form, and each box opens its bookings.</span></li>
+        <li data-m="VAT return" data-p="must"><span class="tag must">Must</span><span><b>VAT return</b>I record the return as filed. Helder keeps a snapshot and locks the period.</span></li>
+        <li data-m="VAT return" data-p="should"><span class="tag">Should</span><span><b>VAT return</b>I get the list of sales to EU customers that goes with the return.</span></li>
+        <li data-m="VAT return" data-p="later"><span class="tag prd-later">Later</span><span><b>VAT return</b>Helder sends the return to the tax office for me.</span></li>
+        <li data-m="VAT return" data-p="later"><span class="tag prd-later">Later</span><span><b>VAT return</b>I correct a filed return with a supplementary return.</span></li>
+
+        <li data-m="Contacts" data-p="must"><span class="tag must">Must</span><span><b>Contacts</b>I keep customers and suppliers. A wrong VAT number or bank account number is caught while I type.</span></li>
+        <li data-m="Contacts" data-p="should"><span class="tag">Should</span><span><b>Contacts</b>I see what Helder knows about a contact: the usual account, the VAT situation, the typical amount and how they pay.</span></li>
+        <li data-m="Contacts" data-p="should"><span class="tag">Should</span><span><b>Contacts</b>Helder drafts a reminder for an overdue invoice. I decide whether to send it.</span></li>
+
+        <li data-m="Settings" data-p="must"><span class="tag must">Must</span><span><b>Settings</b>I see whether the local model is running and which engine is in use. Everything still works when it is off.</span></li>
+        <li data-m="Settings" data-p="must"><span class="tag must">Must</span><span><b>Settings</b>I switch every screen between Dutch and English.</span></li>
+        <li data-m="Settings" data-p="should"><span class="tag">Should</span><span><b>Settings</b>I put the demo company back to its starting year.</span></li>
+        <li data-m="Settings" data-p="later"><span class="tag prd-later">Later</span><span><b>Settings</b>I give a colleague their own login.</span></li>
+      </ul>
+    </div>
+    <figcaption class="fig-foot">The priorities are set in this document. The twelve areas match phase 4 of the <a href="build-plan.html#tasks">build plan</a>, one task per area.</figcaption>
+  </figure>
+
+  <h3 class="prd-h3">Not in this version</h3>
+  <p class="prd-lead">These limits are written down in the architecture or were reported while the foundation was built. They are choices or known gaps, not surprises.</p>
+  <div class="prd-cols reveal">
+    <div class="card">
+      <h3>Reading and bank</h3>
+      <ul>
+        <li>Photos and scanned pages. Reading them needs a local model that can see images, and the step that turns a scanned PDF into an image is missing. The inbox says so.</li>
+        <li>Attachments inside an e-mail file. Only the text of the mail is read.</li>
+        <li>A live link with the bank. Bank files are imported by hand.</li>
+        <li>Bank accounts in a foreign currency, and revaluing foreign amounts at the end of a period. Invoices in a foreign currency do work.</li>
+        <li>Automation that is earned per customer or supplier.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Invoices and stock</h3>
+      <ul>
+        <li>Crediting part of an invoice. An invoice is credited in full or not at all.</li>
+        <li>Goods that arrive before the bill, and deliveries in parts. Stock rises when the bill is posted.</li>
+        <li>A financial year that is not the calendar year.</li>
+        <li>Forecast levers for purchase cost, for a loan and for letting staff go.</li>
+        <li>Payroll, quotes and more than one user. The data model has no tables for them.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Dutch tax</h3>
+      <ul>
+        <li>Sending the VAT return to the Belastingdienst, the Dutch tax office. Helder prepares and locks it; the owner or an accountant files it. Sending needs certificates.</li>
+        <li>A supplementary return (&ldquo;suppletie&rdquo;). A correction to a locked period is booked in the open period.</li>
+        <li>The small-business scheme (KOR), private use of business goods and relief for unpaid invoices.</li>
+        <li>The audit file (XAF) for accountants and the tax office.</li>
+        <li>For VAT, a transaction counts on the date it is posted. Services to EU customers, which should count in the period they were performed, are not handled separately.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 6. NL first -->
+<section class="sec" id="nl" data-title="6. Netherlands first">
+  <div class="sec-head">
+    <div class="eyebrow">6 · The Netherlands first</div>
+    <h2>Dutch rules in one pack, other countries later</h2>
+    <p>Version 1 is for the Netherlands only. Everything Dutch sits in one folder, the pack. The core around it does not know which country it is in.</p>
+  </div>
+  <div class="prd-cols reveal" data-stagger>
+    <div class="card">
+      <h3>Dutch, so in the pack</h3>
+      <ul>
+        <li><strong>The VAT return.</strong> The boxes of the Dutch form (&ldquo;rubrieken&rdquo; 1a to 5b), which booking goes in which box, rounding each box to whole euros, a return every quarter by default, due on the last day of the next month.</li>
+        <li><strong>Numbers.</strong> The check on a KVK number (the Chamber of Commerce number, 8 digits) and on a Dutch VAT number.</li>
+        <li><strong>Invoice rules.</strong> What a Dutch invoice must state, such as the buyer's VAT number and a fixed sentence when the buyer reports the VAT instead of the seller.</li>
+        <li><strong>E-invoicing.</strong> The identifiers for UBL, the file format for an invoice that a program can read. Not obliged between companies today; the government has announced 2030, which is not law yet.</li>
+        <li><strong>Chart of accounts.</strong> The usual Dutch numbering, with references to RGS, the Dutch standard list of accounts.</li>
+        <li><strong>Words.</strong> Overzicht, Facturen, Inkoopfacturen, Btw-aangifte, Nog te ontvangen, Nog te betalen.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The same everywhere, so in the core</h3>
+      <ul>
+        <li>Double-entry bookkeeping: every booking has two equal sides.</li>
+        <li>Invoices, bills, credit notes, payments and bank matching.</li>
+        <li>Stock and its value.</li>
+        <li>The idea of a tax code, a tax period and a box on a return, without knowing any particular one.</li>
+        <li>Proposals, approval and the audit log.</li>
+        <li>Forecasting and the local AI.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Adding a second country</h3>
+      <ol>
+        <li>Make one new folder that fills in the same form as the Dutch pack: legal forms, accounts, tax codes with their boxes, the return's rounding and due date, number checks, invoice rules.</li>
+        <li>Register it. A new company then picks its country.</li>
+        <li>Run the existing tests against it.</li>
+      </ol>
+      <p class="prd-why"><span class="prd-k">Proof today</span>A test registers a made-up country, Xanadu, with its own currency, one sales tax of 10% and one box on its return, and takes an invoice all the way to a filed return without any change to the core.</p>
+    </div>
+  </div>
+  <div class="callout warn prd-gap reveal" style="max-width: 90ch"><strong>Known limits.</strong> Three Dutch assumptions still sit outside the pack and must move before a second country ships: the forecast assumes the Dutch due date for VAT, the e-invoice writer holds the Dutch identifiers as fixed values, and text for people is stored in Dutch and English only. The Dutch facts were checked one by one against sources, but the references to the standard list of accounts still need a check against the official list.</div>
+</section>
+
+<!-- ============================================================ 7. decisions -->
+<section class="sec" id="decisions" data-title="7. Decisions">
+  <div class="sec-head">
+    <div class="eyebrow">7 · Product decisions</div>
+    <h2>Eleven decisions and why they were taken</h2>
+    <p>These are section 9 of the architecture contract. Each comes from the startup benchmark, from the complaints about existing packages, or from our own measurements.</p>
+  </div>
+
+  <div class="prd-cols reveal" data-stagger>
+    <div class="card">
+      <div class="card-num">HELDER ALONE</div>
+      <h3>Reads, checks, computes, prepares</h3>
+      <p>Helder reads documents and bank lines, runs its checks, computes forecasts and advice, and writes proposals. None of this changes the books.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">HELDER PREPARES, YOU APPROVE</div>
+      <h3>Seven kinds of proposal</h3>
+      <p>A bill, an invoice, a bank match, a purchase order, a journal entry, a new contact and a payment reminder. Each waits until a person approves, edits or rejects it.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">ONLY YOU</div>
+      <h3>Commitments</h3>
+      <p>Posting an invoice, recording the VAT return as filed and marking something as paid. No typed command and no automatic rule can do these.</p>
+    </div>
+  </div>
+  <div class="callout prd-gap reveal" style="max-width: 90ch"><strong>The one exception, off by default.</strong> In Settings the owner may allow exact bank matches (the amount, the bank account number and the invoice number all agree) to be booked without asking. Such a booking is labelled &ldquo;auto&rdquo;, is limited to an amount the owner sets, and can be undone with one click.</div>
+
+  <ul class="prd-rows c2 prd-gap reveal">
+    <li>
+      <p><span class="prd-id">1</span><strong>The home screen is an overview, not a chat.</strong> It shows what was checked, at most four counts of work, the key figures, the cash forecast and a VAT card.</p>
+      <p><span class="prd-k">Why</span>Every strong example in the benchmark keeps chat as a side panel. And reviewers of existing packages complain that an overview is missing.</p>
+    </li>
+    <li>
+      <p><span class="prd-id">2</span><strong>Reasons, not percentages.</strong> A proposal shows short reasons and one of three levels: &ldquo;zeker&rdquo; (sure), &ldquo;controleer&rdquo; (check) or &ldquo;onzeker&rdquo; (unsure). The level follows from which checks passed.</p>
+      <p><span class="prd-k">Why</span>None of the 21 startups shows a percentage. In our own test the model called itself highly confident on 4 out of 4 wrong answers.</p>
+    </li>
+    <li>
+      <p><span class="prd-id">3</span><strong>The approve button says what will happen.</strong> And commitments are always a separate step by a person.</p>
+      <p><span class="prd-k">Why</span>The owner should never have to guess what a click does. An invoice that was sent or a return that was filed cannot be quietly taken back.</p>
+    </li>
+    <li>
+      <p><span class="prd-id">4</span><strong>Nothing is automatic by default.</strong> Automatic rules only prepare proposals.</p>
+      <p><span class="prd-k">Why</span>The benchmark's warning: automation without a stated limit, a log and an undo has no place near a ledger.</p>
+    </li>
+    <li>
+      <p><span class="prd-id">5</span><strong>What Helder has learned is visible.</strong> A contact page lists what it knows, taken from approved history.</p>
+      <p><span class="prd-k">Why</span>Knowledge you can read can be corrected. And because the fallback without AI uses the same facts, Helder behaves the same with the model on or off.</p>
+    </li>
+    <li>
+      <p><span class="prd-id">6</span><strong>Messy input in, draft out.</strong> A drop zone and a command bar; what is unknown becomes a list to pick from, never an empty text field.</p>
+      <p><span class="prd-k">Why</span>Work arrives as files and sentences, not as forms. And the owner has little software experience.</p>
+    </li>
+    <li>
+      <p><span class="prd-id">7</span><strong>Bank: files first.</strong> Import a bank file, see &ldquo;N of M matched&rdquo;, and get a reason for every exception.</p>
+      <p><span class="prd-k">Why</span>Live bank links break when their consent runs out after 180 days. A file needs no outside service, which also keeps Helder local.</p>
+    </li>
+    <li>
+      <p><span class="prd-id">8</span><strong>Forecast: named scenarios and honest uncertainty.</strong> Each scenario is reduced to the runway and the lowest balance with its date, with a likely range and the error on the company's own past.</p>
+      <p><span class="prd-k">Why</span>An owner decides on one number and one date. A forecast earns trust by showing how wrong it has been.</p>
+    </li>
+    <li>
+      <p><span class="prd-id">9</span><strong>Stock risk is a date.</strong> &ldquo;Order by&rdquo;, with the arithmetic of the quantity shown.</p>
+      <p><span class="prd-k">Why</span>A date says when to act. A stock level alone does not.</p>
+    </li>
+    <li>
+      <p><span class="prd-id">10</span><strong>The owner's words.</strong> No tax codes on screen: the owner picks a situation.</p>
+      <p><span class="prd-k">Why</span>Common VAT mistakes come from choosing the wrong code or period. A situation chosen from the customer's country and VAT number is harder to get wrong.</p>
+    </li>
+    <li>
+      <p><span class="prd-id">11</span><strong>One install, every module on, one local file.</strong> Every table exports as CSV.</p>
+      <p><span class="prd-k">Why</span>The two loudest complaints about existing packages are paying per module and not getting your own data out.</p>
+    </li>
+  </ul>
+</section>
+
+<!-- ============================================================ 8. risks -->
+<section class="sec" id="risks" data-title="8. Risks">
+  <div class="sec-head">
+    <div class="eyebrow">8 · Risks and open questions</div>
+    <h2>What could go wrong, and what we do not know yet</h2>
+    <p>Each risk is followed by what is done about it and what is still open.</p>
+  </div>
+  <ul class="prd-rows c2 reveal">
+    <li>
+      <p><span class="prd-id">R1</span><strong>The local model reads something wrong.</strong> It was measured on a small sample only: 3 invoices, 18 commands and 20 bank lines, with one model. On one invoice it made up a company number and worked out a due date it was told to leave alone.</p>
+      <p><span class="prd-k">Answer</span>Every amount is recomputed by code, the due date is worked out by code, and a person approves. A larger set of test documents is still needed.</p>
+    </li>
+    <li>
+      <p><span class="prd-id">R2</span><strong>Slow on an ordinary computer.</strong> Without a graphics card, reading one invoice took 63 to 78 seconds on the test machine.</p>
+      <p><span class="prd-k">Answer</span>Reading runs in the background and the inbox shows progress. The reader without AI answers at once. Which small model to recommend is an open question.</p>
+    </li>
+    <li>
+      <p><span class="prd-id">R3</span><strong>Nobody has used it.</strong> The screens do not exist yet, so &ldquo;few clicks&rdquo; and &ldquo;no jargon&rdquo; are intentions, not findings.</p>
+      <p><span class="prd-k">Answer</span>The plan has a screen check on a phone, on a desktop and for plain words (phase 7). It is done by the builders. A test with a real owner is not planned yet.</p>
+    </li>
+    <li>
+      <p><span class="prd-id">R4</span><strong>We read a Dutch tax rule wrong, or it changes.</strong> The Dutch fact sheet was checked claim by claim, but some points could not be confirmed on the tax office's own pages.</p>
+      <p><span class="prd-k">Answer</span>Helder prepares the return and does not send it. An accountant should check the first returns before anyone relies on them.</p>
+    </li>
+    <li>
+      <p><span class="prd-id">R5</span><strong>An e-invoice is rejected by the receiver.</strong> The files Helder writes have not been run through the official checking tool.</p>
+      <p><span class="prd-k">Answer</span>Check one invoice and one credit note with that tool before real use. Open.</p>
+    </li>
+    <li>
+      <p><span class="prd-id">R6</span><strong>&ldquo;Consistent&rdquo; is taken for &ldquo;true&rdquo;.</strong> The database guarantees books that balance and were not altered. It cannot know that a supplier put the wrong amount on a bill.</p>
+      <p><span class="prd-k">Answer</span>That is why a person approves every proposal, and why a failed check is shown next to its field.</p>
+    </li>
+    <li>
+      <p><span class="prd-id">R7</span><strong>A forecast is believed too much.</strong> With little history it is rough. The likely range varies sales only, not costs. And more sales can lower cash for a while, because goods and VAT are paid before customers pay.</p>
+      <p><span class="prd-k">Answer</span>The forecast states its own error. The screen must not promise that growth always raises cash.</p>
+    </li>
+    <li>
+      <p><span class="prd-id">R8</span><strong>One file on one computer.</strong> If that computer breaks, the books are gone unless a copy exists.</p>
+      <p><span class="prd-k">Answer</span>The architecture does not yet say how copies are made. Open.</p>
+    </li>
+    <li>
+      <p><span class="prd-id">R9</span><strong>The evidence behind section 1 is thin in places.</strong> Reviews are written by people who chose to write. The startup benchmark comes from marketing pages; no product was used.</p>
+      <p><span class="prd-k">Answer</span>Both are used to choose themes, not to size them. The 14 patterns are a starting point, not proof that they work.</p>
+    </li>
+  </ul>
+
+  <h3 class="prd-h3">Open questions</h3>
+  <ul class="prd-lead">
+    <li>How does the owner make a copy of the books, and how often?</li>
+    <li>Which local model do we recommend for a computer with 8 GB and with 16 GB of memory? Only one model was measured.</li>
+    <li>Should a real owner and an accountant try version 1 before anything is added to it?</li>
+    <li>How does the accountant receive the books: CSV files now, the Dutch audit file later?</li>
+    <li>The Dutch words on screen follow two existing packages and bookkeeping custom. They still need a read by a native speaker who keeps books.</li>
+    <li>&ldquo;Helder&rdquo; is a working name.</li>
+  </ul>
+</section>
+
+</main></div>
+
+<footer class="foot">Helder docs, written 16 Nov 2026. Sources: <code>docs/ARCHITECTURE.md</code> and the notes in <code>research/</code>. Like the product, this page loads nothing from the network.</footer>
+
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/motion.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/demos.js"></script>
+<script src="assets/prd.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-made demo statement (fictional), written from memory of camt.053.001.08: not a real bank export. -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.08">
+  <BkToCstmrStmt>
+    <GrpHdr><MsgId>DEMO-20260815-1</MsgId><CreDtTm>2026-08-15T23:10:00+02:00</CreDtTm></GrpHdr>
+    <Stmt>
+      <Id>DEMO-STMT-0815</Id>
+      <Acct><Id><IBAN>NL12BANK0123456789</IBAN></Id><Ccy>EUR</Ccy></Acct>
+      <!-- 1: money in; status wrapped in Cd, date with a time, party under Pty, no bank reference: the payer's id is all there is -->
+      <Ntry>
+        <Amt Ccy="EUR">604.00</Amt>
+        <CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><DtTm>2026-08-14T09:30:00+02:00</DtTm></BookgDt>
+        <NtryDtls><TxDtls>
+          <Refs><EndToEndId>LUM-0815</EndToEndId></Refs>
+          <Amt Ccy="EUR">604.00</Amt>
+          <CdtDbtInd>CRDT</CdtDbtInd>
+          <RltdPties>
+            <Dbtr><Pty><Nm>Brasserie Lumière BV</Nm></Pty></Dbtr>
+            <DbtrAcct><Id><IBAN>BE44999012345645</IBAN></Id></DbtrAcct>
+          </RltdPties>
+          <RmtInf><Ustrd>2026-0003</Ustrd></RmtInf>
+        </TxDtls></NtryDtls>
+      </Ntry>
+      <!-- 2: the same payer id, day and amount once more: a second payment, not a duplicate -->
+      <Ntry>
+        <Amt Ccy="EUR">604.00</Amt>
+        <CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><DtTm>2026-08-14T16:05:00+02:00</DtTm></BookgDt>
+        <NtryDtls><TxDtls>
+          <Refs><EndToEndId>LUM-0815</EndToEndId></Refs>
+          <Amt Ccy="EUR">604.00</Amt>
+          <CdtDbtInd>CRDT</CdtDbtInd>
+          <RltdPties>
+            <Dbtr><Pty><Nm>Brasserie Lumière BV</Nm></Pty></Dbtr>
+            <DbtrAcct><Id><IBAN>BE44999012345645</IBAN></Id></DbtrAcct>
+          </RltdPties>
+          <RmtInf><Ustrd>2026-0003</Ustrd></RmtInf>
+        </TxDtls></NtryDtls>
+      </Ntry>
+      <!-- 3: a batch whose payments do not add up to the entry: stays one line -->
+      <Ntry>
+        <Amt Ccy="EUR">300.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-08-15</Dt></BookgDt>
+        <AcctSvcrRef>DEMO0815000003</AcctSvcrRef>
+        <NtryDtls>
+          <Btch><NbOfTxs>2</NbOfTxs></Btch>
+          <TxDtls><Amt Ccy="EUR">100.00</Amt><CdtDbtInd>DBIT</CdtDbtInd><RltdPties><Cdtr><Pty><Nm>Drukkerij Inktvis</Nm></Pty></Cdtr></RltdPties></TxDtls>
+          <TxDtls><Amt Ccy="EUR">150.00</Amt><CdtDbtInd>DBIT</CdtDbtInd><RltdPties><Cdtr><Pty><Nm>Fietskoerier Snel</Nm></Pty></Cdtr></RltdPties></TxDtls>
+        </NtryDtls>
+        <AddtlNtryInf>Verzamelbetaling 2 posten</AddtlNtryInf>
+      </Ntry>
+      <!-- 4: not booked yet -->
+      <Ntry>
+        <Amt Ccy="EUR">12.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts><Cd>PDNG</Cd></Sts>
+        <BookgDt><Dt>2026-08-15</Dt></BookgDt>
+      </Ntry>
+    </Stmt>
+  </BkToCstmrStmt>
+</Document>

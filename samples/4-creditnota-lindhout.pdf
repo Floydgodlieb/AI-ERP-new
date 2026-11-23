@@ -1,0 +1,52 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [4 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 895 >>
+stream
+BT /F1 9 Tf 11 TL 36 817 Td
+(Baristagroothandel Lindhout B.V.) '
+(Parkweg 73, 3180 XV Zoetermeer) '
+(KvK 64817534 | BTW NL806245426B01) '
+(IBAN NL38 DEMO 1352 0987 73 | facturen@baristagroothandelli.example) '
+T*
+(CREDITNOTA) '
+(Creditnotanummer: BL-CN-0214) '
+(Datum: 16-11-2026) '
+T*
+(Aan: De Zevende Boon Koffiebranders B.V., Roosterkade 14, 3311 ZB Dordrecht) '
+T*
+(Omschrijving                                 Aantal       Prijs    BTW        Bedrag) '
+(Retour: Melkkan 600 ml                           -6     EUR 12,40    21%      -EUR 74,40) '
+T*
+(Subtotaal excl. BTW                                                         -EUR 74,40) '
+(BTW 21% over -EUR 74,40                                                       -EUR 15,62) '
+(Totaal creditbedrag                                                         -EUR 90,02) '
+T*
+(Het bedrag wordt verrekend met uw eerstvolgende factuur.) '
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000210 00000 n 
+0000000336 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1282
+%%EOF

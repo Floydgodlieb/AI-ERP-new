@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helder docs: overview</title>
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('helder.docs.theme');if(t)d.dataset.theme=t}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!window.Helder)d.classList.remove('motion')},2500)}})();</script>
+<style>
+/* page-specific only */
+main { padding-bottom: 56px; }
+
+section.hero { display: grid; gap: clamp(12px, 3vw, 40px); align-items: center; padding-block: clamp(28px, 5vw, 56px); }
+.hero h1 { font-size: clamp(3rem, 7vw, 5.5rem); }
+.hero-promise { font-size: clamp(1.3rem, 2.3vw, 1.9rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; margin: 14px 0 16px; max-width: 24em; text-wrap: balance; }
+.hero .row { margin-top: 24px; }
+.hero-stage { height: clamp(200px, 60vw, 280px); }
+.hero-stage svg { display: block; width: 100%; height: 100%; }
+.hero-stage pattern rect { fill: var(--axis); }
+@media (min-width: 1000px) {
+  section.hero { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: calc(80vh - var(--topbar-h)); }
+  .hero-stage { height: min(66vh, 620px); min-height: 360px; }
+}
+
+.note { max-width: 76ch; margin-top: 20px; color: var(--text-secondary); font-size: 0.95rem; }
+
+/* flow diagram: stops on one line; the accent is the only hue */
+#flow .lbl { font-size: 13px; }
+#flow .stop { fill: var(--surface-1); stroke: var(--border-strong); }
+#flow .stop-n { fill: var(--text-primary); font-size: 12px; font-weight: 650; }
+#flow .on .stop { fill: var(--accent); stroke: var(--accent); }
+#flow .on .stop-n { fill: var(--on-accent); }
+#flow .on .node-box { stroke: var(--accent); stroke-width: 2; }
+#flow .pulse { fill: var(--accent); stroke: var(--surface-1); stroke-width: 2; }
+#flow .fence { stroke: var(--border-strong); stroke-dasharray: 4 4; }
+#flow .side { font-weight: 600; }
+html.motion #flow .stop, html.motion #flow .node-box, html.motion .flow-steps li::before { transition: fill 0.25s, stroke 0.25s, background-color 0.25s, color 0.25s; }
+
+.flow-steps { list-style: none; counter-reset: step; margin: 22px 0 20px; padding: 0; display: grid; gap: 16px 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.flow-steps li { counter-increment: step; position: relative; margin: 0; padding-left: 40px; color: var(--text-secondary); font-size: 0.95rem; }
+.flow-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--surface-1); border: 1px solid var(--border-strong); color: var(--text-primary); font-size: 0.8rem; font-weight: 650; }
+.flow-steps li.on::before { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.flow-steps strong { display: block; color: var(--text-primary); }
+
+/* the three documents */
+.docs-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.docs-grid .plan-card { grid-column: 1 / -1; }
+.card ul { margin: 10px 0 0; padding-left: 1.1em; color: var(--text-secondary); font-size: 0.92rem; }
+.card-go { display: inline-block; margin-top: 12px; font-size: 0.9rem; font-weight: 600; color: var(--accent-ink); }
+.plan-in { display: grid; gap: 20px; align-items: center; }
+@media (min-width: 860px) { .plan-in { grid-template-columns: minmax(0, 4fr) auto minmax(0, 6fr); gap: 32px; } }
+.plan-ring { width: 124px; margin-inline: auto; }
+.plan-ring svg { display: block; }
+.plan-phases { display: grid; gap: 12px 18px; align-items: end; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+.pp-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; margin-bottom: 4px; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.3; }
+.pp-top b { color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.stack-row { display: grid; gap: 6px 16px; align-items: start; }
+@media (min-width: 640px) { .stack-row { grid-template-columns: 7em minmax(0, 1fr); } }
+.stack-row > span { font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); padding-top: 2px; }
+
+.foot { padding: 18px clamp(16px, 4vw, 56px) 36px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.85rem; }
+</style>
+</head>
+<body data-page="index">
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Helder <small>docs</small></a>
+<nav class="nav" aria-label="Documents"><a href="index.html" data-nav="index">Overview</a><a href="prd.html" data-nav="prd">PRD</a><a href="architecture.html" data-nav="blueprint">Blueprint</a><a href="build-plan.html" data-nav="plan">Build plan</a></nav>
+<button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></header>
+
+<main>
+
+<section class="sec hero" id="top" data-title="Overview">
+  <div class="reveal">
+    <div class="eyebrow">AI-native, local-first ERP</div>
+    <h1>Helder</h1>
+    <p class="hero-promise">An ERP that does the bookkeeping itself and shows what is coming, with all AI running on your own computer.</p>
+    <p class="lede">Helder is Dutch for &ldquo;clear&rdquo;; it is a working name. An ERP (enterprise resource planning) is one system for invoices, purchases, stock, bank and VAT (BTW in Dutch). This one is for Dutch small businesses: the B.V. (private limited company) and the V.O.F. (general partnership). These pages say what it must do, how it is built and in what order.</p>
+    <div class="row">
+      <a class="btn primary" href="prd.html">Product requirements</a>
+      <a class="btn" href="architecture.html">Blueprint</a>
+      <a class="btn" href="build-plan.html">Build plan</a>
+    </div>
+  </div>
+  <div class="three hero-stage" id="hero-stage" aria-hidden="true">
+    <svg class="three-fallback" viewBox="0 0 360 294">
+      <defs><pattern id="hero-rows" x="8" y="12" width="182" height="9" patternUnits="userSpaceOnUse">
+        <rect width="21" height="6" rx="1"/><rect x="25" width="69" height="6" rx="1"/><rect x="98" width="30" height="6" rx="1"/><rect x="132" width="30" height="6" rx="1"/>
+      </pattern></defs>
+      <rect x="8" y="12" width="344" height="270" fill="url(#hero-rows)"/>
+    </svg>
+  </div>
+</section>
+
+<section class="sec" id="what" data-title="What Helder is">
+  <div class="sec-head">
+    <div class="eyebrow">What Helder is</div>
+    <h2>Five promises</h2>
+    <p>Each promise is a design decision that can be checked in the code or in the running app. The foundation they rest on (the bookkeeping core, the AI engine and the forecast maths) is built and tested. The screens that show them are not built yet.</p>
+  </div>
+  <div class="grid reveal" data-stagger style="--min: 230px">
+    <div class="card">
+      <div class="card-num">01</div>
+      <h3>No manual entry</h3>
+      <p>A supplier bill, the text of an e-mail or a typed sentence such as &ldquo;invoice Demo Caf&eacute; Zuid for 20 &times; Espresso blend 1 kg&rdquo; becomes a filled-in transaction, checked by the same rules as one typed by hand. A person approves it with one click; nothing is booked before that.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">02</div>
+      <h3>Instant clarity</h3>
+      <p>One overview shows the key figures live, with finance and stock charts, and every figure opens the bookings behind it. Helder also says what needs attention, for example a customer who pays late or an item about to run out.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">03</div>
+      <h3>Looking ahead</h3>
+      <p>Helder forecasts cash for the next 13 weeks and 12 months from what is already known (open invoices, bills, VAT due dates, recurring costs) plus projected sales, and forecasts demand per item to advise when to reorder. What-if levers such as growth, payment delay or a new hire redraw the cash forecast at once, because the maths runs in the browser.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">04</div>
+      <h3>100% local AI</h3>
+      <p>The language model runs on your own computer through Ollama (a program that runs open models locally), so no document and no figure leaves the machine. With the model switched off, rule-based readers take over and every screen still works.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">05</div>
+      <h3>Books that cannot be wrong</h3>
+      <p>The database itself refuses an entry whose debits and credits (the two sides of every booking) differ, a change to posted history, a gap in the numbering, an over-payment or negative stock. That holds for every way in: the screens, the AI, the demo data and any bug.</p>
+    </div>
+  </div>
+  <p class="note reveal">&ldquo;Cannot be wrong&rdquo; means consistent: balanced, complete and unaltered. The database cannot know that a supplier put the wrong amount on a bill, which is why a person approves every proposal.</p>
+</section>
+
+<section class="sec" id="how" data-title="AI proposes">
+  <div class="sec-head">
+    <div class="eyebrow">The one rule</div>
+    <h2>AI proposes, the core disposes</h2>
+    <p>The language model never touches the books. It can only suggest. A person decides, and a small piece of ordinary, predictable code (the core) does the bookkeeping.</p>
+  </div>
+  <figure class="fig reveal">
+    <div class="fig-head">
+      <div>
+        <div class="fig-title">From a document to a ledger entry</div>
+        <div class="fig-sub">One pulse is one document. The dashed line is where the AI side ends.</div>
+      </div>
+      <button class="btn" type="button" id="flow-again">Play again</button>
+    </div>
+    <div class="fig-body" id="flow">
+      <p class="muted small">The diagram shows the six steps listed below as stops on one line, with a boundary after step 3: the AI side ends at the proposal.</p>
+    </div>
+    <p class="sr-only" id="flow-live" aria-live="polite"></p>
+    <figcaption class="fig-foot">A drawing of the design in <a href="ARCHITECTURE.md">ARCHITECTURE.md</a> (principle 1 and section 6), not a recording of the product. Storing and approving proposals is built and tested (<a href="build-plan.html#task-2-10">task 2.10</a>); the screen for it is not (<a href="build-plan.html#task-4-2">task 4.2</a>).</figcaption>
+  </figure>
+  <ol class="flow-steps" id="flow-steps" role="list">
+    <li><strong>Document or command</strong> A PDF, the text of an e-mail, a UBL e-invoice (an invoice as structured XML) or a typed sentence arrives. It is treated as untrusted input.</li>
+    <li><strong>AI (or rules) reads it</strong> The local model fills in a fixed form (a JSON schema). With the model off, pattern-based rules do the reading, and a UBL file is parsed exactly. The model has no tools and cannot act.</li>
+    <li><strong>Proposal with evidence</strong> The result is stored as one row in the <code>proposals</code> table, with the checks it passed or failed, a confidence score and the name of the engine that made it. This is the only table AI code may write.</li>
+    <li><strong>Human approves</strong> A person sees the proposal next to its evidence and approves, edits or rejects it.</li>
+    <li><strong>Deterministic core</strong> On approval the content is validated again and handed to the same function the screens use. Deterministic means the same input always gives the same result: the core works out totals and tax itself, in whole cents.</li>
+    <li><strong>Ledger</strong> When the proposal is a booking, a supplier bill for example, the core posts one balanced, numbered entry in the ledger (the book that holds every booking), linked to the previous entry by a hash, a kind of fingerprint. It is marked <code>ai_approved</code>, so it stays traceable.</li>
+  </ol>
+  <div class="callout reveal"><strong>Where the boundary is.</strong> AI modules return data and never import a function that writes to the books; one core module stores that data as a proposal and, after approval, applies it. A reviewer who did not write the code attacks this boundary with hostile documents in <a href="build-plan.html#task-6-2">task 6.2</a> (planned).</div>
+</section>
+
+<section class="sec" id="documents" data-title="The three documents">
+  <div class="sec-head">
+    <div class="eyebrow">Read on</div>
+    <h2>The three documents</h2>
+    <p>One product, three questions: what and why, how, and in what order.</p>
+  </div>
+  <div class="docs-grid reveal">
+    <a class="card" href="prd.html">
+      <div class="card-num">01 &middot; WHAT AND WHY</div>
+      <h3>PRD</h3>
+      <p>The product requirements document: who Helder is for and what the first version must do.</p>
+      <ul>
+        <li>The twelve areas of the first version</li>
+        <li>Demos to try: the AI inbox, the command bar and the cash forecast</li>
+        <li>What 21 recent AI-native startups do, and what Helder takes from them</li>
+      </ul>
+      <span class="card-go">Open the PRD &rarr;</span>
+    </a>
+    <a class="card" href="architecture.html">
+      <div class="card-num">02 &middot; HOW IT IS BUILT</div>
+      <h3>Blueprint</h3>
+      <p>The architecture: the parts, the data and the rules that keep the books right.</p>
+      <ul>
+        <li>The layers, from screens to database, and the data model</li>
+        <li>How an entry is posted, numbered and chained to the one before</li>
+        <li>Exact money maths, stock valuation and the flow of VAT</li>
+      </ul>
+      <span class="card-go">Open the blueprint &rarr;</span>
+    </a>
+    <a class="card plan-card" href="build-plan.html">
+      <div class="plan-in">
+        <div>
+          <div class="card-num">03 &middot; IN WHAT ORDER</div>
+          <h3>Build plan</h3>
+          <p>Every task, in phases, each with a check that says when it is done.</p>
+          <ul>
+            <li>Which task depends on which, and what can run in parallel</li>
+            <li>The risky inputs that a task must pin down with a test</li>
+            <li>Checkboxes: ticks are kept in this browser and show up here</li>
+          </ul>
+          <span class="card-go">Open the build plan &rarr;</span>
+        </div>
+        <div class="plan-ring" id="plan-ring"><p class="muted small">Open the build plan to see which tasks are ticked.</p></div>
+        <div class="plan-phases" id="plan-phases"></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="sec" id="glance" data-title="At a glance">
+  <div class="sec-head">
+    <div class="eyebrow">At a glance</div>
+    <h2>Helder in numbers</h2>
+    <p>Every number is counted from the repository as it stood on 17 Nov 2026. None is an estimate.</p>
+  </div>
+  <div class="grid reveal" data-stagger style="--min: 170px">
+    <div class="stat"><div class="stat-label">Areas in the first version</div><div class="stat-value" data-count="12">12</div><div class="stat-note">from Overview to Settings</div></div>
+    <div class="stat"><div class="stat-label">Tasks in the build plan</div><div class="stat-value" data-plan="tasks">61</div><div class="stat-note">counted from the plan data</div></div>
+    <div class="stat"><div class="stat-label">Phases</div><div class="stat-value" data-plan="phases">9</div><div class="stat-note">from scaffold to handover</div></div>
+    <div class="stat"><div class="stat-label">Design principles</div><div class="stat-value" data-count="7">7</div><div class="stat-note">ARCHITECTURE.md, section 1</div></div>
+    <div class="stat"><div class="stat-label">Database tables</div><div class="stat-value" data-count="22">22</div><div class="stat-note">in schema.sql</div></div>
+    <div class="stat"><div class="stat-label">Database triggers</div><div class="stat-value" data-count="26">26</div><div class="stat-note">24 refuse a bad write, 2 keep running totals</div></div>
+    <div class="stat"><div class="stat-label">Network calls that leave the machine</div><div class="stat-value" data-count="0">0</div><div class="stat-note">by design; the only outbound target is the Ollama program on the same computer</div></div>
+  </div>
+  <p class="note reveal">A trigger is a rule stored inside the database that runs on every write, whoever does the writing. The zero is a design rule today; it is checked against the running app in <a href="build-plan.html#task-6-3">task 6.3</a> (planned).</p>
+</section>
+
+<section class="sec" id="stack" data-title="Built with">
+  <div class="sec-head">
+    <div class="eyebrow">Built with</div>
+    <h2>One language, one database file</h2>
+    <p>Server, screens and forecasting are all TypeScript, so the forecast code runs unchanged in the browser and a what-if slider needs no server call. The books live in one SQLite file with the integrity rules inside it, so there is no database server to install and no code path around the rules.</p>
+  </div>
+  <div class="stack reveal">
+    <div class="stack-row"><span>Server</span><div class="row"><span class="tag">Node 24+</span><span class="tag">TypeScript</span><span class="tag">tsx</span><span class="tag">Hono</span><span class="tag">node:sqlite</span><span class="tag">zod 4</span></div></div>
+    <div class="stack-row"><span>Screens</span><div class="row"><span class="tag">React 19</span><span class="tag">Vite</span><span class="tag">Tailwind 4</span><span class="tag">TanStack Query</span><span class="tag">react-router</span><span class="tag">Recharts</span><span class="tag">lucide icons</span></div></div>
+    <div class="stack-row"><span>Local AI</span><div class="row"><span class="tag">Ollama (optional)</span><span class="tag">rule-based fallbacks</span></div></div>
+    <div class="stack-row"><span>Tests</span><div class="row"><span class="tag">Vitest</span><span class="tag">in-memory SQLite</span><span class="tag">seeded fuzzing</span></div></div>
+  </div>
+  <p class="note reveal">Seeded fuzzing means the tests throw long random sequences of operations at the books, and a sequence that fails can be replayed from its seed. D3, Three.js and Motion are used by this documentation site only; the product draws its charts with Recharts.</p>
+  <div class="callout reveal" style="margin-top: 24px; max-width: 76ch">
+    <strong>Status, 17 Nov 2026.</strong> Research, the architecture and the foundation are done and tested: the financial kernel, the Dutch pack, e-invoicing, the local AI engine, the forecast maths and the shell of the web app. Being built right now: the API routes, bank file import and matching, the document pipeline, the insights and forecast API, and twelve months of demo data. Not started: the screens, the final review and the run instructions. The <a href="build-plan.html">build plan</a> shows it task by task. The contract the build agents read is <a href="ARCHITECTURE.md">ARCHITECTURE.md</a>.
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">Helder docs, written 16 Nov 2026, status updated 17 Nov 2026. Like the product, this site loads nothing from the network.</footer>
+
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/motion.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="assets/plan-data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+Helder.ready(function () {
+  'use strict';
+  var H = window.Helder, M = window.Motion;
+
+  function guard(name, fn) {
+    try { fn(); } catch (e) { console.error('[helder] ' + name + ' failed', e); }
+  }
+
+  // ---------------------------------------------------------------- hero: clutter becomes clarity
+
+  var SHEET = { cells: [0.7, 2.3, 1, 1], gap: 0.14, blocks: 2, blockGap: 0.7, rows: 34, pitch: 0.38 };
+
+  /** Settled place of every slab: `blocks` ledgers side by side, each row = date, description, debit, credit. */
+  function sheetLayout(s) {
+    var blockW = s.cells.reduce(function (a, w) { return a + w; }, 0) + s.gap * (s.cells.length - 1);
+    var width = s.blocks * blockW + (s.blocks - 1) * s.blockGap, height = s.rows * s.pitch, slabs = [];
+    for (var b = 0; b < s.blocks; b++) {
+      for (var r = 0; r < s.rows; r++) {
+        var x = -width / 2 + b * (blockW + s.blockGap);
+        for (var c = 0; c < s.cells.length; c++) {
+          slabs.push({ x: x + s.cells[c] / 2, y: height / 2 - (r + 0.5) * s.pitch, w: s.cells[c], col: c, row: r });
+          x += s.cells[c] + s.gap;
+        }
+      }
+    }
+    return { slabs: slabs, width: width, height: height };
+  }
+
+  function hero(stage) {
+    H.three(stage, function (ctx) {
+      var T = ctx.THREE, sheet = sheetLayout(SHEET), slabs = sheet.slabs;
+      var DUR = 2.2, END = 0.4 + 1.6 + 0.5 + DUR, TILT_X = -0.45, TILT_Y = 0.3;
+      function rnd(a) { return (Math.random() * 2 - 1) * a; }
+
+      slabs.forEach(function (s) {
+        s.sx = rnd(sheet.width * 0.8); s.sy = rnd(sheet.height * 0.8); s.sz = rnd(7);
+        s.ax = rnd(Math.PI); s.ay = rnd(Math.PI); s.az = rnd(Math.PI); s.spin = rnd(1.2);
+        s.delay = 0.4 + 1.6 * (s.row / SHEET.rows) + Math.random() * 0.5; // rows settle top to bottom, like a page being written
+        s.token = s.col > 1 && Math.random() < 0.07 ? '--accent' : s.col === 1 ? '--surface-3' : '--axis';
+      });
+
+      var mesh = new T.InstancedMesh(new T.BoxGeometry(1, 0.26, 0.05), new T.MeshLambertMaterial(), slabs.length);
+      mesh.frustumCulled = false; // the instances move, the bounding sphere is computed only once
+      var group = new T.Group();
+      group.rotation.set(TILT_X, TILT_Y, 0);
+      group.add(mesh);
+      var sun = new T.DirectionalLight(0xffffff, 1.4);
+      sun.position.set(-4, 6, 10);
+      ctx.scene.add(group, new T.AmbientLight(0xffffff, 2), sun);
+
+      function paint() {
+        var cache = {};
+        slabs.forEach(function (s, i) { mesh.setColorAt(i, cache[s.token] || (cache[s.token] = ctx.color(s.token))); });
+        mesh.instanceColor.needsUpdate = true;
+      }
+
+      var dummy = new T.Object3D(), clock = 0, settled = false;
+      function place(t) {
+        slabs.forEach(function (s, i) {
+          var p = Math.min(1, Math.max(0, (t - s.delay) / DUR)), loose = Math.pow(1 - p, 3); // 1 = adrift, 0 = in its place
+          dummy.position.set(s.x + (s.sx - s.x) * loose, s.y + (s.sy - s.y) * loose, s.sz * loose);
+          dummy.rotation.set((s.ax + t * s.spin) * loose, (s.ay + t * s.spin * 0.7) * loose, s.az * loose);
+          dummy.scale.set(s.w, 1, 1);
+          dummy.updateMatrix();
+          mesh.setMatrixAt(i, dummy.matrix);
+        });
+        mesh.instanceMatrix.needsUpdate = true;
+        settled = t >= END;
+      }
+
+      paint();
+      place(ctx.reduced ? END : 0);
+
+      return {
+        update: function (t, dt) {
+          if (!settled) { clock = ctx.reduced ? END : clock + dt; place(clock); }
+          var px = ctx.pointer.inside ? ctx.pointer.x : 0, py = ctx.pointer.inside ? ctx.pointer.y : 0;
+          var k = ctx.reduced ? 1 : 1 - Math.exp(-4 * dt);
+          group.rotation.x += (TILT_X - py * 0.1 - group.rotation.x) * k;
+          group.rotation.y += (TILT_Y + px * 0.14 - group.rotation.y) * k;
+        },
+        resize: function (w, h) { // keep the whole sheet in view at any aspect ratio
+          var t = Math.tan((ctx.camera.fov * Math.PI) / 360);
+          ctx.camera.position.z = 1.25 * Math.max(sheet.height / 2 / t, sheet.width / 2 / (t * (w / h)));
+        },
+        theme: paint
+      };
+    });
+  }
+
+  // ---------------------------------------------------------------- flow: AI proposes, the core disposes
+
+  /** Break a step title into two balanced lines for the narrow boxes of the wide layout. */
+  function splitTitle(s) {
+    var mid = s.length / 2, best = -1;
+    for (var i = 0; i < s.length; i++) {
+      if (s[i] === ' ' && (best < 0 || Math.abs(i - mid) < Math.abs(best - mid))) best = i;
+    }
+    return best < 0 ? [s] : [s.slice(0, best), s.slice(best + 1)];
+  }
+
+  /** Where the pulse is (0..1 along the track) at time u (0..1): it eases from stop to stop and rests on each. */
+  function pulseAt(u, stops) {
+    var n = stops.length - 1, x = Math.min(Math.max(u, 0), 1) * n, k = Math.min(Math.floor(x), n - 1), v = x - k;
+    var e = v < 0.5 ? 2 * v * v : 1 - 2 * (1 - v) * (1 - v);
+    return stops[k] + (stops[k + 1] - stops[k]) * e;
+  }
+
+  function flow(el, list, live, again) {
+    var lis = Array.prototype.slice.call(list.children);
+    var titles = lis.map(function (li) { return li.querySelector('strong').textContent; });
+    var N = titles.length, FENCE = 3; // the AI side ends after this many steps
+    var svg = d3.select(el).html('').append('svg').attr('role', 'img')
+      .attr('aria-label', 'Six stops on one line: ' + titles.join(', ') + '. A dashed boundary after stop ' + FENCE + ' marks where the AI side ends.');
+    var u = 0, anim = null, geo = null;
+
+    function draw(W) {
+      var wide = W >= 800, pts, box, height;
+      if (wide) {
+        var gap = 24, bw = Math.min(176, (W - gap * (N - 1)) / N), x0 = (W - bw * N - gap * (N - 1)) / 2;
+        pts = titles.map(function (_, i) { return { x: x0 + bw / 2 + i * (bw + gap), y: 120 }; });
+        box = function (p) { return { x: p.x - bw / 2, y: 30, w: bw, h: 58 }; };
+        height = 140;
+      } else {
+        pts = titles.map(function (_, i) { return { x: 16, y: 24 + i * 58 + (i >= FENCE ? 46 : 0) }; });
+        box = function (p) { return { x: 40, y: p.y - 20, w: W - 41, h: 40 }; };
+        height = pts[N - 1].y + 26;
+      }
+      var a = pts[0], z = pts[N - 1], len = Math.hypot(z.x - a.x, z.y - a.y);
+      var track = d3.line()([[a.x, a.y], [z.x, z.y]]);
+      var fx = (pts[FENCE - 1].x + pts[FENCE].x) / 2, fy = (pts[FENCE - 1].y + pts[FENCE].y) / 2;
+
+      svg.attr('viewBox', '0 0 ' + W + ' ' + height).selectAll('*').remove();
+      svg.append('line').attr('class', 'fence')
+        .attr('x1', wide ? fx : 0).attr('x2', wide ? fx : W).attr('y1', wide ? 2 : fy).attr('y2', wide ? height - 2 : fy);
+      svg.append('text').attr('class', 'side').attr('text-anchor', wide ? 'end' : 'start')
+        .attr('x', wide ? fx - 10 : 40).attr('y', wide ? 16 : fy - 8).text('AI side · can write proposals only');
+      svg.append('text').attr('class', 'side')
+        .attr('x', wide ? fx + 10 : 40).attr('y', wide ? 16 : fy + 18).text('Books side · only the core writes');
+
+      svg.append('path').attr('class', 'edge').attr('d', track);
+      var on = svg.append('path').attr('class', 'edge on').attr('d', track).attr('stroke-dasharray', len);
+      var pulse = svg.append('circle').attr('class', 'pulse').attr('r', 6); // under the stops: it disappears into each one
+
+      var step = svg.selectAll('g.step').data(pts).join('g').attr('class', 'step');
+      step.append('line').attr('class', 'edge')
+        .attr('x1', function (p) { return p.x; }).attr('y1', function (p) { return p.y; })
+        .attr('x2', function (p) { return wide ? p.x : box(p).x; }).attr('y2', function (p) { return wide ? box(p).y + box(p).h : p.y; });
+      step.append('rect').attr('class', 'node-box').attr('rx', 10)
+        .attr('x', function (p) { return box(p).x; }).attr('y', function (p) { return box(p).y; })
+        .attr('width', function (p) { return box(p).w; }).attr('height', function (p) { return box(p).h; });
+      step.each(function (p, i) {
+        var b = box(p), lines = wide ? splitTitle(titles[i]) : [titles[i]], g = d3.select(this);
+        lines.forEach(function (text, k) {
+          g.append('text').attr('class', 'lbl').attr('text-anchor', wide ? 'middle' : 'start')
+            .attr('x', wide ? p.x : b.x + 14).attr('y', b.y + b.h / 2 + 4.5 + (k - (lines.length - 1) / 2) * 17).text(text);
+        });
+      });
+      step.append('circle').attr('class', 'stop').attr('r', 12)
+        .attr('cx', function (p) { return p.x; }).attr('cy', function (p) { return p.y; });
+      step.append('text').attr('class', 'stop-n').attr('text-anchor', 'middle')
+        .attr('x', function (p) { return p.x; }).attr('y', function (p) { return p.y + 4; }).text(function (_, i) { return i + 1; });
+
+      geo = { a: a, z: z, len: len, on: on, pulse: pulse, step: step,
+        stops: pts.map(function (p) { return Math.hypot(p.x - a.x, p.y - a.y) / len; }) };
+      apply(u);
+    }
+
+    function apply(v) {
+      u = v;
+      if (!geo) return;
+      var p = pulseAt(v, geo.stops);
+      function lit(i) { return v > 0 && v * (N - 1) >= i - 1e-9; }
+      geo.on.attr('stroke-dashoffset', geo.len * (1 - p));
+      geo.pulse.attr('cx', geo.a.x + (geo.z.x - geo.a.x) * p).attr('cy', geo.a.y + (geo.z.y - geo.a.y) * p)
+        .style('opacity', v > 0 && v < 1 ? 1 : 0);
+      geo.step.classed('on', function (_, i) { return lit(i); });
+      lis.forEach(function (li, i) { li.classList.toggle('on', lit(i)); });
+    }
+
+    function finish() {
+      apply(1);
+      live.textContent = 'Flow played: ' + titles.join(', then ') + '. Only the core wrote to the ledger.';
+    }
+
+    function play() {
+      if (anim) anim.stop();
+      live.textContent = '';
+      if (!M || !M.animate || H.reduced()) { finish(); return; }
+      anim = M.animate(0, 1, { duration: 6.5, ease: 'linear', onUpdate: apply, onComplete: finish });
+    }
+
+    H.onResize(el, draw);
+    again.addEventListener('click', play);
+    if (M && M.inView && !H.reduced()) M.inView(el, function () { play(); }, { amount: 0.5 });
+    else apply(1);
+  }
+
+  // ---------------------------------------------------------------- build-plan progress (live from Helder.plan)
+
+  function planCard(ringEl, phasesEl) {
+    if (!H.plan.stats().total) return; // no plan data: the card keeps its own text
+    var SIZE = 124, R = 58, THICK = 10, TAU = 2 * Math.PI;
+    var arc = d3.arc().innerRadius(R - THICK).outerRadius(R).startAngle(0).cornerRadius(THICK / 2);
+    var svg = d3.select(ringEl).html('').append('svg').attr('role', 'img')
+      .attr('viewBox', '0 0 ' + SIZE + ' ' + SIZE).attr('width', SIZE).attr('height', SIZE);
+    var g = svg.append('g').attr('transform', 'translate(' + SIZE / 2 + ',' + SIZE / 2 + ')');
+    g.append('path').attr('d', arc({ endAngle: TAU })).style('fill', 'var(--surface-3)');
+    var fill = g.append('path').style('fill', 'var(--accent)');
+    var num = g.append('text').attr('class', 'lbl').attr('text-anchor', 'middle').attr('y', 3).style('font-size', '28px');
+    var sub = g.append('text').attr('text-anchor', 'middle').attr('y', 21).style('font-size', '11px');
+    var at = 0, total = 0, anim = null, started = false;
+
+    function ring(r) {
+      at = r;
+      fill.attr('d', r > 0 ? arc({ endAngle: r * TAU }) : null);
+      num.text(Math.round(r * total));
+    }
+
+    function phases(list) {
+      var row = d3.select(phasesEl).selectAll('div.pp').data(list, function (d) { return d.id; })
+        .join(function (enter) {
+          var r = enter.append('div').attr('class', 'pp'), top = r.append('div').attr('class', 'pp-top');
+          top.append('span');
+          top.append('b');
+          r.append('div').attr('class', 'bar').append('i');
+          return r;
+        });
+      row.select('span').text(function (d) { return d.id + ' ' + d.title; });
+      row.select('b').text(function (d) { return d.done + '/' + d.total + (d.total && d.done === d.total ? ' done' : ''); });
+      row.select('.bar').classed('done', function (d) { return d.total > 0 && d.done === d.total; })
+        .style('--v', function (d) { return d.total ? (100 * d.done) / d.total : 0; });
+    }
+
+    function render() {
+      var s = H.plan.stats();
+      total = s.total;
+      sub.text('of ' + s.total + ' tasks');
+      svg.attr('aria-label', s.done + ' of ' + s.total + ' tasks done');
+      phases(s.phases);
+      if (anim) anim.stop();
+      if (!M || !M.animate || H.reduced()) ring(s.ratio);
+      else anim = M.animate(at, s.ratio, { duration: 0.9, ease: H.ease, onUpdate: ring, onComplete: function () { ring(s.ratio); } });
+    }
+
+    function start() { started = true; render(); }
+    H.plan.onChange(function () { if (started) render(); });
+    if (M && M.inView && !H.reduced()) M.inView(ringEl, function () { start(); });
+    else start();
+  }
+
+  function planTiles() {
+    var s = H.plan.stats();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-plan]'), function (el) {
+      var n = el.getAttribute('data-plan') === 'tasks' ? s.total : s.phases.length;
+      if (!n) return; // no plan data: the number written in the page stays
+      if (!M || !M.inView || H.reduced()) { el.textContent = H.fmt.int(n); return; }
+      el.textContent = '0';
+      M.inView(el, function () { H.countUp(el, n); });
+    });
+  }
+
+  // ---------------------------------------------------------------- boot
+
+  guard('hero', function () { hero(document.getElementById('hero-stage')); });
+  guard('plan tiles', planTiles);
+  if (typeof d3 !== 'undefined') {
+    guard('flow', function () {
+      flow(document.getElementById('flow'), document.getElementById('flow-steps'),
+        document.getElementById('flow-live'), document.getElementById('flow-again'));
+    });
+    guard('plan card', function () { planCard(document.getElementById('plan-ring'), document.getElementById('plan-phases')); });
+  }
+
+  // A page restored from the back/forward cache has missed ticks made on the plan page in between.
+  window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Demo statement (fictional) for the Helder demo company as of 2026-11-17; not a real bank export. -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.08">
+  <BkToCstmrStmt>
+    <GrpHdr><MsgId>DEMO-20261117-1</MsgId><CreDtTm>2026-11-17T18:00:00+01:00</CreDtTm></GrpHdr>
+    <Stmt>
+      <Id>DEMO-STMT-20261117</Id>
+      <Acct><Id><IBAN>NL39DEMO1000000007</IBAN></Id><Ccy>EUR</Ccy></Acct>
+      <Ntry>
+        <Amt Ccy="EUR">753.30</Amt><CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-11-17</Dt></BookgDt>
+        <AcctSvcrRef>DEMO202611170001</AcctSvcrRef>
+        <NtryDtls><TxDtls>
+          <Amt Ccy="EUR">753.30</Amt><CdtDbtInd>CRDT</CdtDbtInd>
+          <RltdPties><Dbtr><Pty><Nm>Cateraar Tafelgeluk B.V.</Nm></Pty></Dbtr><DbtrAcct><Id><IBAN>NL09DEMO1168395069</IBAN></Id></DbtrAcct></RltdPties>
+          <RmtInf><Ustrd>Factuur 2026-1709</Ustrd></RmtInf>
+        </TxDtls></NtryDtls>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="EUR">636.12</Amt><CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-11-17</Dt></BookgDt>
+        <AcctSvcrRef>DEMO202611170002</AcctSvcrRef>
+        <NtryDtls><TxDtls>
+          <Amt Ccy="EUR">636.12</Amt><CdtDbtInd>CRDT</CdtDbtInd>
+          <RltdPties><Dbtr><Pty><Nm>Restaurant Vuur &amp; Vork</Nm></Pty></Dbtr><DbtrAcct><Id><IBAN>NL07DEMO1130123464</IBAN></Id></DbtrAcct></RltdPties>
+          <RmtInf><Ustrd>2026-1716</Ustrd></RmtInf>
+        </TxDtls></NtryDtls>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="EUR">653.35</Amt><CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-11-17</Dt></BookgDt>
+        <AcctSvcrRef>DEMO202611170003</AcctSvcrRef>
+        <NtryDtls><TxDtls>
+          <Amt Ccy="EUR">653.35</Amt><CdtDbtInd>CRDT</CdtDbtInd>
+          <RltdPties><Dbtr><Pty><Nm>Cateraar Tafelgeluk B.V.</Nm></Pty></Dbtr><DbtrAcct><Id><IBAN>NL09DEMO1168395069</IBAN></Id></DbtrAcct></RltdPties>
+          <RmtInf><Ustrd>fact. 20261728</Ustrd></RmtInf>
+        </TxDtls></NtryDtls>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="EUR">797.81</Amt><CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-11-17</Dt></BookgDt>
+        <AcctSvcrRef>DEMO202611170004</AcctSvcrRef>
+        <NtryDtls><TxDtls>
+          <Amt Ccy="EUR">797.81</Amt><CdtDbtInd>CRDT</CdtDbtInd>
+          <RltdPties><Dbtr><Pty><Nm>Pannenkoekenhuis De Koperen Pan</Nm></Pty></Dbtr><DbtrAcct><Id><IBAN>NL68DEMO1183703711</IBAN></Id></DbtrAcct></RltdPties>
+          <RmtInf><Ustrd>Betaling factuur 2026-1826, bedankt</Ustrd></RmtInf>
+        </TxDtls></NtryDtls>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="EUR">596.01</Amt><CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-11-17</Dt></BookgDt>
+        <AcctSvcrRef>DEMO202611170005</AcctSvcrRef>
+        <NtryDtls><TxDtls>
+          <Amt Ccy="EUR">596.01</Amt><CdtDbtInd>CRDT</CdtDbtInd>
+          <RltdPties><Dbtr><Pty><Nm>Restaurant Vuur &amp; Vork</Nm></Pty></Dbtr><DbtrAcct><Id><IBAN>NL07DEMO1130123464</IBAN></Id></DbtrAcct></RltdPties>
+          <RmtInf><Ustrd>Factuur 2026-1743</Ustrd></RmtInf>
+        </TxDtls></NtryDtls>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="EUR">2913.60</Amt><CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-11-17</Dt></BookgDt>
+        <AcctSvcrRef>DEMO202611170006</AcctSvcrRef>
+        <NtryDtls><TxDtls>
+          <Amt Ccy="EUR">2913.60</Amt><CdtDbtInd>DBIT</CdtDbtInd>
+          <RltdPties><Cdtr><Pty><Nm>Hanseatisches Rohkaffee-Kontor GmbH</Nm></Pty></Cdtr><CdtrAcct><Id><IBAN>DE77999900000451827360</IBAN></Id></CdtrAcct></RltdPties>
+          <RmtInf><Ustrd>Factuur HR-54644</Ustrd></RmtInf>
+        </TxDtls></NtryDtls>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="EUR">1028.50</Amt><CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-11-17</Dt></BookgDt>
+        <AcctSvcrRef>DEMO202611170007</AcctSvcrRef>
+        <NtryDtls><TxDtls>
+          <Amt Ccy="EUR">1028.50</Amt><CdtDbtInd>DBIT</CdtDbtInd>
+          <RltdPties><Cdtr><Pty><Nm>Wielink Autolease B.V.</Nm></Pty></Cdtr><CdtrAcct><Id><IBAN>NL77DEMO1727160502</IBAN></Id></CdtrAcct></RltdPties>
+          <RmtInf><Ustrd>Incasso lease bestelbus V-418-KD november 2026</Ustrd></RmtInf>
+        </TxDtls></NtryDtls>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="EUR">118.58</Amt><CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-11-17</Dt></BookgDt>
+        <AcctSvcrRef>DEMO202611170008</AcctSvcrRef>
+        <NtryDtls><TxDtls>
+          <Amt Ccy="EUR">118.58</Amt><CdtDbtInd>DBIT</CdtDbtInd>
+          <RltdPties><Cdtr><Pty><Nm>Belnet Zakelijk</Nm></Pty></Cdtr><CdtrAcct><Id><IBAN>NL96DEMO1719506181</IBAN></Id></CdtrAcct></RltdPties>
+          <RmtInf><Ustrd>Incasso internet en telefonie december 2026</Ustrd></RmtInf>
+        </TxDtls></NtryDtls>
+      </Ntry>
+    </Stmt>
+  </BkToCstmrStmt>
+</Document>

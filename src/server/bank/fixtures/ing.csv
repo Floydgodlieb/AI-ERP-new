@@ -1,0 +1,4 @@
+"Datum";"Naam / Omschrijving";"Rekening";"Tegenrekening";"Code";"Af Bij";"Bedrag (EUR)";"Mutatiesoort";"Mededelingen";"Saldo na mutatie";"Tag"
+"20260730";"Café De Gouden Lepel";"NL12BANK0123456789";"NL04BANK0417164300";"OV";"Bij";"739,80";"Overschrijving";"Naam: Café De Gouden Lepel Omschrijving: Factuur 2026-0002 IBAN: NL04BANK0417164300";"5739,80";""
+"20260728";"Branderij Van Dijk B.V.";"NL12BANK0123456789";"NL94BANK0502030405";"OV";"Af";"1526,00";"Overschrijving";"Naam: Branderij Van Dijk B.V. Omschrijving: VD-1001; dank ""team"" IBAN: NL94BANK0502030405";"4213,80";""
+"20260731";"Kosten zakelijk betaalpakket";"NL12BANK0123456789";"";"DV";"Af";"9,95";"Diversen";"1 jul t/m 31 jul 2026";"4203,85";""

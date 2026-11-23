@@ -1,0 +1,48 @@
+{
+  "name": "helder-erp",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Helder - AI-native, local-first ERP for Dutch SMBs",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"tsx watch src/server/index.ts < NUL\" \"vite\"",
+    "build": "vite build",
+    "start": "vite build && tsx src/server/index.ts",
+    "seed": "tsx src/server/seed/run.ts",
+    "verify": "tsx src/server/cli/verify.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.8",
+    "@tanstack/react-query": "^5.107.1",
+    "fast-xml-parser": "^5.12.1",
+    "hono": "^4.13.19",
+    "lucide-react": "^1.73.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5",
+    "recharts": "^3.10.1",
+    "unpdf": "^2.2.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.0.7",
+    "d3": "^7.9.2",
+    "motion": "^14.14.0",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.187.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  }
+}

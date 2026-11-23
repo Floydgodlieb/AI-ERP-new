@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Demo data. Written by hand in the style of another package: prefixed root, short prefixes, PartyName,
+     a price per 100 pieces with 4 decimals, freight as a document-level charge, a date with a time zone. -->
+<ubl:Invoice xmlns:ubl="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+             xmlns:a="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+             xmlns:b="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <b:UBLVersionID>2.1</b:UBLVersionID>
+  <b:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:nen.nl:nlcius:v1.0</b:CustomizationID>
+  <b:ID>VF-2026-00417</b:ID>
+  <b:IssueDate>2026-11-03+01:00</b:IssueDate>
+  <b:DueDate>2026-12-03</b:DueDate>
+  <b:InvoiceTypeCode>380</b:InvoiceTypeCode>
+  <b:Note>Bedankt voor uw bestelling</b:Note>
+  <b:DocumentCurrencyCode listID="ISO4217">EUR</b:DocumentCurrencyCode>
+  <a:OrderReference>
+    <b:ID>PO-88</b:ID>
+  </a:OrderReference>
+  <a:AccountingSupplierParty>
+    <a:Party>
+      <b:EndpointID schemeID="0106">99887766</b:EndpointID>
+      <a:PartyIdentification>
+        <b:ID schemeID="0106">99887766</b:ID>
+      </a:PartyIdentification>
+      <a:PartyName>
+        <b:Name>De Vries Horeca</b:Name>
+      </a:PartyName>
+      <a:PostalAddress>
+        <b:StreetName>Industrieweg 12</b:StreetName>
+        <b:CityName>Zaandam</b:CityName>
+        <b:PostalZone>1506 AB</b:PostalZone>
+        <a:Country>
+          <b:IdentificationCode>NL</b:IdentificationCode>
+        </a:Country>
+      </a:PostalAddress>
+      <a:PartyTaxScheme>
+        <b:CompanyID>NL998877665B01</b:CompanyID>
+        <a:TaxScheme>
+          <b:ID>VAT</b:ID>
+        </a:TaxScheme>
+      </a:PartyTaxScheme>
+      <a:PartyLegalEntity>
+        <b:RegistrationName>Groothandel De Vries &amp; Zn B.V. Caf&#233;service</b:RegistrationName>
+        <b:CompanyID schemeID="0106">99887766</b:CompanyID>
+      </a:PartyLegalEntity>
+      <a:Contact>
+        <b:ElectronicMail>facturen@devries-horeca.example</b:ElectronicMail>
+      </a:Contact>
+    </a:Party>
+  </a:AccountingSupplierParty>
+  <a:AccountingCustomerParty>
+    <a:Party>
+      <b:EndpointID schemeID="0106">12345678</b:EndpointID>
+      <a:PostalAddress>
+        <b:StreetName>Keizersgracht 1</b:StreetName>
+        <b:CityName>Amsterdam</b:CityName>
+        <b:PostalZone>1015 CJ</b:PostalZone>
+        <a:Country>
+          <b:IdentificationCode>NL</b:IdentificationCode>
+        </a:Country>
+      </a:PostalAddress>
+      <a:PartyLegalEntity>
+        <b:RegistrationName>Helder Demo B.V.</b:RegistrationName>
+      </a:PartyLegalEntity>
+    </a:Party>
+  </a:AccountingCustomerParty>
+  <a:PaymentMeans>
+    <b:PaymentMeansCode>30</b:PaymentMeansCode>
+    <b:PaymentID>VF-2026-00417</b:PaymentID>
+    <a:PayeeFinancialAccount>
+      <b:ID>NL91 ABNA 0417 1643 00</b:ID>
+    </a:PayeeFinancialAccount>
+  </a:PaymentMeans>
+  <a:AllowanceCharge>
+    <b:ChargeIndicator>true</b:ChargeIndicator>
+    <b:AllowanceChargeReason>Verzendkosten</b:AllowanceChargeReason>
+    <b:Amount currencyID="EUR">12.50</b:Amount>
+    <a:TaxCategory>
+      <b:ID>S</b:ID>
+      <b:Percent>21</b:Percent>
+      <a:TaxScheme>
+        <b:ID>VAT</b:ID>
+      </a:TaxScheme>
+    </a:TaxCategory>
+  </a:AllowanceCharge>
+  <a:TaxTotal>
+    <b:TaxAmount currencyID="EUR">39.23</b:TaxAmount>
+    <a:TaxSubtotal>
+      <b:TaxableAmount currencyID="EUR">174.00</b:TaxableAmount>
+      <b:TaxAmount currencyID="EUR">15.66</b:TaxAmount>
+      <a:TaxCategory>
+        <b:ID>S</b:ID>
+        <b:Percent>9.00</b:Percent>
+        <a:TaxScheme>
+          <b:ID>VAT</b:ID>
+        </a:TaxScheme>
+      </a:TaxCategory>
+    </a:TaxSubtotal>
+    <a:TaxSubtotal>
+      <b:TaxableAmount currencyID="EUR">112.25</b:TaxableAmount>
+      <b:TaxAmount currencyID="EUR">23.57</b:TaxAmount>
+      <a:TaxCategory>
+        <b:ID>S</b:ID>
+        <b:Percent>21</b:Percent>
+        <a:TaxScheme>
+          <b:ID>VAT</b:ID>
+        </a:TaxScheme>
+      </a:TaxCategory>
+    </a:TaxSubtotal>
+  </a:TaxTotal>
+  <a:LegalMonetaryTotal>
+    <b:LineExtensionAmount currencyID="EUR">273.75</b:LineExtensionAmount>
+    <b:TaxExclusiveAmount currencyID="EUR">286.25</b:TaxExclusiveAmount>
+    <b:TaxInclusiveAmount currencyID="EUR">325.48</b:TaxInclusiveAmount>
+    <b:ChargeTotalAmount currencyID="EUR">12.50</b:ChargeTotalAmount>
+    <b:PayableAmount currencyID="EUR">325.48</b:PayableAmount>
+  </a:LegalMonetaryTotal>
+  <a:InvoiceLine>
+    <b:ID>1</b:ID>
+    <b:InvoicedQuantity unitCode="KGM">12</b:InvoicedQuantity>
+    <b:LineExtensionAmount currencyID="EUR">174.00</b:LineExtensionAmount>
+    <a:Item>
+      <b:Description>Espressobonen, donker gebrand</b:Description>
+      <b:Name>Koffiebonen 1 kg</b:Name>
+      <a:ClassifiedTaxCategory>
+        <b:ID>S</b:ID>
+        <b:Percent>9.00</b:Percent>
+        <a:TaxScheme>
+          <b:ID>VAT</b:ID>
+        </a:TaxScheme>
+      </a:ClassifiedTaxCategory>
+    </a:Item>
+    <a:Price>
+      <b:PriceAmount currencyID="EUR">14.5000</b:PriceAmount>
+    </a:Price>
+  </a:InvoiceLine>
+  <a:InvoiceLine>
+    <b:ID>2</b:ID>
+    <b:InvoicedQuantity unitCode="C62">250.000</b:InvoicedQuantity>
+    <b:LineExtensionAmount currencyID="EUR">99.75</b:LineExtensionAmount>
+    <a:Item>
+      <b:Name>Papieren bekers 200 ml</b:Name>
+      <a:ClassifiedTaxCategory>
+        <b:ID>S</b:ID>
+        <b:Percent>21</b:Percent>
+        <a:TaxScheme>
+          <b:ID>VAT</b:ID>
+        </a:TaxScheme>
+      </a:ClassifiedTaxCategory>
+    </a:Item>
+    <a:Price>
+      <b:PriceAmount currencyID="EUR">39.9000</b:PriceAmount>
+      <b:BaseQuantity unitCode="C62">100</b:BaseQuantity>
+    </a:Price>
+  </a:InvoiceLine>
+</ubl:Invoice>

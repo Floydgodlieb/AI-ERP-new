@@ -1,0 +1,50 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [4 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 794 >>
+stream
+BT /F1 9 Tf 11 TL 36 817 Td
+(Cooperativa Cafetera Alto Mirador) '
+(Molenweg 37, 6038 Pitalito, Colombia) '
+(E-mail: facturen@cooperativacafeteraa.example) '
+T*
+(INVOICE) '
+(Invoice No: AM-2291) '
+(Invoice Date: 12 November 2026) '
+(Due Date: 27 December 2026) '
+(Bill To: De Zevende Boon Koffiebranders B.V., Roosterkade 14, 3311 ZB Dordrecht, Netherlands) '
+T*
+(Description                                Qty    Unit Price          Amount) '
+(Colombia Huila \(per kg\)                    140        $15.20       $2,128.00) '
+T*
+(Subtotal                                                           $2,128.00) '
+(Total Due \(USD\)                                                    $2,128.00) '
+T*
+(All amounts in US dollars \(USD\). Export sale, no VAT charged. Payment terms: 45 days net.) '
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000210 00000 n 
+0000000336 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1181
+%%EOF

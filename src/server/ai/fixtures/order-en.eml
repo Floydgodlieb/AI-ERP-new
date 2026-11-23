@@ -1,0 +1,38 @@
+Return-Path: <tom@harbourcoffee.example>
+Message-ID: <a81f2c0042@harbourcoffee.example>
+From: Tom Baker <tom@harbourcoffee.example>
+To: sales@demokoffiebar.example
+Subject: Order for next week
+Date: Tue, 10 Nov 2026 14:02:11 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_harbour_0042"
+
+This is a multi-part message in MIME format.
+--=_harbour_0042
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+Hi there,
+
+Could we please order the following for delivery next Tuesday:
+
+10 x Organic coffee beans 1kg
+4 boxes of Paper cups 250 pcs
+1 Barista milk jug 600ml
+
+Many thanks,
+Tom Baker
+Harbour Coffee Ltd
+
+--=_harbour_0042
+Content-Type: text/html; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+
+<html><body>
+<p>Hi there,</p>
+<p>Could we please order the following for delivery next Tuesday:</p>
+<ul><li>10 x Organic coffee beans 1kg</li><li>4 boxes of Paper cups 250 pcs</li><li>1 Barista milk jug 600ml</li></ul>
+<p>Many thanks,<br>Tom Baker<br>Harbour Coffee Ltd</p>
+</body></html>
+
+--=_harbour_0042--

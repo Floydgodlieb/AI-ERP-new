@@ -1,0 +1,103 @@
+@import 'tailwindcss';
+
+/* Design tokens. Components use these names only (bg-surface, text-ink-2, border-line, text-danger …),
+   never raw colours. `static` keeps every variable in the CSS so charts can use var(--color-chart-1) from JS. */
+@theme static {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+
+  --color-*: initial;
+  --color-white: #ffffff;
+
+  /* surfaces and lines */
+  --color-canvas: #f4f5f7; /* page background */
+  --color-surface: #ffffff; /* cards, tables, dialogs */
+  --color-sunken: #eceef2; /* table heads, hover, inactive fills */
+  --color-line: #e1e4ea;
+  --color-line-strong: #c5cad4;
+
+  /* text */
+  --color-ink: #0f172a;
+  --color-ink-2: #46536a; /* secondary */
+  --color-ink-3: #66728a; /* muted, still 4.5:1 on surface */
+
+  /* sidebar */
+  --color-nav: #0b1220;
+  --color-nav-hover: #18233a;
+  --color-nav-ink: #e5e9f0;
+  --color-nav-ink-2: #97a3b8;
+
+  /* brand / primary action */
+  --color-brand: #1c5cab;
+  --color-brand-hover: #184f95;
+  --color-brand-soft: #e6effb;
+  --color-on-brand: #ffffff;
+
+  /* semantic: the plain token is text/icon/solid fill, -soft is the tinted background */
+  --color-ok: #006300;
+  --color-ok-soft: #e5f4e5;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fdf2d8;
+  --color-danger: #b42323;
+  --color-danger-soft: #fdeaea;
+  --color-info: #0f5f8f;
+  --color-info-soft: #e3f1fa;
+
+  /* chart series: fixed order, never cycled (validated for colour-blind separation on white).
+     3, 4 and 5 are under 3:1 against the surface: always pair them with a label or a table view. */
+  --color-chart-1: #2a78d6;
+  --color-chart-2: #eb6834;
+  --color-chart-3: #1baf7a;
+  --color-chart-4: #eda100;
+  --color-chart-5: #e87ba4;
+  --color-chart-6: #008300;
+  --color-chart-7: #6250d6;
+  --color-chart-8: #e34948;
+  --color-chart-grid: #e1e4ea;
+  --color-chart-axis: #66728a;
+  --color-chart-band: #cde2fb; /* uncertainty band behind series 1 */
+  --color-chart-muted: #c5cad4; /* comparison / previous period */
+
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  --shadow-*: initial;
+  --shadow-xs: 0 1px 1px rgb(15 23 42 / 0.05);
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06), 0 1px 3px rgb(15 23 42 / 0.08);
+  --shadow-md: 0 4px 12px rgb(15 23 42 / 0.1);
+  --shadow-lg: 0 16px 40px rgb(15 23 42 / 0.2);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+  html {
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role='button'],
+  summary {
+    cursor: pointer;
+  }
+  dialog::backdrop {
+    background: rgb(11 18 32 / 0.45);
+  }
+}
