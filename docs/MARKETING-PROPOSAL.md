@@ -1,6 +1,5 @@
 # Marketing proposal — campaign attribution in Helder
 
-Prepared by Anastasia · 30 November 2026
 
 Status — Proposal for Tijn’s PRD review and Floyd’s technical assessment. Campaign tracking and sales-entry commands described here are proposed functionality.
 
