@@ -1,8 +1,5 @@
 # Marketing proposal — campaign attribution in Helder
 
-
-Status — Proposal for Tijn’s PRD review and Floyd’s technical assessment. Campaign tracking and sales-entry commands described here are proposed functionality.
-
 ## Concept
 
 Let the operator optionally record the marketing campaign or channel associated with a sale. Helder saves the source with the approved sales document and provides a small report of sales documents and their value by campaign.
