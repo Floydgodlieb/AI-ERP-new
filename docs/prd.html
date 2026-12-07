@@ -144,7 +144,7 @@ main { padding-bottom: 56px; }
 </head>
 <body data-page="prd">
 <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Helder <small>docs</small></a>
-<nav class="nav" aria-label="Documents"><a href="index.html" data-nav="index">Overview</a><a href="prd.html" data-nav="prd">PRD</a><a href="architecture.html" data-nav="blueprint">Blueprint</a><a href="build-plan.html" data-nav="plan">Build plan</a></nav>
+<nav class="nav" aria-label="Documents"><a href="index.html" data-nav="index">Overview</a><a href="prd.html" data-nav="prd">PRD</a><a href="architecture.html" data-nav="blueprint">Blueprint</a><a href="build-plan.html" data-nav="plan">Build plan</a><a href="privacy.html" data-nav="privacy">Privacy</a></nav>
 <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></header>
 
 <div class="doc"><nav class="toc" id="toc" aria-label="On this page"></nav><main>
@@ -163,35 +163,36 @@ main { padding-bottom: 56px; }
 
   <div class="prd-cols reveal" data-stagger>
     <div class="card">
-      <div class="prd-card-head"><h3>Built and tested</h3><span class="status good">745 tests pass</span></div>
+      <div class="prd-card-head"><h3>Built and tested</h3><span class="status good">1278 tests pass</span></div>
       <ul>
-        <li>The financial core: ledger, invoices and bills, stock, payments, bank matching, purchase orders, proposals, the tax return, reports and integrity checks.</li>
-        <li>The Dutch rules pack and e-invoicing.</li>
-        <li>The local AI engine: reading documents, reading invoices, understanding commands and picking cost categories, each with a fallback that needs no AI.</li>
-        <li>The forecast maths: cash, demand per product and unusual figures.</li>
-        <li>The frame of the screens: design system, charts and drill-down.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <div class="prd-card-head"><h3>Being built now</h3><span class="status warn">In progress</span></div>
-      <ul>
-        <li>The API: the doors between the screens and the core.</li>
-        <li>Importing a bank file and matching its lines.</li>
-        <li>The document pipeline: from a dropped file to a proposal.</li>
-        <li>The insights and forecast services.</li>
+        <li>The financial core, the Dutch rules pack and e-invoicing.</li>
+        <li>The local AI: from a dropped document or a typed sentence to a proposal, each with a fallback that needs no AI.</li>
+        <li>Bank file import and matching, insights, the cash and demand forecasts.</li>
+        <li>All twelve areas on screen, in Dutch and English, on a phone and a desktop.</li>
         <li>Twelve months of demo data for a fictional company.</li>
+        <li>The <a href="../research/final-review.md">final review</a>: 35 findings, 33 fixed, 2 minor ones open.</li>
       </ul>
     </div>
     <div class="card">
-      <div class="prd-card-head"><h3>Not started</h3><span class="status">Planned</span></div>
+      <div class="prd-card-head"><h3>Built, check not fully met</h3><span class="status warn">11 tasks open</span></div>
       <ul>
-        <li>The twelve screens.</li>
-        <li>The final review, in which people who did not write the code try to break it.</li>
-        <li>The instructions for starting the product.</li>
+        <li>Not every figure on the overview opens its bookings.</li>
+        <li>The what-if levers ask the local server instead of calculating in the browser.</li>
+        <li>An approved bill becomes a draft; posting it is a second, separate step.</li>
+        <li>The rest is listed in the <a href="build-plan.html">build plan</a>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="prd-card-head"><h3>Not started</h3><span class="status">Next</span></div>
+      <ul>
+        <li>A test with real business owners.</li>
+        <li>A check of the books by an accountant, with bulk data recalculated by separate code.</li>
+        <li>A measured score for the AI on a large set of invoices.</li>
+        <li>Campaign tracking: a <a href="MARKETING-PROPOSAL.md">proposal</a>, not yet decided.</li>
       </ul>
     </div>
   </div>
-  <p class="prd-note reveal">Status on 16 November 2026. This page describes the product as designed and says where something exists only on paper. The demos run inside this page with made-up numbers; they are not the product. Every name, amount and document shown is fictional. The full task list is in the <a href="build-plan.html">build plan</a>; how the parts fit together is in the <a href="architecture.html">blueprint</a>.</p>
+  <p class="prd-note reveal">Status on 7 December 2026. This page describes the product as designed and says where the product differs. The demos run inside this page with made-up numbers; they are not the product. Every name, amount and document shown is fictional. The full task list is in the <a href="build-plan.html">build plan</a>; how the parts fit together is in the <a href="architecture.html">blueprint</a>.</p>
 </section>
 
 <!-- ============================================================ 1. problem -->
@@ -331,7 +332,7 @@ main { padding-bottom: 56px; }
         <li data-seen="Definite, Luca IQ, ClaimKit, Sintropix" data-in="v1">
           <strong>Click through to the source; what is filed is sealed</strong>
           <p>Every figure opens the exact records that produced it. A finished filing is stored with its inputs, so it can be shown again as it was.</p>
-          <p><span class="prd-k">Helder</span>Every figure opens its bookings and the document behind them (principle 4). Filing the VAT return stores a snapshot and locks the period. Built in the core; the screens are not built yet.</p>
+          <p><span class="prd-k">Helder</span>Every figure opens its bookings and the document behind them (principle 4). Filing the VAT return stores a snapshot and locks the period. Built, on screen too.</p>
         </li>
         <li data-seen="Definite, Rex, SpaceFlow, Asakana" data-in="v1">
           <strong>A trace of who prepared and who approved</strong>
@@ -416,7 +417,7 @@ main { padding-bottom: 56px; }
         <div class="fig-title" id="prd-day-title">One day of the owner, as designed</div>
         <div class="fig-sub">Look at who does each step: Helder prepares, you decide, the books follow.</div>
       </div>
-      <span class="demo-badge">Design, not yet built</span>
+      <span class="demo-badge">Illustration of the design</span>
     </div>
     <div class="fig-body prd-day-wrap" data-mount="prd-day"
       data-note-all="Fifteen steps in one day. Read each column from top to bottom."
@@ -461,7 +462,7 @@ main { padding-bottom: 56px; }
         </div>
       </div>
     </div>
-    <figcaption class="fig-foot">A drawing of the design in <a href="ARCHITECTURE.md">ARCHITECTURE.md</a>, section 9. The screens are not built yet, so nobody has lived this day. Names, times and numbers are made up.</figcaption>
+    <figcaption class="fig-foot">A drawing of the design in <a href="ARCHITECTURE.md">ARCHITECTURE.md</a>, section 9. The screens exist, but no real owner has lived this day yet. Names, times and numbers are made up.</figcaption>
   </figure>
 </section>
 
@@ -523,7 +524,7 @@ main { padding-bottom: 56px; }
   <div class="sec-head">
     <div class="eyebrow">4 · What success looks like</div>
     <h2>Five outcomes, each with its checks</h2>
-    <p>The brief names five outcomes. Each one gets acceptance criteria: statements that are true or false, with the check that decides. Most checks are a task in the build plan, so meeting the criterion and ticking the task are the same event. The last part of every row says where it stands on 16 November 2026.</p>
+    <p>The brief names five outcomes. Each one gets acceptance criteria: statements that are true or false, with the check that decides. Most checks are a task in the build plan, so meeting the criterion and ticking the task are the same event. The last part of every row says where it stands on 7 December 2026.</p>
   </div>
   <nav class="row prd-jump reveal" aria-label="The five outcomes">
     <a class="btn" href="#o1">1 Instant clarity</a>
@@ -540,17 +541,17 @@ main { padding-bottom: 56px; }
       <li>
         <p><span class="prd-id">1.1</span>Every figure on the overview opens the bookings behind it, down to the source document.</p>
         <p><span class="prd-k">Check</span>Build-plan <a href="build-plan.html#task-4-1">task 4.1</a>: click each figure and arrive at its journal lines.</p>
-        <p><span class="status warn">Data built, screen not started</span></p>
+        <p><span class="status warn">Built; some charts do not open their bookings</span></p>
       </li>
       <li>
         <p><span class="prd-id">1.2</span>The overview shows at most four counts of work that needs the owner. The same counts appear on the menu and in the queues, and they never differ.</p>
         <p><span class="prd-k">Check</span>All three read one query. Compare the three places on the demo data.</p>
-        <p><span class="status warn">In progress</span></p>
+        <p><span class="status good">Built and tested</span></p>
       </li>
       <li>
         <p><span class="prd-id">1.3</span>Four kinds of insight appear without being asked for: how long the money lasts, a shift in margin, a tax payment coming due and a product about to run out. Each links to its evidence and ends in one action.</p>
         <p><span class="prd-k">Check</span><a href="build-plan.html#task-3-5">Task 3.5</a>: on the demo year every detector fires at least once.</p>
-        <p><span class="status warn">Maths built, service in progress</span></p>
+        <p><span class="status warn">Built; two detectors have nothing to find in the demo year</span></p>
       </li>
       <li>
         <p><span class="prd-id">1.4</span>Every list and report appears within 200 milliseconds on the demo data.</p>
@@ -571,18 +572,18 @@ main { padding-bottom: 56px; }
       </li>
       <li>
         <p><span class="prd-id">2.2</span>Moving a lever redraws the chart, the runway and the lowest balance at once, without a call to the server.</p>
-        <p><span class="prd-k">Check</span><a href="build-plan.html#task-4-8">Task 4.8</a>. The forecast code is written to run in the browser.</p>
-        <p><span class="status warn">Engine built, screen not started</span></p>
+        <p><span class="prd-k">Check</span><a href="build-plan.html#task-4-8">Task 4.8</a>. The screen now asks the local server at every change.</p>
+        <p><span class="status warn">Built, with a call to the local server</span></p>
       </li>
       <li>
         <p><span class="prd-id">2.3</span>The forecast shows a likely range, and says how far off its method was on the company's own past months. That replay is called a back-test.</p>
         <p><span class="prd-k">Check</span>The engine returns its back-test error with every forecast; the screen prints it.</p>
-        <p><span class="status warn">Engine built, screen not started</span></p>
+        <p><span class="status good">Built and tested</span></p>
       </li>
       <li>
         <p><span class="prd-id">2.4</span>For each stock item: the expected demand, the stock level at which to reorder, and a date to order by, with the arithmetic shown.</p>
         <p><span class="prd-k">Check</span><a href="build-plan.html#task-2-16">Task 2.16</a> on made-up sales with a known pattern, then <a href="build-plan.html#task-4-6">task 4.6</a> on screen.</p>
-        <p><span class="status warn">Maths built, screen not started</span></p>
+        <p><span class="status good">Built and tested</span></p>
       </li>
     </ul>
   </article>
@@ -607,22 +608,22 @@ main { padding-bottom: 56px; }
       <li>
         <p><span class="prd-id">3.1</span>Every transaction can also be entered by hand, without AI. A new invoice needs only a customer and its lines; the rest is filled in.</p>
         <p><span class="prd-k">Check</span>The tests of the core, then <a href="build-plan.html#task-4-4">task 4.4</a> on screen.</p>
-        <p><span class="status warn">Core built, screens not started</span></p>
+        <p><span class="status good">Built and tested</span></p>
       </li>
       <li>
         <p><span class="prd-id">3.2</span>A document dropped in the inbox becomes exactly one proposal, and none when it is dropped a second time. This holds for a PDF with text in it, the text of an e-mail and an e-invoice.</p>
         <p><span class="prd-k">Check</span><a href="build-plan.html#task-3-3">Task 3.3</a> on the sample documents.</p>
-        <p><span class="status warn">In progress</span></p>
+        <p><span class="status good">Built and tested</span></p>
       </li>
       <li>
         <p><span class="prd-id">3.3</span>A wrong sum on a document, even one cent, shows up as a failed check next to the field. It is never corrected in silence.</p>
         <p><span class="prd-k">Check</span><a href="build-plan.html#task-3-3">Tasks 3.3</a> and <a href="build-plan.html#task-4-2">4.2</a>.</p>
-        <p><span class="status warn">Checks built, screen not started</span></p>
+        <p><span class="status warn">Built; failed checks are in a list, not next to the field</span></p>
       </li>
       <li>
         <p><span class="prd-id">3.4</span>A command typed in Dutch or in English is understood the same way with the language model on and off.</p>
         <p><span class="prd-k">Check</span><a href="build-plan.html#task-3-4">Task 3.4</a>: the same test sentences in both modes.</p>
-        <p><span class="status warn">Reading built, service not finished</span></p>
+        <p><span class="status warn">Built; not compared sentence by sentence in both modes</span></p>
       </li>
       <li>
         <p><span class="prd-id">3.5</span>Approving a proposal writes exactly what typing the same transaction by hand would write, and marks it as approved from AI.</p>
@@ -665,7 +666,7 @@ main { padding-bottom: 56px; }
       <li>
         <p><span class="prd-id">4.1</span>No request leaves the computer. The only address Helder calls is Ollama on the same machine. No fonts from the web, no usage tracking.</p>
         <p><span class="prd-k">Check</span><a href="build-plan.html#task-6-3">Task 6.3</a>: search the code and watch the running product for outgoing requests.</p>
-        <p><span class="status">Rule in force, review not started</span></p>
+        <p><span class="status good">Built and tested</span></p>
       </li>
       <li>
         <p><span class="prd-id">4.2</span>The server answers only the computer it runs on and refuses a request that names any other host.</p>
@@ -680,7 +681,7 @@ main { padding-bottom: 56px; }
       <li>
         <p><span class="prd-id">4.4</span>With the model off, no screen shows an error and every proposal names the engine <code>rules</code>.</p>
         <p><span class="prd-k">Check</span><a href="build-plan.html#task-5-2">Task 5.2</a>: every AI feature once with Ollama on, once with it off.</p>
-        <p><span class="status">Not started</span></p>
+        <p><span class="status warn">All screens work with the model off; not every feature was compared</span></p>
       </li>
     </ul>
   </article>
@@ -697,7 +698,7 @@ main { padding-bottom: 56px; }
       <li>
         <p><span class="prd-id">5.2</span>The command <code>npm run verify</code> reports every check as ok: after long random series of transactions, and after the demo year.</p>
         <p><span class="prd-k">Check</span><a href="build-plan.html#task-2-11">Task 2.11</a> for the random series, <a href="build-plan.html#task-3-7">task 3.7</a> for the demo year.</p>
-        <p><span class="status warn">Random series pass, demo year in progress</span></p>
+        <p><span class="status good">Built and tested</span></p>
       </li>
       <li>
         <p><span class="prd-id">5.3</span>Every amount in the books is computed by plain code in whole cents. An amount read by the model is only an input that is recomputed and compared.</p>
@@ -712,7 +713,7 @@ main { padding-bottom: 56px; }
       <li>
         <p><span class="prd-id">5.5</span>No text inside a document or a command can make Helder book something without approval, and no AI code can reach a function that writes to the books.</p>
         <p><span class="prd-k">Check</span><a href="build-plan.html#task-6-2">Task 6.2</a>: a reviewer who did not write the code attacks it with hostile documents.</p>
-        <p><span class="status">Built by design, attack not started</span></p>
+        <p><span class="status good">Built, attacked by reviewers and tested</span></p>
       </li>
     </ul>
   </article>
@@ -972,8 +973,8 @@ main { padding-bottom: 56px; }
       <p><span class="prd-k">Answer</span>Reading runs in the background and the inbox shows progress. The reader without AI answers at once. Which small model to recommend is an open question.</p>
     </li>
     <li>
-      <p><span class="prd-id">R3</span><strong>Nobody has used it.</strong> The screens do not exist yet, so &ldquo;few clicks&rdquo; and &ldquo;no jargon&rdquo; are intentions, not findings.</p>
-      <p><span class="prd-k">Answer</span>The plan has a screen check on a phone, on a desktop and for plain words (phase 7). It is done by the builders. A test with a real owner is not planned yet.</p>
+      <p><span class="prd-id">R3</span><strong>No business owner has used it.</strong> &ldquo;Few clicks&rdquo; and &ldquo;no jargon&rdquo; were checked by the builders only, so they are not findings yet.</p>
+      <p><span class="prd-k">Answer</span>Every screen was checked on a phone and a desktop size. The team is preparing interviews and demos with small companies.</p>
     </li>
     <li>
       <p><span class="prd-id">R4</span><strong>We read a Dutch tax rule wrong, or it changes.</strong> The Dutch fact sheet was checked claim by claim, but some points could not be confirmed on the tax office's own pages.</p>
@@ -993,7 +994,7 @@ main { padding-bottom: 56px; }
     </li>
     <li>
       <p><span class="prd-id">R8</span><strong>One file on one computer.</strong> If that computer breaks, the books are gone unless a copy exists.</p>
-      <p><span class="prd-k">Answer</span>The architecture does not yet say how copies are made. Open.</p>
+      <p><span class="prd-k">Answer</span>Stop the app and copy the <code>data</code> folder; the README says how. Helder does not make copies by itself.</p>
     </li>
     <li>
       <p><span class="prd-id">R9</span><strong>The evidence behind section 1 is thin in places.</strong> Reviews are written by people who chose to write. The startup benchmark comes from marketing pages; no product was used.</p>
@@ -1014,7 +1015,7 @@ main { padding-bottom: 56px; }
 
 </main></div>
 
-<footer class="foot">Helder docs, written 16 Nov 2026. Sources: <code>docs/ARCHITECTURE.md</code> and the notes in <code>research/</code>. Like the product, this page loads nothing from the network.</footer>
+<footer class="foot">Helder docs, written 16 Nov 2026, status updated 7 Dec 2026. Sources: <code>docs/ARCHITECTURE.md</code> and the notes in <code>research/</code>. Like the product, this page loads nothing from the network.</footer>
 
 <script src="vendor/d3.min.js"></script>
 <script src="vendor/motion.js"></script>

@@ -11,6 +11,7 @@
     "dev": "concurrently -k -n api,web -c blue,green \"tsx watch src/server/index.ts < NUL\" \"vite\"",
     "build": "vite build",
     "start": "vite build && tsx src/server/index.ts",
+    "demo": "vite build && tsx src/server/demo.ts",
     "seed": "tsx src/server/seed/run.ts",
     "verify": "tsx src/server/cli/verify.ts",
     "test": "vitest run",

@@ -1,3 +1,4 @@
+import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
@@ -60,6 +61,80 @@ const SCHEMA = { type: 'object', properties: { answer: { type: 'string' } }, req
 const Answer = z.object({ answer: z.string() })
 const ask = (over: Partial<Parameters<typeof generateJson<{ answer: string }>>[0]> = {}) =>
   generateJson({ settings: settings(), system: 'SYS', prompt: 'Is het waar?', schema: SCHEMA, parse: Answer, numPredict: 64, timeoutMs: 2000, ...over })
+
+// ---------------------------------------------------------------- nothing leaves this computer
+
+describe('models that run on Ollama\'s servers', () => {
+  const cloud = [
+    { ...model('gemma4:cloud'), remote_host: 'https://ollama.com:443', remote_model: 'gemma4' },
+    { ...model('mistral-small3.2:latest'), remote_host: 'https://ollama.com:443' }, // an innocent name that Helder would prefer
+    { ...model('mijn-model:latest'), remote_model: 'gemma4:31b' },
+    model('gpt-oss:120b-cloud'), model('gemma4:cloud'), // marked by name only
+  ]
+  it.each([null, 'gemma4:cloud', 'mistral-small3.2', 'mijn-model'])('are never listed or asked (configured: %s)', async (configured) => {
+    tags = { models: cloud }
+    expect(await aiStatus(settings({ model: configured }))).toEqual({ available: false, engine: 'rules', model: null, models: [] })
+    expect(await ask({ settings: settings({ model: configured }) })).toBeNull()
+    expect(calls).toEqual([])
+
+    tags = { models: [...cloud, model('llama3.1:latest')] }
+    expect((await aiStatus(settings({ model: configured }))).models.map((m) => m.name)).toEqual(['llama3.1:latest'])
+    expect((await ask({ settings: settings({ model: configured }) }))?.engine).toBe('ollama:llama3.1:latest')
+  })
+})
+
+it('asks nothing at an address that is not on this computer, whatever the database says', async () => {
+  for (const base_url of ['http://192.0.2.1:11434', 'https://ollama.com', 'http://127.0.0.1.example.com', 'http://localhost@192.0.2.1', url + '/elsewhere', ''])
+    expect([await ask({ settings: settings({ base_url }) }), (await aiStatus(settings({ base_url }))).available], base_url).toEqual([null, false])
+  expect([calls.length, tagCalls]).toEqual([0, 0])
+})
+
+it('does not send the document through a proxy that the computer is set up with', async () => {
+  let proxied = 0
+  const proxy = createServer((_req, res) => { proxied++; res.end('{}') }).on('connect', (_req, socket) => { proxied++; socket.destroy() }).listen(0, '127.0.0.1')
+  await once(proxy, 'listening')
+  const address = `http://127.0.0.1:${(proxy.address() as AddressInfo).port}`
+  // a process of its own: Node reads these variables once, when it starts
+  const script = `import { z } from 'zod'; import { generateJson } from './src/server/ai/engine.ts'
+    await fetch(${JSON.stringify(url)} + '/api/tags').catch(() => {}) // control: an ordinary request does go through the proxy
+    const r = await generateJson({ settings: ${JSON.stringify(settings())}, system: 'SYS', prompt: 'document', schema: {}, parse: z.object({ answer: z.string() }), numPredict: 9, timeoutMs: 5000 })
+    console.log(r?.data.answer)`
+  const child = spawn(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', script], { env: { ...process.env, NODE_USE_ENV_PROXY: '1', HTTP_PROXY: address, http_proxy: address, NO_PROXY: '', no_proxy: '' } })
+  let out = ''
+  child.stdout.on('data', (d) => (out += d))
+  child.stderr.on('data', (d) => (out += d))
+  await once(child, 'close')
+  expect(out.trim()).toBe('ja')
+  expect(proxied).toBe(1) // the control only
+  proxy.closeAllConnections()
+  proxy.close()
+})
+
+it('is not blocked by a program that answers with a protocol switch', async () => {
+  const odd = createServer((req, res) => {
+    if (req.url === '/api/tags') return void res.end(JSON.stringify(tags))
+    req.socket.write('HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\nUpgrade: x\r\n\r\n')
+  }).listen(0, '127.0.0.1')
+  await once(odd, 'listening')
+  expect(await ask({ settings: settings({ base_url: `http://127.0.0.1:${(odd.address() as AddressInfo).port}` }) })).toBeNull()
+  expect((await ask())?.data).toEqual({ answer: 'ja' }) // the next question is answered
+  odd.closeAllConnections()
+  odd.close()
+})
+
+it('does not follow a redirect with the document in it', async () => {
+  let reached = 0
+  const other = createServer((_req, res) => { reached++; res.end(JSON.stringify(done({ answer: 'ja' }))) }).listen(0, '127.0.0.1')
+  await once(other, 'listening')
+  const front = createServer((req, res) => {
+    if (req.url === '/api/tags') return void res.end(JSON.stringify(tags))
+    res.writeHead(307, { Location: `http://127.0.0.1:${(other.address() as AddressInfo).port}/api/chat` }).end()
+  }).listen(0, '127.0.0.1')
+  await once(front, 'listening')
+  expect(await ask({ settings: settings({ base_url: `http://127.0.0.1:${(front.address() as AddressInfo).port}` }) })).toBeNull()
+  expect(reached).toBe(0)
+  for (const s of [other, front]) { s.closeAllConnections(); s.close() }
+})
 
 // ---------------------------------------------------------------- generateJson
 

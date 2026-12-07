@@ -1,5 +1,6 @@
 // The only code that talks to the local Ollama daemon. It fails soft: any problem yields
 // available:false / null, and the caller uses its rule-based fallback.
+import { Agent, request } from 'node:http'
 import { totalmem } from 'node:os'
 import type { z } from 'zod'
 import type { AiSettings } from '../../shared/types'
@@ -14,16 +15,53 @@ const TEXT_ORDER = [
 ]
 const VISION_ORDER = ['qwen3-vl', 'gemma4', 'qwen3.5', 'ministral-3', 'mistral-small3.2', 'granite3.2-vision', 'llama3.2-vision']
 
-const base = (s: AiSettings) => s.base_url.replace(/\/+$/, '')
+/** The origin of an address on this computer, else null. The one rule for where document text may go. */
+export function localOrigin(text: string): string | null {
+  const url = URL.canParse(text) ? new URL(text) : null
+  return url && url.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(url.hostname) && !url.username && !url.password && url.pathname === '/' && !url.search && !url.hash ? url.origin : null
+}
+
+// An agent of its own, not fetch: fetch can be told by environment variables to send even a local request through a
+// company proxy. node:http does not follow redirects either.
+const agent = new Agent()
+
+/** JSON from the daemon. Throws when the address is not on this computer, on a status other than 2xx, or on timeout. */
+function call(settings: AiSettings, path: string, timeoutMs: number, body?: object): Promise<unknown> {
+  const origin = localOrigin(settings.base_url) // checked on saving too, but the database may have been edited outside Helder
+  if (!origin) return Promise.reject(new Error('the AI address is not on this computer'))
+  return new Promise((resolve, reject) => {
+    const req = request(origin + path, { agent, method: body ? 'POST' : 'GET', headers: body && { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(timeoutMs) }, async (res) => {
+      try {
+        const chunks: Buffer[] = []
+        for await (const c of res) chunks.push(c)
+        if (res.statusCode! < 200 || res.statusCode! > 299) throw new Error(`status ${res.statusCode}`)
+        resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')))
+      } catch (e) {
+        reject(e)
+      }
+    })
+    // without this a 101 answer ends in neither a response nor an error, and the queue would wait forever
+    req.on('upgrade', (_res, socket) => {
+      socket.destroy()
+      reject(new Error('unexpected upgrade'))
+    })
+    req.on('error', reject).end(body && JSON.stringify(body))
+  })
+}
+
 const isA = (name: string, pref: string) => name === pref || name.startsWith(pref + (pref.includes(':') ? '-' : ':'))
 
-/** Installed generative models, or null when the daemon does not answer within 1.5 s. */
+// Ollama offers models that run on its own servers through the same local address; the text would leave this computer.
+// remote_host / remote_model mark them in /api/tags; the name is checked too, in case a version leaves those out.
+type Tag = { name: string; size: number; capabilities?: string[]; remote_host?: string; remote_model?: string }
+const isLocal = (m: Tag) => !m.remote_host && !m.remote_model && !/[:-]cloud$/i.test(m.name)
+
+/** Generative models that run on this computer, or null when the daemon does not answer within 1.5 s. */
 async function installed(settings: AiSettings): Promise<AiModel[] | null> {
   try {
-    const res = await fetch(`${base(settings)}/api/tags`, { signal: AbortSignal.timeout(1500) })
-    if (!res.ok) return null
-    const tags = (await res.json()) as { models?: { name: string; size: number; capabilities?: string[] }[] }
+    const tags = (await call(settings, '/api/tags', 1500)) as { models?: Tag[] }
     return (tags.models ?? [])
+      .filter(isLocal)
       .filter((m) => !m.capabilities || m.capabilities.includes('completion')) // drops embedding-only models
       .map((m) => ({ name: m.name, size: m.size, vision: !!m.capabilities?.includes('vision') }))
   } catch {
@@ -83,26 +121,19 @@ async function generate<T>(req: GenerateRequest<T>): Promise<Generated<T> | null
     const model = models && choose(models, settings.model, !!req.images?.length)
     if (!model) return null
     // shortcut: a cold model load (3-5 s here, longer from a cold disk) counts against timeoutMs; add time when the model is not in /api/ps if first calls time out.
-    const res = await fetch(`${base(settings)}/api/chat`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(req.timeoutMs),
-      body: JSON.stringify({
-        model: model.name,
-        stream: false,
-        think: false,
-        format: req.schema,
-        keep_alive: '30m',
-        messages: [
-          { role: 'system', content: req.system },
-          { role: 'user', content: req.prompt, ...(req.images?.length ? { images: req.images } : {}) },
-        ],
-        // the same num_ctx everywhere: changing it reloads the model. Never num_gpu.
-        options: { temperature: 0, seed: 42, num_ctx: 8192, num_predict: req.numPredict },
-      }),
-    })
-    if (!res.ok) return null
-    const out = (await res.json()) as { message?: { content?: string }; done_reason?: string; prompt_eval_count?: number }
+    const out = (await call(settings, '/api/chat', req.timeoutMs, {
+      model: model.name,
+      stream: false,
+      think: false,
+      format: req.schema,
+      keep_alive: '30m',
+      messages: [
+        { role: 'system', content: req.system },
+        { role: 'user', content: req.prompt, ...(req.images?.length ? { images: req.images } : {}) },
+      ],
+      // the same num_ctx everywhere: changing it reloads the model. Never num_gpu.
+      options: { temperature: 0, seed: 42, num_ctx: 8192, num_predict: req.numPredict },
+    })) as { message?: { content?: string }; done_reason?: string; prompt_eval_count?: number }
     if (out.done_reason === 'length') return null
     // A prompt longer than num_ctx is cut silently and the model then invents values. The only sign is a low
     // token count (it includes cached tokens). Whitespace runs count once: layout padding costs about one token

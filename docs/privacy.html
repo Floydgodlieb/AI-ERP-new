@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Helder docs</title>
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('helder.docs.theme');if(t)d.dataset.theme=t}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!window.Helder)d.classList.remove('motion')},2500)}})();</script>
+<style>
+/* page-specific only */
+.gap { margin: 32px 0 12px; }
+.pv { width: 100%; border-collapse: collapse; }
+.pv th, .pv td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.pv th { width: 32%; font-weight: 600; text-transform: none; letter-spacing: 0; white-space: normal; }
+.pv-list { max-width: 88ch; margin: 0; padding-left: 1.3em; display: grid; gap: 8px; color: var(--text-secondary); }
+.foot { padding: 18px clamp(16px, 4vw, 56px) 36px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.85rem; }
+</style>
+</head>
+<body data-page="privacy">
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Helder <small>docs</small></a>
+<nav class="nav" aria-label="Documents"><a href="index.html" data-nav="index">Overview</a><a href="prd.html" data-nav="prd">PRD</a><a href="architecture.html" data-nav="blueprint">Blueprint</a><a href="build-plan.html" data-nav="plan">Build plan</a><a href="privacy.html" data-nav="privacy">Privacy</a></nav>
+<button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></header>
+
+<main>
+
+<section class="sec" id="privacy" data-title="Privacy" lang="en">
+  <div class="sec-head">
+    <div class="eyebrow">Privacy</div>
+    <h1>Your data stays on your computer</h1>
+    <p>Helder is a program on your own computer, not a website. The makers of Helder receive nothing: no invoices, no figures, no usage data. This page says how that works, how it was checked and what you have to arrange yourself.</p>
+  </div>
+  <div class="grid" style="--min: 280px">
+    <div class="card">
+      <h3>Nothing is sent</h3>
+      <p>Helder has no cloud and no account. It can only be opened on the computer it runs on; other computers are refused.</p>
+    </div>
+    <div class="card">
+      <h3>The AI is local too</h3>
+      <p>The language model runs on your computer through the free program Ollama. Ollama also offers models on its own servers; Helder never uses those. You can also switch the AI off.</p>
+    </div>
+    <div class="card">
+      <h3>You approve</h3>
+      <p>The AI only prepares proposals. It cannot pay or send anything. One thing can be booked without a click, and only if you switch it on: a bank line that matches an invoice exactly.</p>
+    </div>
+  </div>
+  <h3 class="gap">Where your data is</h3>
+  <div class="table-wrap">
+    <table class="pv">
+      <tbody>
+        <tr><th scope="row">The books</th><td>One file on your computer: <code>data\helder.db</code> in the Helder folder.</td></tr>
+        <tr><th scope="row">Documents you add</th><td>In the folder <code>data\uploads</code> next to it.</td></tr>
+        <tr><th scope="row">Removing everything</th><td>Stop Helder and delete the <code>data</code> folder. Delete your own copies too.</td></tr>
+        <tr><th scope="row">Removing one thing</th><td>Only draft invoices. Posted bookings cannot be changed or deleted, so the books stay reliable. A single contact or uploaded document cannot be deleted in this version either; a contact can be switched off. Keep this in mind if someone asks you to delete their personal data.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="gap">What you arrange yourself</h3>
+  <ol class="pv-list">
+    <li>Use a password on your computer. Helder has no login: while it runs, anyone signed in on this computer, and any program on it, can open the books.</li>
+    <li>Switch on disk encryption (BitLocker or device encryption in Windows). Helder does not encrypt the file itself.</li>
+    <li>Check whether OneDrive or another backup program copies the Helder folder. If it does, your data goes there too, outside Helder.</li>
+    <li>Be careful with browser extensions: some can read every page you open, including Helder.</li>
+    <li>Make a backup: stop Helder and copy the <code>data</code> folder to a safe place.</li>
+    <li>Extra certainty: switch off the cloud features of Ollama with the setting <code>OLLAMA_NO_CLOUD=1</code>.</li>
+  </ol>
+  <h3 class="gap">How it was checked, and what was not</h3>
+  <ul class="pv-list">
+    <li>An automated test opens every part of the app, uses every AI function and records each network connection. Only the AI on the same computer is contacted.</li>
+    <li>The running program was watched while it read an invoice: every connection stayed on the computer.</li>
+    <li>The browser stops the Helder page from loading from or sending to other addresses in the background. This was tried, and blocked.</li>
+    <li>Installing Helder, Ollama and a model does need the internet. Your data plays no part in that.</li>
+    <li>Helder is a student prototype. No outside security or privacy specialist has checked it. Do not use it as your only bookkeeping.</li>
+    <li>In a demo we use fictional data only. Please do not give us real invoices or customer details.</li>
+  </ul>
+</section>
+
+<section class="sec" id="nederlands" data-title="In het Nederlands" lang="nl">
+  <div class="sec-head">
+    <div class="eyebrow">In het Nederlands</div>
+    <h2>Je gegevens blijven op je eigen computer</h2>
+    <p>Helder is een programma op je eigen computer, geen website. De makers van Helder krijgen niets: geen facturen, geen cijfers, geen gebruiksgegevens. Hier lees je hoe dat werkt, hoe het is gecontroleerd en wat je zelf moet regelen.</p>
+  </div>
+  <div class="grid" style="--min: 280px">
+    <div class="card">
+      <h3>Er wordt niets verstuurd</h3>
+      <p>Helder heeft geen cloud en geen account. Je opent het alleen op de computer waarop het draait; andere computers worden geweigerd.</p>
+    </div>
+    <div class="card">
+      <h3>Ook de AI is lokaal</h3>
+      <p>Het taalmodel draait op je eigen computer, via het gratis programma Ollama. Ollama biedt ook modellen op eigen servers aan; die gebruikt Helder nooit. Je kunt de AI ook uitzetten.</p>
+    </div>
+    <div class="card">
+      <h3>Jij keurt goed</h3>
+      <p>De AI zet alleen voorstellen klaar. Hij kan niets betalen of versturen. Eén ding kan zonder klik worden geboekt, en alleen als jij dat aanzet: een bankregel die precies bij een factuur past.</p>
+    </div>
+  </div>
+  <h3 class="gap">Waar je gegevens staan</h3>
+  <div class="table-wrap">
+    <table class="pv">
+      <tbody>
+        <tr><th scope="row">De boekhouding</th><td>Eén bestand op je computer: <code>data\helder.db</code> in de map van Helder.</td></tr>
+        <tr><th scope="row">Documenten die je toevoegt</th><td>In de map <code>data\uploads</code> ernaast.</td></tr>
+        <tr><th scope="row">Alles verwijderen</th><td>Stop Helder en verwijder de map <code>data</code>. Verwijder ook je eigen kopieën.</td></tr>
+        <tr><th scope="row">Eén ding verwijderen</th><td>Alleen conceptfacturen. Geboekte posten kunnen niet worden gewijzigd of verwijderd, zodat de boekhouding betrouwbaar blijft. Ook een los contact of document kun je in deze versie niet verwijderen; een contact kun je wel uitzetten. Houd hier rekening mee als iemand vraagt om zijn persoonsgegevens te verwijderen.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="gap">Wat je zelf regelt</h3>
+  <ol class="pv-list">
+    <li>Gebruik een wachtwoord op je computer. Helder heeft geen login: zolang het draait, kan iedereen die op deze computer is aangemeld, en elk programma erop, bij de boekhouding.</li>
+    <li>Zet schijfversleuteling aan (BitLocker of apparaatversleuteling in Windows). Helder versleutelt het bestand zelf niet.</li>
+    <li>Controleer of OneDrive of een ander back-upprogramma de map van Helder kopieert. Dan staan je gegevens ook daar, buiten Helder om.</li>
+    <li>Wees voorzichtig met browserextensies: sommige kunnen elke pagina lezen die je opent, ook Helder.</li>
+    <li>Maak een back-up: stop Helder en kopieer de map <code>data</code> naar een veilige plek.</li>
+    <li>Extra zekerheid: zet de cloudfuncties van Ollama uit met de instelling <code>OLLAMA_NO_CLOUD=1</code>.</li>
+  </ol>
+  <h3 class="gap">Hoe het is gecontroleerd, en wat niet</h3>
+  <ul class="pv-list">
+    <li>Een automatische test opent elk onderdeel van de app, gebruikt elke AI-functie en legt elke netwerkverbinding vast. Alleen de AI op dezelfde computer wordt benaderd.</li>
+    <li>Het draaiende programma is gevolgd terwijl het een factuur las: elke verbinding bleef op de computer.</li>
+    <li>De browser houdt tegen dat de pagina van Helder op de achtergrond iets ophaalt van of stuurt naar een ander adres. Dat is geprobeerd, en geblokkeerd.</li>
+    <li>Voor het installeren van Helder, Ollama en een model is wel internet nodig. Jouw gegevens spelen daarbij geen rol.</li>
+    <li>Helder is een prototype van studenten. Er heeft geen externe specialist in beveiliging of privacy naar gekeken. Gebruik het niet als je enige boekhouding.</li>
+    <li>In een demo gebruiken we alleen verzonnen gegevens. Geef ons geen echte facturen of klantgegevens.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="foot">Helder docs, written 7 Dec 2026. The test is <code>src/server/privacy.test.ts</code>. Like the product, this page loads nothing from the network.</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

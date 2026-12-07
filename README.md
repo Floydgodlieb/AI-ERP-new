@@ -54,7 +54,17 @@ A new database starts as an **empty company** ("Mijn bedrijf"): no contacts, pro
 [helder] ready on http://localhost:4680 (0.0 s)
 ```
 
-### Demo data (switched off, kept for later)
+### Show Helder to someone else (demo)
+
+This starts Helder with the fictional demo company on **http://localhost:4681**. It uses its own folder (`data\demo`), so your own books are never opened, and it can run next to your own Helder:
+
+```powershell
+npm run demo
+```
+
+The demo is made new at every start (about 12 seconds); whatever was typed or dropped in during the last one is gone. Stop it with Ctrl+C.
+
+### Demo data in your own database (switched off)
 
 The demo company (De Zevende Boon Koffiebranders B.V., 12 months of fictional data) is not loaded by default. It is kept in three places, so you can bring it back at any time:
 
@@ -86,7 +96,7 @@ Development mode (API on port 4680 with restart on save, web app with hot reload
 npm run dev
 ```
 
-Run all tests (1268 tests, about 70 seconds):
+Run all tests (1278 tests, about 70 seconds):
 
 ```powershell
 npm test
@@ -144,9 +154,13 @@ Remove-Item Env:HELDER_TODAY, Env:HELDER_DB, Env:HELDER_PORT, Env:HELDER_DEMO -E
 - Every start prints the full path (`[helder] database file: ...`) and checks that exactly one database file is open. The Microsoft Store builds of Python and Node can silently redirect files under AppData; that does not apply here, because the file is in the project folder and the path that is printed is the path that is used.
 - Backup: stop the app, then copy the whole `data` folder. Restore: stop the app and put the folder back.
 
+## Privacy
+
+Nothing you put in Helder leaves your computer. The server only answers this computer, the AI address can only be this computer, and Ollama's cloud models are never used. `src/server/privacy.test.ts` checks it: it opens every part of the app, uses every AI function and records each network connection. What you have to arrange yourself (password, disk encryption, OneDrive, backups) is on `docs\privacy.html`, in English and Dutch.
+
 ## Five-minute tour
 
-The tour needs the demo data: load it first (Instellingen > Opnieuw beginnen > "Demo opnieuw laden", or `npm run seed`). The sample files in `samples\` belong to the demo company as of 2026-11-17. On another day, either pin the date before the first start (see above) or make the samples again (11 seconds):
+The tour needs the demo data: start `npm run demo` and use port 4681 instead of 4680. The sample files in `samples\` belong to the demo company as of 2026-11-17. On another day, either pin the date before the first start (see above) or make the samples again (11 seconds):
 
 ```powershell
 npx tsx src/server/seed/samples.ts
@@ -170,8 +184,9 @@ Open these in a browser:
 - `docs\prd.html` - product requirements
 - `docs\architecture.html` - architecture
 - `docs\build-plan.html` - build plan
+- `docs\privacy.html` - privacy, in English and Dutch
 
-`docs\ARCHITECTURE.md` is the engineering contract (sections 1, 9 and 12 are binding). `research\backend-api.md` is the API reference; `research\foundation-notes.md` holds the findings and limits per build stage.
+`docs\ARCHITECTURE.md` is the engineering contract (sections 1, 9 and 12 are binding). `research\backend-api.md` is the API reference; `research\foundation-notes.md` holds the findings and limits per build stage; `research\final-review.md` lists what the final review found.
 
 ## How the integrity guarantees work
 

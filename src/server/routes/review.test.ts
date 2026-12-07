@@ -162,7 +162,7 @@ describe('sec-SEC-4 and sec-SEC-5: other websites cannot frame the app or load i
     for (const path of ['/api/health', '/api/nothing', '/']) {
       const res = await app.request(path, { headers: { host: 'localhost:4680' } })
       expect(res.headers.get('x-frame-options'), path).toBe('SAMEORIGIN')
-      expect(res.headers.get('content-security-policy'), path).toBe("frame-ancestors 'self'")
+      expect(res.headers.get('content-security-policy'), path).toContain("frame-ancestors 'self'")
     }
   })
 

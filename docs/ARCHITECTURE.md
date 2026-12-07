@@ -320,4 +320,8 @@ known limits) are in `research/foundation-notes.md`; the exported API of every f
   pick-lists which accounts to leave out. Opening balances come in as bank opening entries, invoices and stock.
 - Every amount field is capped at 10 billion (`shared/types.ts`), so account totals cannot leave the exact range.
 - A bank line dated in a closed period is booked on the first open day instead of being refused.
+- Local-only is enforced, not assumed: `engine.ts` leaves out Ollama models that run on Ollama's servers (`remote_host`,
+  `remote_model` or a `cloud` name), checks the address again at every call, and follows no redirect and no proxy; the app page gets a Content-Security-Policy that allows this
+  server only. `src/server/privacy.test.ts` records every TCP connection while all read routes and AI functions are used.
+- `npm run demo` (`src/server/demo.ts`): fictional data in `data/demo`, port 4681, made new at every start.
 - Settings key `autopilot` (`src/server/insights/settings.ts`): everything off by default.

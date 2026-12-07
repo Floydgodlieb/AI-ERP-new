@@ -1,5 +1,8 @@
-// The briefing on the planted year of overview.fixture.ts. No test reaches a real model: fetch is replaced.
-import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+// The briefing on the planted year of overview.fixture.ts. No test reaches a real model: a small server plays Ollama.
+import { once } from 'node:events'
+import { createServer } from 'node:http'
+import type { AddressInfo } from 'node:net'
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import type { AiSettings } from '../../shared/types'
 import { createApp } from '../app'
 import { createProposal } from '../core/proposals'
@@ -16,25 +19,35 @@ const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms))
 
 describe('briefing', () => {
   const { db } = shopYear(true)
-  const ai = getSetting<AiSettings | null>(db, 'ai', null)!
-  const fetchMock = vi.fn<typeof fetch>()
+  let ai = getSetting<AiSettings | null>(db, 'ai', null)!
+  let asked: string[] = []
+  let answer = { text: '', ms: 0 }
+  const ollama = createServer(async (req, res) => {
+    asked.push(req.url!)
+    if (req.url === '/api/tags') return void res.end(JSON.stringify({ models: [{ name: 'qwen3:8b', size: 1 }] }))
+    const { text, ms } = answer
+    await sleep(ms)
+    res.end(JSON.stringify({ message: { content: JSON.stringify({ text }) }, prompt_eval_count: 100_000 }))
+  })
+  beforeAll(async () => {
+    await once(ollama.listen(0, '127.0.0.1'), 'listening')
+    ai = { ...ai, base_url: `http://127.0.0.1:${(ollama.address() as AddressInfo).port}` }
+  })
+  afterAll(() => {
+    ollama.closeAllConnections()
+    ollama.close()
+  })
 
   beforeEach(() => {
     clearBriefingCache()
-    fetchMock.mockReset().mockRejectedValue(new Error('no network in tests'))
-    vi.stubGlobal('fetch', fetchMock)
+    asked = []
     setSetting(db, 'ai', { ...ai, enabled: false })
   })
-  afterEach(() => void vi.unstubAllGlobals())
 
   /** A daemon that answers /api/chat with `text` after `ms`. */
   const daemon = (text: string, ms: number) => {
     setSetting(db, 'ai', { ...ai, enabled: true })
-    fetchMock.mockImplementation(async (url) => {
-      if (String(url).endsWith('/api/tags')) return Response.json({ models: [{ name: 'qwen3:8b', size: 1 }] })
-      await sleep(ms)
-      return Response.json({ message: { content: JSON.stringify({ text }) }, prompt_eval_count: 100_000 })
-    })
+    answer = { text, ms }
   }
 
   it('the facts are those of the insights modules, and the template says the same numbers in both languages', async () => {
@@ -57,7 +70,7 @@ describe('briefing', () => {
       expect(b.text).toContain(`${Math.abs(b.facts.tax!.days_left)} ${lang === 'nl' ? 'dag' : 'day'}`)
       expect(b.text.split(/(?<=[.!?])\s+/).length).toBeLessThanOrEqual(4)
     }
-    expect(fetchMock).not.toHaveBeenCalled()
+    expect(asked).toEqual([])
   })
 
   it('is cached per day and language, and refreshes when the work changes', async () => {
@@ -83,7 +96,7 @@ describe('briefing', () => {
     const later = await briefing(db, 'nl', 20)
     expect(later).toMatchObject({ engine: 'ollama:qwen3:8b', text: words })
     expect(later.generated_at >= now.generated_at).toBe(true)
-    expect(fetchMock.mock.calls.filter(([url]) => String(url).endsWith('/api/chat'))).toHaveLength(1) // asked once, not per call
+    expect(asked.filter((url) => url === '/api/chat')).toHaveLength(1) // asked once, not per call
   })
 
   it('a quick model is used at once; one that invents a number is not', async () => {
@@ -105,6 +118,6 @@ describe('briefing', () => {
     expect(en.text).toContain('Waiting for you: ')
     expect(nl.text).toContain('Er wacht op je: ')
     expect((await call('?lang=de')).status).toBe(400)
-    expect(fetchMock).not.toHaveBeenCalled()
+    expect(asked).toEqual([])
   })
 })

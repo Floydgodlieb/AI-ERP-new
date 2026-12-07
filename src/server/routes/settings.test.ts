@@ -1,5 +1,7 @@
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
-import { createServer } from 'node:net'
+import { once } from 'node:events'
+import { createServer as createHttpServer } from 'node:http'
+import { createServer, type AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -24,7 +26,6 @@ vi.mock('../seed', () => ({ seedDemo: vi.fn() }))
 beforeEach(() => void (process.env.HELDER_TODAY = '2026-11-16'))
 afterEach(() => {
   delete process.env.HELDER_TODAY
-  vi.unstubAllGlobals()
   vi.mocked(seedDemo).mockReset()
 })
 
@@ -105,25 +106,30 @@ describe('GET /api/settings/meta', () => {
   it('names the model Ollama will use and asks Ollama once per 30 seconds', async () => {
     const { db } = testDb()
     const call = client(db)
-    const fetched = vi.fn(async (_url: string) => Response.json({ models: [{ name: 'llama3.2:latest', size: 2_000_000_000, capabilities: ['completion'] }] }))
-    vi.stubGlobal('fetch', fetched)
-    await call('PUT', '/ai', { model: 'llama3.2' })
+    const asked: string[] = []
+    const ollama = createHttpServer((req, res) => {
+      asked.push(req.url!)
+      res.end(JSON.stringify({ models: [{ name: 'llama3.2:latest', size: 2_000_000_000, capabilities: ['completion'] }] }))
+    }).listen(0, '127.0.0.1')
+    await once(ollama, 'listening')
+    await call('PUT', '/ai', { model: 'llama3.2', base_url: `http://127.0.0.1:${(ollama.address() as AddressInfo).port}` })
 
     expect((await call<Meta>('GET', '/meta')).body.ai).toEqual({ available: true, engine: 'ollama', model: 'llama3.2:latest' })
     await call('GET', '/meta')
-    expect(fetched).toHaveBeenCalledTimes(1)
-    expect(fetched.mock.calls[0][0]).toBe('http://127.0.0.1:11434/api/tags')
+    expect(asked).toEqual(['/api/tags'])
 
     // the settings screen asks again, and meta shares that answer
     const { body } = await call<AiStatusView>('GET', '/ai/status')
     expect(body).toMatchObject({ available: true, engine: 'ollama', model: 'llama3.2:latest', enabled: true, reachable: true, vision: false, models: [{ name: 'llama3.2:latest' }] })
     await call('GET', '/meta')
-    expect(fetched).toHaveBeenCalledTimes(2)
+    expect(asked).toHaveLength(2)
 
     // other settings are another question
     await call('PUT', '/ai', { enabled: false })
     expect((await call<Meta>('GET', '/meta')).body.ai).toEqual({ available: false, engine: 'rules', model: null })
-    expect(fetched).toHaveBeenCalledTimes(2) // switched off: Ollama is not asked at all
+    expect(asked).toHaveLength(2) // switched off: Ollama is not asked at all
+    ollama.closeAllConnections()
+    ollama.close()
   })
 })
 

@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { DomainError } from '../../shared/errors'
 import type { AiSettings, BankAccount, CompanyProfile, L10n, Meta } from '../../shared/types'
 import { isValidIban, normalizeIban } from '../../shared/validators'
-import { aiStatus, type AiStatus } from '../ai/engine'
+import { aiStatus, localOrigin, type AiStatus } from '../ai/engine'
 import type { Ctx } from '../app'
 import { today } from '../clock'
 import { audit } from '../core/audit'
@@ -94,11 +94,11 @@ function checkedCompany(input: CompanyProfile): CompanyProfile {
 
 /** The Ollama address as it is stored: an origin on this machine. Helder never talks to another computer (ARCHITECTURE 1.5). */
 function localUrl(text: string): string {
-  const url = URL.canParse(text) ? new URL(text) : null
-  if (!url || url.protocol !== 'http:' || !['127.0.0.1', 'localhost'].includes(url.hostname) || url.username || url.password || url.pathname !== '/' || url.search || url.hash)
+  const origin = localOrigin(text)
+  if (!origin)
     throw invalid('AI_URL_NOT_LOCAL', 'Helder gebruikt alleen AI op deze computer: het adres moet beginnen met http://127.0.0.1 of http://localhost',
       'Helder only uses AI on this computer: the address must start with http://127.0.0.1 or http://localhost', 'base_url')
-  return url.origin
+  return origin
 }
 
 // ------------------------------------------------------------------ reads

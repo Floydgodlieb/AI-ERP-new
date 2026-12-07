@@ -24,6 +24,10 @@ export type RouteModule = (ctx: Ctx) => Hono
 const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/
 const fail = (code: string, nl: string, en: string, details?: unknown): ApiError => ({ error: { code, message: { nl, en }, details } })
 
+// The app page may load from and send to this server only. (A policy cannot stop the page from being navigated away.)
+// Inline styles: React and the charts set them. Document files keep the short policy: the browser's PDF viewer needs it.
+const PAGE_POLICY = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; form-action 'self'; base-uri 'none'; frame-ancestors 'self'"
+
 export function createApp(ctx: Ctx): Hono {
   const app = new Hono()
 
@@ -35,7 +39,8 @@ export function createApp(ctx: Ctx): Hono {
   app.use('*', async (c, next) => {
     await next()
     c.header('X-Frame-Options', 'SAMEORIGIN')
-    c.header('Content-Security-Policy', "frame-ancestors 'self'")
+    c.header('Content-Security-Policy', c.req.path.startsWith('/api/') ? "frame-ancestors 'self'" : PAGE_POLICY)
+    c.header('Referrer-Policy', 'no-referrer')
     c.header('Cross-Origin-Resource-Policy', 'same-origin')
   })
 

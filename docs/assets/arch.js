@@ -20,24 +20,24 @@
   var SYSTEM = {
     nodes: [
       { id: 'web', title: 'Browser app', sub: 'React screens',
-        does: 'Shows the screens, asks the API for data and sends back what the user decides. It is designed to run the what-if sliders of the cash forecast itself, with the shared forecast code, so a slider needs no server call.',
+        does: 'Shows the screens, asks the API for data and sends back what the user decides. The browser stops the page from loading from or sending to any other address in the background.',
         never: 'Open the database file, call the language model, or work out a total that ends up in the books. Totals always come from the kernel.',
         code: 'src/web/',
-        status: 'The shell, the design system, the charts, the command bar and drill-down are built and tested. The screens themselves are not started.' },
+        status: 'Built: all twelve areas, checked in a browser on a phone and a desktop size.' },
       { id: 'api', title: 'Local API', sub: 'Hono, 127.0.0.1:4680',
         does: 'Receives the requests of the browser, checks their shape with zod (a library that compares data with a declared form), calls one kernel function and returns its result unchanged.',
         never: 'Answer another computer. It listens on 127.0.0.1 only (the address that means "this machine"), refuses a request with a foreign Host or Origin header, and refuses any change that lacks the X-Helder header. It holds no bookkeeping rules of its own.',
         code: 'src/server/app.ts, src/server/routes/',
-        status: 'The shell with these guards and the error handling is built. The routes per area are being written now.' },
+        status: 'Built and tested.' },
       { id: 'ai', title: 'AI layer', sub: 'readers, checks, rules',
         does: 'Reads documents (PDF text, e-mail, plain text, UBL e-invoices), pulls out the invoice fields, understands typed commands, suggests a cost account and words the briefing. Every reading goes through checks written in ordinary code.',
         never: 'Write to the books. AI modules do not import a kernel function that writes; they return data, and the kernel stores it as a proposal. The model itself has no tools: it can only fill in a form.',
         code: 'src/server/ai/',
-        status: 'The engine, the document readers, invoice extraction, command parsing, categorisation and the briefing text are built and tested. The pipeline that turns an upload into a proposal is being written now.' },
+        status: 'Built and tested, from a dropped file or a typed sentence to a proposal.' },
       { id: 'ollama', title: 'Ollama', sub: 'optional local model',
         does: 'A separate program that runs an open language model on this computer. Helder sends it a prompt and a form (a JSON schema) over HTTP on 127.0.0.1:11434 and gets one JSON object back.',
         never: 'Be required. When it is off, too slow or wrong, rule-based readers take over and every feature keeps working. It never sees the database and cannot call anything.',
-        code: 'Not part of the repository. The client is src/server/ai/engine.ts; the address is a setting.',
+        code: 'Not part of the repository. The client is src/server/ai/engine.ts; the address is a setting that can only be this computer. The cloud models of Ollama are left out.',
         status: 'Measured on the development machine with one model (llama3.1, 8 billion parameters). See the local AI section.' },
       { id: 'core', title: 'Financial kernel', sub: 'writes the books',
         does: 'The only code that writes the books: journal entries, invoices and credit notes, stock movements, payments, bank reconciliation, purchase orders, the tax return, reports and the integrity report. It works out every total and tax amount itself, in whole cents.',
@@ -64,7 +64,7 @@
         does: 'Nothing in Helder. The app needs no account and no connection.',
         never: 'Receive a document, a figure or usage data. There are no fonts or scripts from a content network, no telemetry and no call to a cloud AI service.',
         code: 'Rule 5 in docs/ARCHITECTURE.md: no network call leaves the machine except to the local Ollama program.',
-        status: 'A design rule today. Checking it against the running app belongs to the final review, which has not started.' }
+        status: 'Tested: while every part of the app is opened, the only connection is to Ollama on this computer.' }
     ],
     // [from, to, what goes over the line]
     links: [
@@ -534,7 +534,7 @@
         ['What it may never do', n.never],
         t.length ? ['Connections', t] : null,
         ['Where it lives', n.code],
-        ['Status on 16 Nov 2026', n.status]
+        ['Status on 7 Dec 2026', n.status]
       ]));
     }
     function paint() {

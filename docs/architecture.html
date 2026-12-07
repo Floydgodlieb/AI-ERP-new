@@ -197,7 +197,7 @@ svg text.arch-amt { fill: var(--text-primary); font-size: 11.5px; }
 </head>
 <body data-page="blueprint">
 <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Helder <small>docs</small></a>
-<nav class="nav" aria-label="Documents"><a href="index.html" data-nav="index">Overview</a><a href="prd.html" data-nav="prd">PRD</a><a href="architecture.html" data-nav="blueprint">Blueprint</a><a href="build-plan.html" data-nav="plan">Build plan</a></nav>
+<nav class="nav" aria-label="Documents"><a href="index.html" data-nav="index">Overview</a><a href="prd.html" data-nav="prd">PRD</a><a href="architecture.html" data-nav="blueprint">Blueprint</a><a href="build-plan.html" data-nav="plan">Build plan</a><a href="privacy.html" data-nav="privacy">Privacy</a></nav>
 <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></header>
 
 <div class="doc"><nav class="toc" id="toc" aria-label="On this page"></nav><main>
@@ -215,7 +215,7 @@ svg text.arch-amt { fill: var(--text-primary); font-size: 11.5px; }
   </noscript>
 
   <div class="callout reveal" style="max-width: 88ch">
-    <strong>Status, 16 Nov 2026.</strong> Research, the architecture and the foundation are done and tested: 745 automated tests pass. The foundation is the financial kernel (ledger, invoices, stock, payments, bank reconciliation, purchasing, proposals, tax return, reports, integrity checks), the Dutch pack, e-invoicing, the local AI engine, the forecast maths and the shell of the web app. Being built right now: the API routes, bank file import and matching, the document pipeline, the insights and forecast API, and twelve months of demo data. Not started: the screens, the final review and the run instructions. So every demo on this page is a re-enactment in your browser with made-up figures. None of them is a view of the running product.
+    <strong>Status, 7 Dec 2026.</strong> The first version works from end to end: kernel, Dutch pack, API, local AI, bank import, forecasts, all screens and a year of demo data. 1278 automated tests pass. The demos on this page are still re-enactments in your browser with made-up figures; to see the real product, start it with the README.
   </div>
 
   <div class="arch-block">
@@ -272,7 +272,7 @@ svg text.arch-amt { fill: var(--text-primary); font-size: 11.5px; }
     <div class="card">
       <div class="card-num">LANGUAGE AND RUNTIME</div>
       <h3>TypeScript on Node 24 or newer</h3>
-      <p>One language for the server, the screens and the forecast maths. Because the forecast code is shared, it is designed to run in the browser too, so a what-if slider needs no server call. The server runs with tsx, a small tool that runs TypeScript directly, so the server has no build step.</p>
+      <p>One language for the server, the screens and the forecast maths. Because the forecast code is shared, it could run in the browser too; today the what-if levers ask the local server. The server runs with tsx, a small tool that runs TypeScript directly, so the server has no build step.</p>
       <p class="arch-not"><b>Not used:</b> a second language for the maths.</p>
     </div>
     <div class="card">
@@ -321,7 +321,7 @@ svg text.arch-amt { fill: var(--text-primary); font-size: 11.5px; }
       </ul>
     </div>
   </div>
-  <p class="note arch-text reveal" style="margin-top: 20px">Two ways to run are defined: <code>npm run dev</code> for development (the API on port 4680 and the screens on port 5180) and <code>npm start</code> (build once, then one server on port 4680). Written run instructions are not there yet. D3, Three.js and Motion are used by this documentation site only.</p>
+  <p class="note arch-text reveal" style="margin-top: 20px">Two ways to run are defined: <code>npm run dev</code> for development (the API on port 4680 and the screens on port 5180) and <code>npm start</code> (build once, then one server on port 4680). A third, <code>npm run demo</code>, starts a separate copy with fictional data on port 4681. The README has the instructions. D3, Three.js and Motion are used by this documentation site only.</p>
 </section>
 
 <!-- ============================================================ 3. AI proposes -->
@@ -386,7 +386,7 @@ svg text.arch-amt { fill: var(--text-primary); font-size: 11.5px; }
       <li>AI modules return data. They do not import a kernel function that writes. One kernel module stores the data as a proposal.</li>
       <li>A proposal may only hold the fields of its form. Extra fields are refused, so a proposal cannot bring its own totals: the kernel works those out from the lines.</li>
       <li>What comes from an approved proposal is marked <code>ai_approved</code>. The proposal keeps the name of the engine that made it (rules, or the model) and its evidence.</li>
-      <li>Nothing is automatic by default. One exception is planned as a setting that is off: exact bank matches (amount, IBAN and invoice number all agree) may then be booked without a click, labelled as automatic and undoable.</li>
+      <li>Nothing is automatic by default. One exception is a setting that is off at the start: exact bank matches (amount, IBAN and invoice number all agree) may then be booked without a click, labelled as automatic and undoable.</li>
       <li>Known gap: when a person edits a bank match before approving, the kernel does not yet check that it still points at the same bank line.</li>
     </ul>
   </div>
@@ -727,7 +727,7 @@ svg text.arch-amt { fill: var(--text-primary); font-size: 11.5px; }
       </tbody>
     </table>
   </div>
-  <p class="note arch-text reveal" style="margin-top: 14px">Built and tested: the engine, the document readers, invoice extraction, command parsing, categorising and the briefing text. Not built yet: the part that answers a question with a fixed database query. Without a model, the command reader understands invoices, purchase orders, questions and what-ifs, but not yet &ldquo;record an expense&rdquo; or &ldquo;record a payment&rdquo;.</p>
+  <p class="note arch-text reveal" style="margin-top: 14px">Built and tested: the engine, the document readers, invoice extraction, command parsing, categorising and the briefing text. Questions about figures are answered with fixed database queries and never by the model. Without a model, the command reader understands invoices, purchase orders, questions and what-ifs, but not yet &ldquo;record an expense&rdquo; or &ldquo;record a payment&rdquo;.</p>
 
   <div class="arch-block">
     <h3 class="reveal">How the model is asked</h3>
@@ -791,7 +791,7 @@ svg text.arch-amt { fill: var(--text-primary); font-size: 11.5px; }
   <div class="sec-head">
     <div class="eyebrow">Looking ahead</div>
     <h2>Forecasting</h2>
-    <p>Forecasts are arithmetic, not AI. The code in <code>src/shared/forecast</code> uses no language model and no random numbers: the same books give the same forecast every time, and each figure can show the formula behind it. The maths is built and tested with made-up inputs. Connecting it to the books is being built now.</p>
+    <p>Forecasts are arithmetic, not AI. The code in <code>src/shared/forecast</code> uses no language model and no random numbers: the same books give the same forecast every time, and each figure can show the formula behind it. It is connected to the books: the opening balance is the bank balance in the ledger, and a test compares the two.</p>
   </div>
 
   <figure class="fig reveal" aria-labelledby="fig-cash-title">
@@ -877,11 +877,11 @@ svg text.arch-amt { fill: var(--text-primary); font-size: 11.5px; }
   <div class="grid reveal" data-stagger style="--min: 280px">
     <div class="card">
       <h3>Nothing leaves the machine</h3>
-      <p>The API listens on 127.0.0.1 only, the address that means &ldquo;this computer&rdquo;. It refuses a request that names another host or comes from another website. The only outgoing call goes to Ollama on the same computer. There is no usage tracking and nothing is fetched from the internet.</p>
+      <p>The API listens on 127.0.0.1 only, the address that means &ldquo;this computer&rdquo;. It refuses a request that names another host or comes from another website. The only outgoing call goes to Ollama on the same computer. There is no usage tracking and nothing is fetched from the internet. The <a href="privacy.html">privacy page</a> explains it in plain words.</p>
     </div>
     <div class="card">
       <h3>No account, no login</h3>
-      <p>Helder has no user accounts. Whoever can use this computer account can use Helder. Changes are accepted only with a special header that another website cannot send, so a web page open in the same browser cannot post to the API.</p>
+      <p>Helder has no user accounts. While it runs, anyone signed in on this computer can use it. Changes are accepted only with a special header that another website cannot send, so a web page open in the same browser cannot post to the API.</p>
     </div>
     <div class="card">
       <h3>One file</h3>
@@ -892,30 +892,32 @@ svg text.arch-amt { fill: var(--text-primary); font-size: 11.5px; }
       <p>The audit log can only be added to. Every journal entry records where it came from: a person, an approved AI proposal, the system or the demo data. The hash chain shows whether history was changed.</p>
     </div>
     <div class="card">
-      <h3>One setting to know about</h3>
-      <p>The address of Ollama is a setting, and it starts as this computer. If someone points it at another computer, document text is sent there. That is the one way data can leave, and it takes a deliberate change.</p>
+      <h3>Local models only</h3>
+      <p>The address of Ollama can only be this computer; Helder refuses any other. Ollama also offers cloud models that run on its own servers through that same address. Helder leaves those out, whatever the settings say, and does not follow a redirect or use a proxy.</p>
     </div>
     <div class="card">
-      <h3>Not verified yet</h3>
-      <p>&ldquo;Nothing leaves the machine&rdquo; is a design rule today. Checking it against the running app, and attacking the AI boundary with hostile documents, belongs to the final review, which has not started.</p>
+      <h3>How it was checked</h3>
+      <p>A test opens every part of the app, uses every AI function and records each outgoing connection: only the local AI is contacted. The running server was watched while it read a document, with the same result. The browser also stops the app page from loading from or sending to other addresses in the background. No outside security specialist has checked it.</p>
     </div>
   </div>
 
   <div class="arch-block">
     <h3 class="reveal">How it is tested</h3>
     <div class="grid reveal" data-stagger style="--min: 190px">
-      <div class="stat"><div class="stat-label">Automated tests that pass</div><div class="stat-value" data-count="745">745</div><div class="stat-note">the whole suite, 16 Nov 2026</div></div>
+      <div class="stat"><div class="stat-label">Automated tests that pass</div><div class="stat-value" data-count="1278">1278</div><div class="stat-note">the whole suite, 7 Dec 2026</div></div>
       <div class="stat"><div class="stat-label">Defects found by the kernel review</div><div class="stat-value" data-count="10">10</div><div class="stat-note">6 major and 4 minor, all fixed, each with a test</div></div>
       <div class="stat"><div class="stat-label">Bugs planted on purpose</div><div class="stat-value" data-count="160">160</div><div class="stat-note">158 caught by a test; the other 2 change nothing that can be seen</div></div>
       <div class="stat"><div class="stat-label">Tie-out checks</div><div class="stat-value" data-count="14">14</div><div class="stat-note">run after every batch of the random tests</div></div>
     </div>
     <dl class="arch-kv reveal">
-      <div><dt>Unit tests</dt><dd>Small tests that sit next to the code. Each one gets a fresh database in memory. Many compare against figures worked out by hand, to the cent. The suite grew with the build: 256, 521, 674 and now 745 tests.</dd></div>
+      <div><dt>Unit tests</dt><dd>Small tests that sit next to the code. Each one gets a fresh database in memory. Many compare against figures worked out by hand, to the cent. The suite grew with the build: 256, 745, 1130 and now 1278 tests.</dd></div>
       <div><dt>Property and fuzz tests</dt><dd>A property is something that must always hold, whatever the input: the books balance, the sub-ledgers tie out. A fuzz test throws long random series of invoices, payments, stock movements and returns at the kernel and runs the 14 checks after each batch. The series are seeded, so a failure can be replayed.</dd></div>
       <div><dt>Adversarial tests</dt><dd>A second pass tried to break the kernel on purpose: bookings on accounts that must stay in step with a list, a tax return dated in the far future, the largest possible amounts, tampering with the chain. It found 10 defects. All were fixed, and each attack is now a test.</dd></div>
       <div><dt>Mutation checks</dt><dd>The reverse question: would the tests notice a bug? The code is broken on purpose in one place, and at least one test should fail. This was done 160 times in three rounds, by hand-picked changes. It is a sample, not a proof.</dd></div>
       <div><dt>A made-up country</dt><dd>One test runs a fictitious country pack from invoice to tax return, to show that the kernel is not secretly Dutch.</dd></div>
-      <div><dt>What is not tested yet</dt><dd>The foundation was tested function by function. Until the routes and screens exist, nothing has been tested through the API as a whole or in a browser. The fixes from the kernel review have not been reviewed by a second reviewer themselves. The AI tests against a live model use loose pass marks, because a model's output varies.</dd></div>
+      <div><dt>The whole system</dt><dd>One test fills a year of demo data, calls every read address of the API and compares the figures between the parts: overview, reports, forecast, VAT return and lists. Every screen was also used in a browser on a phone and a desktop size, in Dutch and English.</dd></div>
+      <div><dt>The final review</dt><dd>Four reviewers attacked the money, the security, the AI and the screens; a fifth checked the fixes. About 2,500 random requests never brought the books out of balance. 35 findings, 33 fixed. The reviewers were AI agents, not people. The list is in <code>research/final-review.md</code>.</dd></div>
+      <div><dt>What is not tested yet</dt><dd>No accountant has checked the results, and the books have not been recalculated by separate code on bulk data. The AI tests against a live model use loose pass marks, because a model's output varies; a score on a large set of invoices is still to come. No real business owner has used it.</dd></div>
     </dl>
   </div>
 
@@ -927,7 +929,7 @@ svg text.arch-amt { fill: var(--text-primary); font-size: 11.5px; }
         <summary>The app as a whole</summary>
         <div class="fold-body"><ul>
           <li>One user, one computer, no logins, no encryption of the data file.</li>
-          <li>The API routes are being written and the screens have not been started, so the product cannot be used end to end yet.</li>
+          <li>It works on one computer. Sharing it in an office would need logins first.</li>
           <li>No connection to a bank, to the tax office or to e-mail.</li>
         </ul></div>
       </details>
@@ -967,7 +969,7 @@ svg text.arch-amt { fill: var(--text-primary); font-size: 11.5px; }
       <details class="fold">
         <summary>Forecasting</summary>
         <div class="fold-body"><ul>
-          <li>Tested with made-up inputs only. It has not run on the demo company's books yet.</li>
+          <li>Tested on made-up inputs and the fictional demo company only, not on a real company's history.</li>
           <li>The thresholds for anomalies and recurring costs are rules of thumb from practice, not standards.</li>
           <li>The widening of the band over time follows a formula derived for this project. It does not account for late payers moving together.</li>
           <li>The Dutch VAT due date is built into the forecast code. A second country would need it passed in.</li>
@@ -980,7 +982,7 @@ svg text.arch-amt { fill: var(--text-primary); font-size: 11.5px; }
 
 </main></div>
 
-<footer class="foot">Helder docs, written 16 Nov 2026. Like the product, this page loads nothing from the network. Every name and number in its demos is made up.</footer>
+<footer class="foot">Helder docs, written 16 Nov 2026, status updated 7 Dec 2026. Like the product, this page loads nothing from the network. Every name and number in its demos is made up.</footer>
 
 <script src="vendor/d3.min.js"></script>
 <script src="vendor/motion.js"></script>
