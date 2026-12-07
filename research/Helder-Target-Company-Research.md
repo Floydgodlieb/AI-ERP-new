@@ -1,5 +1,8 @@
 # Helder target company research
 
+[Download the editable Word version](Helder-Target-Company-Research.docx)
+
+Potential interview and prototype partners | 6 December 2026
 
 Start with independent coffee suppliers in Nijmegen, then compare their needs with local chocolate and candle businesses. We recommend inviting companies to a 15-minute discovery interview and a supervised demo, before proposing any operational use.
 
@@ -10,6 +13,40 @@ Our target hypothesis is an owner-led Dutch product business with repeat B2B sal
 **The key question** Do they already have these tools?
 
 Many businesses do. A relevant opportunity would be a specific unresolved workflow, not simply the absence of an ERP. If an existing system already handles their work well, treat the company as a research interview rather than a replacement prospect.
+
+## Target company profile
+
+Our proposed first target is a small Dutch product supplier with repeat B2B sales and one responsible operator who can test a local application. Coffee and tea suppliers are the initial segment; chocolate, candles and personal-care wholesalers are alternative segments. This profile is a hypothesis to validate through interviews.
+
+### Size and business model
+
+As a working recruitment guideline, look for owner-led businesses with roughly 1–20 employees, a manageable finished-product catalogue and repeat business customers. This is not a verified size range for the shortlisted companies or a technical limit of Helder. Invoice volume, workflow complexity and the number of people needing access matter more than headcount.
+
+Prioritise Arnhem–Nijmegen for accessible interviews, followed by Utrecht and other Dutch locations where a remote interview is practical. An existing webshop does not rule a company out, but there must be a relevant unresolved administrative need.
+
+### User and decision maker
+
+- **Daily user:** the owner, office administrator or person preparing invoices and checking product information.
+- **Decision maker:** the owner or operations manager deciding whether another tool is worth adopting.
+- **Important adviser:** the accountant or bookkeeper, who can explain required records and exports.
+
+These are roles to ask for, not confirmed job titles at the listed companies.
+
+### Problems worth investigating
+
+Ask whether staff copy customer and product details between tools, spend time checking invoice figures, or struggle to see unpaid invoices and product quantities together. Do not assume these problems exist because the company is small. Ask for a recent example, its frequency, the time involved and the current workaround.
+
+Helder’s possible value is less repetitive administration and clearer access to business figures, with proposals reviewed by a person before changes are applied. Time savings, fewer errors and willingness to pay have not yet been measured.
+
+### Suitability for an interview and demo
+
+A strong interview candidate has repeat business sales, an identifiable person responsible for administration, and willingness to discuss its workflow. A suitable demo partner also identifies a specific problem and agrees to a supervised scenario with fictional data.
+
+Before discussing operational adoption, confirm whether a locally run, single-user application fits. Simultaneous staff access, cloud access, automatic webshop connections, production planning and specialist traceability may exceed the current scope. If existing software works well, learn from the company rather than push a replacement.
+
+### Research objective
+
+**Do small product suppliers experience a recurring administrative problem that Helder can meaningfully help with?** Look for a shared problem across several interviews, a clear account of the current workaround, and agreement on a useful demo task. A polite reply alone does not demonstrate demand or willingness to buy.
 
 ## Recommended first conversations
 
