@@ -1,7 +1,5 @@
 # Helder target company research
 
-[Download the editable Word version](Helder-Target-Company-Research.docx)
-
 Potential interview and prototype partners | 6 December 2026
 
 Start with independent coffee suppliers in Nijmegen, then compare their needs with local chocolate and candle businesses. We recommend inviting companies to a 15-minute discovery interview and a supervised demo, before proposing any operational use.
