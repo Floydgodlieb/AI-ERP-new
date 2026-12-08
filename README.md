@@ -96,7 +96,7 @@ Development mode (API on port 4680 with restart on save, web app with hot reload
 npm run dev
 ```
 
-Run all tests (1278 tests, about 70 seconds):
+Run all tests (1284 tests, about 70 seconds):
 
 ```powershell
 npm test
@@ -106,6 +106,12 @@ Type check (a few seconds, prints nothing when clean):
 
 ```powershell
 npm run typecheck
+```
+
+Calculate five years of made-up books twice, in Helder and in a separate Python program, and compare every figure (about two minutes, needs Python 3.12 or newer; results and method: `docs	est-report.html`):
+
+```powershell
+npm run bulktest
 ```
 
 Integrity report of the live database (read-only, under a second; 14 lines starting with `OK` and then `De boeken kloppen / the books are sound`):
@@ -185,6 +191,7 @@ Open these in a browser:
 - `docs\architecture.html` - architecture
 - `docs\build-plan.html` - build plan
 - `docs\privacy.html` - privacy, in English and Dutch
+- `docs	est-report.html` - the books calculated twice, and six cases to check by hand
 
 `docs\ARCHITECTURE.md` is the engineering contract (sections 1, 9 and 12 are binding). `research\backend-api.md` is the API reference; `research\foundation-notes.md` holds the findings and limits per build stage; `research\final-review.md` lists what the final review found.
 

@@ -15,7 +15,8 @@
     "seed": "tsx src/server/seed/run.ts",
     "verify": "tsx src/server/cli/verify.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "bulktest": "tsx bulktest/generate.ts && python bulktest/recalc.py bulktest/out && python bulktest/compare.py bulktest/out"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.8",

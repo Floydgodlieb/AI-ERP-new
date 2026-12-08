@@ -5,7 +5,7 @@
 window.HELDER_PLAN = {
   updated: '2026-12-07',
   // Shown above the progress ring. Keep it true when you change `done` flags below.
-  statusNote: 'Pre-ticked: 50 of 61 tasks, checked up to 7 December 2026. 1278 tests pass. The other 11 are built or under way, but their own check is not fully met: 3.4 and 5.2 (every sentence and AI feature compared with the model on and off), 3.5 (two detectors have nothing to find in the demo), 4.1 (some charts do not open their bookings), 4.2 (an approved bill is a draft until it is posted), 4.8 (the levers ask the local server), 4.11 (VAT number and IBAN are checked on saving), 5.1 (no single script for the whole path), 6.4 (2 minor findings open), 7.3 (keyboard use not checked everywhere) and 8.2 (not every claim in the docs was checked again).',
+  statusNote: 'Pre-ticked: 50 of 61 tasks, checked up to 7 December 2026. 1284 tests pass. The other 11 are built or under way, but their own check is not fully met: 3.4 and 5.2 (every sentence and AI feature compared with the model on and off), 3.5 (two detectors have nothing to find in the demo), 4.1 (some charts do not open their bookings), 4.2 (an approved bill is a draft until it is posted), 4.8 (the levers ask the local server), 4.11 (VAT number and IBAN are checked on saving), 5.1 (no single script for the whole path), 6.4 (2 minor findings open), 7.3 (keyboard use not checked everywhere) and 8.2 (not every claim in the docs was checked again).',
 
   // Lanes: who can work in parallel. `slot` is the fixed categorical colour slot (1..8).
   lanes: [
