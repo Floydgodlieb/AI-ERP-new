@@ -1,0 +1,6265 @@
+{
+ "summary": {
+  "set": "practice",
+  "mode": "model",
+  "engine": [
+   "ollama:llama3.1:latest"
+  ],
+  "documents": 40,
+  "repeats": 1,
+  "fields": [
+   {
+    "field": "type",
+    "right": 40,
+    "of": 40
+   },
+   {
+    "field": "supplier",
+    "right": 30,
+    "of": 36
+   },
+   {
+    "field": "vat_id",
+    "right": 35,
+    "of": 36
+   },
+   {
+    "field": "company_no",
+    "right": 36,
+    "of": 36
+   },
+   {
+    "field": "iban",
+    "right": 35,
+    "of": 36
+   },
+   {
+    "field": "number",
+    "right": 34,
+    "of": 36
+   },
+   {
+    "field": "date",
+    "right": 36,
+    "of": 36
+   },
+   {
+    "field": "due_date",
+    "right": 35,
+    "of": 36
+   },
+   {
+    "field": "currency",
+    "right": 36,
+    "of": 36
+   },
+   {
+    "field": "net",
+    "right": 34,
+    "of": 36
+   },
+   {
+    "field": "vat",
+    "right": 34,
+    "of": 36
+   },
+   {
+    "field": "total",
+    "right": 35,
+    "of": 36
+   },
+   {
+    "field": "line_amounts",
+    "right": 29,
+    "of": 32
+   },
+   {
+    "field": "line_quantities",
+    "right": 20,
+    "of": 25
+   },
+   {
+    "field": "line_prices",
+    "right": 19,
+    "of": 22
+   },
+   {
+    "field": "line_vat_rates",
+    "right": 23,
+    "of": 35
+   }
+  ],
+  "all_fields": {
+   "right": 511,
+   "of": 550
+  },
+  "ready_to_book": {
+   "right": 30,
+   "of": 33
+  },
+  "by_language": {
+   "nl": {
+    "right": 20,
+    "of": 21
+   },
+   "en": {
+    "right": 7,
+    "of": 9
+   },
+   "de": {
+    "right": 3,
+    "of": 3
+   }
+  },
+  "certain": {
+   "right": 13,
+   "of": 13
+  },
+  "certain_but_wrong": 0,
+  "mistakes_flagged": {
+   "right": 3,
+   "of": 3
+  },
+  "same_every_time": {
+   "right": 40,
+   "of": 40
+  },
+  "seconds": {
+   "median": 4.4,
+   "slowest": 30.9
+  }
+ },
+ "rows": [
+  {
+   "label": {
+    "id": "p01",
+    "file": "p01.pdf",
+    "layout": "webshop-incl",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Webshop: prices and line totals are printed including VAT only, so price and net per line are null; shipping is in the totals block; already paid by card.",
+    "supplier": "Doosjeswereld B.V.",
+    "vat_id": "NL853910479B01",
+    "company_no": "60418822",
+    "iban": "NL27DEMO0301442210",
+    "number": "F2026-118274",
+    "date": "2026-09-08",
+    "due_date": null,
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Koffiezak zijvouw 250 g kraft, 100 stuks",
+      "quantity": "4",
+      "price": null,
+      "net": null,
+      "vat_rate": "21"
+     },
+     {
+      "description": "Verzenddoos A5+ 220x160x80 mm, 50 stuks",
+      "quantity": "2",
+      "price": null,
+      "net": null,
+      "vat_rate": "21"
+     },
+     {
+      "description": "Papieren plakband 50 mm x 50 m",
+      "quantity": "6",
+      "price": null,
+      "net": null,
+      "vat_rate": "21"
+     },
+     {
+      "description": "Verzendkosten",
+      "quantity": null,
+      "price": null,
+      "net": null,
+      "vat_rate": "21"
+     }
+    ],
+    "net": "159.08",
+    "vat": "33.41",
+    "total": "192.49"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_quantities": false,
+    "line_vat_rates": false
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Doosjeswereld B.V.",
+     "vat_id": "NL853910479B01",
+     "company_no": "60418822",
+     "iban": "NL27DEMO0301442210",
+     "email": "klantenservice@doosjeswereld.example",
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "NL"
+    },
+    "number": "F2026-118274",
+    "issue_date": "2026-09-08",
+    "due_date": null,
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Koffiezak zijvouw 250 g kraft, 100 stuks met ventiel - kleur: naturel",
+      "qty_milli": 4000,
+      "unit_price_cents": 2495,
+      "net_cents": 9980,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Verzenddoos A5+ 220x160x80 mm, 50 stuks",
+      "qty_milli": 2000,
+      "unit_price_cents": 3150,
+      "net_cents": 6300,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Papieren plakband 50 mm x 50 m",
+      "qty_milli": 6000,
+      "unit_price_cents": 379,
+      "net_cents": 2274,
+      "vat_rate_bp": 2100
+     }
+    ],
+    "net_cents": 15908,
+    "vat_cents": 3341,
+    "gross_cents": 19249,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 15908,
+      "vat_cents": 3341
+     }
+    ]
+   },
+   "ms": 4313.123799999999,
+   "certainty": "unsure",
+   "right": true,
+   "why": null,
+   "evidence": [
+    "The lines add up to €185.54, but the total excl. VAT is €159.08",
+    "The VAT per rate adds up to €38.96, but the document says €33.41",
+    "The separate lines could not be read well. The totals are right, so the proposal has one line per VAT rate."
+   ]
+  },
+  {
+   "label": {
+    "id": "p02",
+    "file": "p02.pdf",
+    "layout": "webshop-incl",
+    "language": "nl",
+    "type": "credit_note",
+    "wrong_on_purpose": false,
+    "note": "Credit note of a webshop, printed with minus signs; prices and line totals include VAT only, so price and net per line are null; the original invoice number is below the credit note number.",
+    "supplier": "Bar & Barista Supplies V.O.F.",
+    "vat_id": "NL858901134B01",
+    "company_no": "71930455",
+    "iban": "NL07DEMO0712998341",
+    "number": "CN-20455",
+    "date": "2026-10-19",
+    "due_date": null,
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Melkkan RVS 600 ml mat zwart",
+      "quantity": "2",
+      "price": null,
+      "net": null,
+      "vat_rate": "21"
+     },
+     {
+      "description": "Tamper 58,5 mm walnoot",
+      "quantity": "1",
+      "price": null,
+      "net": null,
+      "vat_rate": "21"
+     },
+     {
+      "description": "Verzendkosten",
+      "quantity": null,
+      "price": null,
+      "net": null,
+      "vat_rate": "21"
+     }
+    ],
+    "net": "95.33",
+    "vat": "20.02",
+    "total": "115.35"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_quantities": false,
+    "line_vat_rates": false
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "credit_note",
+    "party": {
+     "name": "Bar & Barista Supplies V.O.F.",
+     "vat_id": "NL858901134B01",
+     "company_no": "71930455",
+     "iban": "NL07DEMO0712998341",
+     "email": "hallo@barista-supplies.example",
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "NL"
+    },
+    "number": "CN-20455",
+    "issue_date": "2026-10-19",
+    "due_date": null,
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Melkkan RVS 600 ml mat zwart",
+      "qty_milli": -2000,
+      "unit_price_cents": 2795,
+      "net_cents": 5590,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Tamper 58,5 mm walnoot",
+      "qty_milli": -1000,
+      "unit_price_cents": 5450,
+      "net_cents": 5450,
+      "vat_rate_bp": 2100
+     }
+    ],
+    "net_cents": 9533,
+    "vat_cents": 2002,
+    "gross_cents": 11535,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 9533,
+      "vat_cents": 2002
+     }
+    ]
+   },
+   "ms": 3282.2081,
+   "certainty": "unsure",
+   "right": true,
+   "why": null,
+   "evidence": [
+    "Line 1: -2 × €27.95 is -€55.90, but the document says €55.90",
+    "Line 2: -1 × €54.50 is -€54.50, but the document says €54.50",
+    "The lines add up to €110.40, but the total excl. VAT is €95.33",
+    "The VAT per rate adds up to €23.18, but the document says €20.02",
+    "The separate lines could not be read well. The totals are right, so the proposal has one line per VAT rate."
+   ]
+  },
+  {
+   "label": {
+    "id": "p03",
+    "file": "p03.pdf",
+    "layout": "telecom-grid",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Direct debit: the only IBAN on the page is the customer's own, so iban is null; no due date printed; an older unpaid invoice with its amount is mentioned.",
+    "supplier": "Polderlijn Telecom B.V.",
+    "vat_id": "NL813607425B01",
+    "company_no": "39104471",
+    "iban": null,
+    "number": "9026110047731",
+    "date": "2026-11-02",
+    "due_date": null,
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Zakelijk Mobiel Onbeperkt (06-555 010 21)",
+      "quantity": null,
+      "price": null,
+      "net": "27.50",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Zakelijk Mobiel 10 GB (06-555 010 34)",
+      "quantity": null,
+      "price": null,
+      "net": "17.50",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Toestelbetaling termijn 7 van 24",
+      "quantity": null,
+      "price": null,
+      "net": "14.17",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Loyaliteitskorting 10% op abonnementen",
+      "quantity": null,
+      "price": null,
+      "net": "-4.50",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Gesprekken buiten de EU: 14 minuten",
+      "quantity": null,
+      "price": null,
+      "net": "6.23",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Servicenummers",
+      "quantity": null,
+      "price": null,
+      "net": "1.35",
+      "vat_rate": "21"
+     }
+    ],
+    "net": "62.25",
+    "vat": "13.07",
+    "total": "75.32"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Polderlijn Telecom B.V.",
+     "vat_id": "NL813607425B01",
+     "company_no": "39104471",
+     "iban": null,
+     "email": null,
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "NL"
+    },
+    "number": "9026110047731",
+    "issue_date": "2026-11-02",
+    "due_date": null,
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Zakelijk Mobiel Onbeperkt (06-555 010 21)",
+      "qty_milli": 1000,
+      "unit_price_cents": 2750,
+      "net_cents": 2750,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Zakelijk Mobiel 10 GB (06-555 010 34)",
+      "qty_milli": 1000,
+      "unit_price_cents": 1750,
+      "net_cents": 1750,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Toestelbetaling termijn 7 van 24",
+      "qty_milli": 1000,
+      "unit_price_cents": 1417,
+      "net_cents": 1417,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Loyaliteitskorting 10% op abonnementen",
+      "qty_milli": 1000,
+      "unit_price_cents": -450,
+      "net_cents": -450,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Gesprekken buiten de EU: 14 minuten",
+      "qty_milli": 1000,
+      "unit_price_cents": 623,
+      "net_cents": 623,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Servicenummers",
+      "qty_milli": 1000,
+      "unit_price_cents": 135,
+      "net_cents": 135,
+      "vat_rate_bp": 2100
+     }
+    ],
+    "net_cents": 6225,
+    "vat_cents": 1307,
+    "gross_cents": 7532,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 6225,
+      "vat_cents": 1307
+     }
+    ]
+   },
+   "ms": 5785.355199999998,
+   "certainty": "sure",
+   "right": true,
+   "why": null,
+   "evidence": []
+  },
+  {
+   "label": {
+    "id": "p04",
+    "file": "p04.pdf",
+    "layout": "telecom-grid",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Telecom without quantity or price columns; due date only in a sentence; a 16 digit payment reference and phone numbers are close to the amounts.",
+    "supplier": "Glasnet Zakelijk B.V.",
+    "vat_id": "NL851322906B01",
+    "company_no": "54477120",
+    "iban": "NL53DEMO0620014477",
+    "number": "GZ26-0098113",
+    "date": "2026-10-01",
+    "due_date": "2026-10-22",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Glasvezel Zakelijk 500 Mbit/s",
+      "quantity": null,
+      "price": null,
+      "net": "62.50",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Vast IP-adres",
+      "quantity": null,
+      "price": null,
+      "net": "5.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Huur modem/router",
+      "quantity": null,
+      "price": null,
+      "net": "4.95",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Vaste lijnen 020-555 0173 en 020-555 0174",
+      "quantity": null,
+      "price": null,
+      "net": "15.90",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Eenmalig: monteursbezoek 22 september",
+      "quantity": null,
+      "price": null,
+      "net": "75.00",
+      "vat_rate": "21"
+     }
+    ],
+    "net": "163.35",
+    "vat": "34.30",
+    "total": "197.65"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Glasnet Zakelijk B.V.",
+     "vat_id": "NL851322906B01",
+     "company_no": "54477120",
+     "iban": "NL53DEMO0620014477",
+     "email": null,
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "NL"
+    },
+    "number": "GZ26-0098113",
+    "issue_date": "2026-10-01",
+    "due_date": "2026-10-22",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Internet",
+      "qty_milli": 1000,
+      "unit_price_cents": 6250,
+      "net_cents": 6250,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Vast IP-adres",
+      "qty_milli": 1000,
+      "unit_price_cents": 500,
+      "net_cents": 500,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Huur modem/router",
+      "qty_milli": 1000,
+      "unit_price_cents": 495,
+      "net_cents": 495,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Telefonie",
+      "qty_milli": 1000,
+      "unit_price_cents": 1590,
+      "net_cents": 1590,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Eenmalig: monteursbezoek 22 september",
+      "qty_milli": 1000,
+      "unit_price_cents": 7500,
+      "net_cents": 7500,
+      "vat_rate_bp": 2100
+     }
+    ],
+    "net_cents": 16335,
+    "vat_cents": 3430,
+    "gross_cents": 19765,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 16335,
+      "vat_cents": 3430
+     }
+    ]
+   },
+   "ms": 4914.8533000000025,
+   "certainty": "sure",
+   "right": true,
+   "why": null,
+   "evidence": []
+  },
+  {
+   "label": {
+    "id": "p05",
+    "file": "p05.pdf",
+    "layout": "utility-meters",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Energy invoice with meter readings, five-decimal tariffs and a tax reduction with a negative price.",
+    "supplier": "Duinstroom Energie B.V.",
+    "vat_id": "NL820044179B01",
+    "company_no": "34998120",
+    "iban": "NL86DEMO0130577006",
+    "number": "E26.0911.3308",
+    "date": "2026-10-12",
+    "due_date": "2026-10-26",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Levering normaaltarief",
+      "quantity": "1842",
+      "price": "0.14250",
+      "net": "262.49",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Levering daltarief",
+      "quantity": "655",
+      "price": "0.11930",
+      "net": "78.14",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Vaste leveringskosten",
+      "quantity": "1",
+      "price": "8.50",
+      "net": "8.50",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Energiebelasting elektriciteit",
+      "quantity": "2497",
+      "price": "0.09161",
+      "net": "228.75",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Netbeheerkosten 3x35A",
+      "quantity": "1",
+      "price": "112.47",
+      "net": "112.47",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Vermindering energiebelasting",
+      "quantity": "30",
+      "price": "-1.42466",
+      "net": "-42.74",
+      "vat_rate": "21"
+     }
+    ],
+    "net": "647.61",
+    "vat": "136.00",
+    "total": "783.61"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_prices": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Duinstroom Energie B.V.",
+     "vat_id": "NL820044179B01",
+     "company_no": "34998120",
+     "iban": "NL86DEMO0130577006",
+     "email": null,
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "NL"
+    },
+    "number": "E26.0911.3308",
+    "issue_date": "2026-10-12",
+    "due_date": "2026-10-26",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Levering normaaltarief",
+      "qty_milli": 1842000,
+      "unit_price_cents": 14,
+      "net_cents": 26249,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Levering daltarief",
+      "qty_milli": 655000,
+      "unit_price_cents": 12,
+      "net_cents": 7814,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Vaste leveringskosten",
+      "qty_milli": 1000,
+      "unit_price_cents": 850,
+      "net_cents": 850,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Energiebelasting elektriciteit",
+      "qty_milli": 2497000,
+      "unit_price_cents": 9,
+      "net_cents": 22875,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Netbeheerkosten 3x35A",
+      "qty_milli": 1000,
+      "unit_price_cents": 11247,
+      "net_cents": 11247,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Vermindering energiebelasting",
+      "qty_milli": 30000,
+      "unit_price_cents": -142,
+      "net_cents": -4274,
+      "vat_rate_bp": 2100
+     }
+    ],
+    "net_cents": 64761,
+    "vat_cents": 13600,
+    "gross_cents": 78361,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 64761,
+      "vat_cents": 13600
+     }
+    ]
+   },
+   "ms": 5727.254699999998,
+   "certainty": "sure",
+   "right": true,
+   "why": null,
+   "evidence": []
+  },
+  {
+   "label": {
+    "id": "p06",
+    "file": "p06.pdf",
+    "layout": "utility-meters",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Water bill at 9% VAT with meter readings and three- or four-decimal prices.",
+    "supplier": "Coöperatie Waterbedrijf Amstelrand U.A.",
+    "vat_id": "NL800771254B01",
+    "company_no": "33016548",
+    "iban": "NL19DEMO0099120045",
+    "number": "2026-3-044918",
+    "date": "2026-10-06",
+    "due_date": "2026-11-05",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Drinkwater",
+      "quantity": "87",
+      "price": "1.184",
+      "net": "103.01",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Vastrecht meter Qn 2,5",
+      "quantity": "3",
+      "price": "7.35",
+      "net": "22.05",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Provinciale heffing grondwater",
+      "quantity": "87",
+      "price": "0.0412",
+      "net": "3.58",
+      "vat_rate": "9"
+     }
+    ],
+    "net": "128.64",
+    "vat": "11.58",
+    "total": "140.22"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_prices": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Coöperatie Waterbedrijf Amstelrand U.A.",
+     "vat_id": "NL800771254B01",
+     "company_no": "33016548",
+     "iban": "NL19DEMO0099120045",
+     "email": null,
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "NL"
+    },
+    "number": "2026-3-044918",
+    "issue_date": "2026-10-06",
+    "due_date": "2026-11-05",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Drinkwater",
+      "qty_milli": 87000,
+      "unit_price_cents": 118,
+      "net_cents": 10301,
+      "vat_rate_bp": 900
+     },
+     {
+      "description": "Vastrecht meter Qn 2,5",
+      "qty_milli": 3000,
+      "unit_price_cents": 735,
+      "net_cents": 2205,
+      "vat_rate_bp": 900
+     },
+     {
+      "description": "Provinciale heffing grondwater",
+      "qty_milli": 87000,
+      "unit_price_cents": 4,
+      "net_cents": 358,
+      "vat_rate_bp": 900
+     }
+    ],
+    "net_cents": 12864,
+    "vat_cents": 1158,
+    "gross_cents": 14022,
+    "vat_rows": [
+     {
+      "rate_bp": 900,
+      "base_cents": 12864,
+      "vat_cents": 1158
+     }
+    ]
+   },
+   "ms": 3953.671900000001,
+   "certainty": "sure",
+   "right": true,
+   "why": null,
+   "evidence": []
+  },
+  {
+   "label": {
+    "id": "p07",
+    "file": "p07.pdf",
+    "layout": "rent-letter",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Letter without a table: lines are in running text; index date and deposit amount are distractors.",
+    "supplier": "Havenloods Vastgoed B.V.",
+    "vat_id": "NL852499061B01",
+    "company_no": "57120938",
+    "iban": "NL05DEMO0508813377",
+    "number": "H-2026-11-034",
+    "date": "2026-10-21",
+    "due_date": "2026-11-01",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "huur bedrijfsruimte Noordkade 12, begane grond (145 m²)",
+      "quantity": null,
+      "price": null,
+      "net": "2750.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "voorschot servicekosten",
+      "quantity": null,
+      "price": null,
+      "net": "185.00",
+      "vat_rate": "21"
+     }
+    ],
+    "net": "2935.00",
+    "vat": "616.35",
+    "total": "3551.35"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": false,
+    "vat": false,
+    "total": false,
+    "line_amounts": true,
+    "line_vat_rates": false
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Havenloods Vastgoed B.V.",
+     "vat_id": "NL852499061B01",
+     "company_no": "57120938",
+     "iban": "NL05DEMO0508813377",
+     "email": "verhuur@havenloods.example",
+     "street": "Westhavenkade 88-III ·",
+     "postal_code": "1014 BA",
+     "city": "Amsterdam",
+     "country": "NL"
+    },
+    "number": "H-2026-11-034",
+    "issue_date": "2026-10-21",
+    "due_date": "2026-11-01",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "huur bedrijfsruimte Noordkade 12, begane grond (145 m²)",
+      "qty_milli": 1000,
+      "unit_price_cents": 275000,
+      "net_cents": 275000,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "voorschot servicekosten",
+      "qty_milli": 1000,
+      "unit_price_cents": 18500,
+      "net_cents": 18500,
+      "vat_rate_bp": null
+     }
+    ],
+    "net_cents": null,
+    "vat_cents": null,
+    "gross_cents": null
+   },
+   "ms": 3529.869599999998,
+   "certainty": "check",
+   "right": true,
+   "why": null,
+   "evidence": [
+    "The lines could not be compared with the total excl. VAT",
+    "The total excl. VAT, the VAT or the total incl. VAT is missing",
+    "The AI model read an invoice, but that was not found on the document. Compare it with the document.",
+    "No total was read from the document; the draft comes to €3,551.35"
+   ]
+  },
+  {
+   "label": {
+    "id": "p08",
+    "file": "p08.pdf",
+    "layout": "rent-letter",
+    "language": "en",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Letter with one sentence and one amount; only a payment term is printed, so the due date is derived; an administration fee is a distractor.",
+    "supplier": "Canalside Storage B.V.",
+    "vat_id": "NL857344031B01",
+    "company_no": "68204417",
+    "iban": "NL27DEMO0909441023",
+    "number": "26-1187",
+    "date": "2026-09-28",
+    "due_date": "2026-10-12",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Rent of storage unit B-017 (12 m²), October to December 2026",
+      "quantity": null,
+      "price": null,
+      "net": "447.00",
+      "vat_rate": "21"
+     }
+    ],
+    "net": "447.00",
+    "vat": "93.87",
+    "total": "540.87"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": false,
+    "line_vat_rates": false
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Canalside Storage B.V.",
+     "vat_id": "NL857344031B01",
+     "company_no": "68204417",
+     "iban": "NL27DEMO0909441023",
+     "email": "office@canalside-storage.example",
+     "street": "Entrepotdok 301 ·",
+     "postal_code": "1018 AD",
+     "city": "Amsterdam",
+     "country": "NL"
+    },
+    "number": "26-1187",
+    "issue_date": "2026-09-28",
+    "due_date": "2026-10-12",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Rent of storage unit B-017 (12 m²), October to December 2026:",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 36942,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "With 21% Dutch VAT (EUR 93.87)",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 7758,
+      "vat_rate_bp": 2100
+     }
+    ],
+    "net_cents": 44700,
+    "vat_cents": 9387,
+    "gross_cents": 54087,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 44700,
+      "vat_cents": 9387
+     }
+    ]
+   },
+   "ms": 3941.8267999999953,
+   "certainty": "sure",
+   "right": true,
+   "why": null,
+   "evidence": []
+  },
+  {
+   "label": {
+    "id": "p09",
+    "file": "p09.pdf",
+    "layout": "parcel-collective",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Collective invoice with 44 lines over two pages; every line has only an amount, the weight column is not a quantity.",
+    "supplier": "Snelpak Koeriers B.V.",
+    "vat_id": "NL809553715B01",
+    "company_no": "11083426",
+    "iban": "NL53DEMO0177230041",
+    "number": "26100871",
+    "date": "2026-11-01",
+    "due_date": "2026-11-15",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Pakket 10-20 kg Maastricht",
+      "quantity": null,
+      "price": null,
+      "net": "9.40",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pallet 80x120 Hoorn",
+      "quantity": null,
+      "price": null,
+      "net": "48.50",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket 10-20 kg Haarlem",
+      "quantity": null,
+      "price": null,
+      "net": "9.40",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Avondlevering Alkmaar",
+      "quantity": null,
+      "price": null,
+      "net": "7.25",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Haarlem",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Avondlevering Breda",
+      "quantity": null,
+      "price": null,
+      "net": "7.25",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Zwolle",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Deventer",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Eindhoven",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Deventer",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Avondlevering Alkmaar",
+      "quantity": null,
+      "price": null,
+      "net": "7.25",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket 10-20 kg Deventer",
+      "quantity": null,
+      "price": null,
+      "net": "9.40",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Avondlevering Den Haag",
+      "quantity": null,
+      "price": null,
+      "net": "7.25",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Groningen",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Maastricht",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket 10-20 kg Eindhoven",
+      "quantity": null,
+      "price": null,
+      "net": "9.40",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pallet 80x120 Den Haag",
+      "quantity": null,
+      "price": null,
+      "net": "48.50",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket 10-20 kg Delft",
+      "quantity": null,
+      "price": null,
+      "net": "9.40",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Groningen",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pallet 80x120 Groningen",
+      "quantity": null,
+      "price": null,
+      "net": "48.50",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Maastricht",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Breda",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket 10-20 kg Maastricht",
+      "quantity": null,
+      "price": null,
+      "net": "9.40",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pallet 80x120 Breda",
+      "quantity": null,
+      "price": null,
+      "net": "48.50",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Maastricht",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Avondlevering Leiden",
+      "quantity": null,
+      "price": null,
+      "net": "7.25",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Maastricht",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Deventer",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Leiden",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Delft",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Arnhem",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Breda",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pallet 80x120 Deventer",
+      "quantity": null,
+      "price": null,
+      "net": "48.50",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Zwolle",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Avondlevering Arnhem",
+      "quantity": null,
+      "price": null,
+      "net": "7.25",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Breda",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Avondlevering Breda",
+      "quantity": null,
+      "price": null,
+      "net": "7.25",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Avondlevering Arnhem",
+      "quantity": null,
+      "price": null,
+      "net": "7.25",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Avondlevering Zwolle",
+      "quantity": null,
+      "price": null,
+      "net": "7.25",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Zwolle",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket 10-20 kg Haarlem",
+      "quantity": null,
+      "price": null,
+      "net": "9.40",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket 10-20 kg Zwolle",
+      "quantity": null,
+      "price": null,
+      "net": "9.40",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Pakket standaard Delft",
+      "quantity": null,
+      "price": null,
+      "net": "5.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Brandstoftoeslag oktober 8,5%",
+      "quantity": null,
+      "price": null,
+      "net": "42.99",
+      "vat_rate": "21"
+     }
+    ],
+    "net": "548.79",
+    "vat": "115.25",
+    "total": "664.04"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Snelpak Koeriers B.V.",
+     "vat_id": "NL809553715B01",
+     "company_no": "11083426",
+     "iban": "NL53DEMO0177230041",
+     "email": null,
+     "street": null,
+     "postal_code": "4104 AC",
+     "city": "Culemborg",
+     "country": "NL"
+    },
+    "number": "26100871",
+    "issue_date": "2026-11-01",
+    "due_date": "2026-11-15",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Pakket 10-20 kg Maastricht",
+      "qty_milli": 1000,
+      "unit_price_cents": 940,
+      "net_cents": 940,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pallet 80x120 Hoorn",
+      "qty_milli": 1000,
+      "unit_price_cents": 4850,
+      "net_cents": 4850,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket 10-20 kg Haarlem",
+      "qty_milli": 1000,
+      "unit_price_cents": 940,
+      "net_cents": 940,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Avondlevering Alkmaar",
+      "qty_milli": 1000,
+      "unit_price_cents": 725,
+      "net_cents": 725,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Haarlem",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Avondlevering Breda",
+      "qty_milli": 1000,
+      "unit_price_cents": 725,
+      "net_cents": 725,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Zwolle",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Deventer",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Eindhoven",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Deventer",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Avondlevering Alkmaar",
+      "qty_milli": 1000,
+      "unit_price_cents": 725,
+      "net_cents": 725,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket 10-20 kg Deventer",
+      "qty_milli": 1000,
+      "unit_price_cents": 940,
+      "net_cents": 940,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Avondlevering Den Haag",
+      "qty_milli": 1000,
+      "unit_price_cents": 725,
+      "net_cents": 725,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Groningen",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Maastricht",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket 10-20 kg Eindhoven",
+      "qty_milli": 1000,
+      "unit_price_cents": 940,
+      "net_cents": 940,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pallet 80x120 Den Haag",
+      "qty_milli": 1000,
+      "unit_price_cents": 4850,
+      "net_cents": 4850,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket 10-20 kg Delft",
+      "qty_milli": 1000,
+      "unit_price_cents": 940,
+      "net_cents": 940,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Groningen",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pallet 80x120 Groningen",
+      "qty_milli": 1000,
+      "unit_price_cents": 4850,
+      "net_cents": 4850,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Maastricht",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Breda",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket 10-20 kg Maastricht",
+      "qty_milli": 1000,
+      "unit_price_cents": 940,
+      "net_cents": 940,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pallet 80x120 Breda",
+      "qty_milli": 1000,
+      "unit_price_cents": 4850,
+      "net_cents": 4850,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Maastricht",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Avondlevering Leiden",
+      "qty_milli": 1000,
+      "unit_price_cents": 725,
+      "net_cents": 725,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Maastricht",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Deventer",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Leiden",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Delft",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Arnhem",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Breda",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pallet 80x120 Deventer",
+      "qty_milli": 1000,
+      "unit_price_cents": 4850,
+      "net_cents": 4850,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Zwolle",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Avondlevering Arnhem",
+      "qty_milli": 1000,
+      "unit_price_cents": 725,
+      "net_cents": 725,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Breda",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Avondlevering Breda",
+      "qty_milli": 1000,
+      "unit_price_cents": 725,
+      "net_cents": 725,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Avondlevering Arnhem",
+      "qty_milli": 1000,
+      "unit_price_cents": 725,
+      "net_cents": 725,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Avondlevering Zwolle",
+      "qty_milli": 1000,
+      "unit_price_cents": 725,
+      "net_cents": 725,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Zwolle",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket 10-20 kg Haarlem",
+      "qty_milli": 1000,
+      "unit_price_cents": 940,
+      "net_cents": 940,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket 10-20 kg Zwolle",
+      "qty_milli": 1000,
+      "unit_price_cents": 940,
+      "net_cents": 940,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Pakket standaard Delft",
+      "qty_milli": 1000,
+      "unit_price_cents": 585,
+      "net_cents": 585,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Brandstoftoeslag oktober 8,5%",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 4299,
+      "vat_rate_bp": 2100
+     }
+    ],
+    "net_cents": 54879,
+    "vat_cents": 11525,
+    "gross_cents": 66404,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 54879,
+      "vat_cents": 11525
+     }
+    ]
+   },
+   "ms": 30896.914200000014,
+   "certainty": "sure",
+   "right": true,
+   "why": null,
+   "evidence": []
+  },
+  {
+   "label": {
+    "id": "p10",
+    "file": "p10.pdf",
+    "layout": "parcel-collective",
+    "language": "de",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "German reverse-charge invoice with a weight column that is not a quantity; the customer VAT id is printed in the closing text.",
+    "supplier": "Rheintal Paketdienst GmbH",
+    "vat_id": "DE294817367",
+    "company_no": null,
+    "iban": "DE58999999990047110815",
+    "number": "SR-261014-77",
+    "date": "2026-10-14",
+    "due_date": "2026-10-28",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Europaket Amsterdam - Köln",
+      "quantity": null,
+      "price": null,
+      "net": "11.90",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Europaket Amsterdam - Düsseldorf",
+      "quantity": null,
+      "price": null,
+      "net": "11.90",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Europaket Amsterdam - Hamburg",
+      "quantity": null,
+      "price": null,
+      "net": "14.30",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Express 12:00 Amsterdam - Berlin",
+      "quantity": null,
+      "price": null,
+      "net": "32.75",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Palette Amsterdam - München",
+      "quantity": null,
+      "price": null,
+      "net": "168.00",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Europaket Amsterdam - Köln",
+      "quantity": null,
+      "price": null,
+      "net": "11.90",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Mautzuschlag",
+      "quantity": null,
+      "price": null,
+      "net": "9.86",
+      "vat_rate": "0"
+     }
+    ],
+    "net": "260.61",
+    "vat": "0.00",
+    "total": "260.61"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Rheintal Paketdienst GmbH",
+     "vat_id": "DE294817367",
+     "company_no": null,
+     "iban": "DE58999999990047110815",
+     "email": null,
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "DE"
+    },
+    "number": "SR-261014-77",
+    "issue_date": "2026-10-14",
+    "due_date": "2026-10-28",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Europaket Amsterdam - Köln",
+      "qty_milli": 1000,
+      "unit_price_cents": 1190,
+      "net_cents": 1190,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Europaket Amsterdam - Düsseldorf",
+      "qty_milli": 1000,
+      "unit_price_cents": 1190,
+      "net_cents": 1190,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Europaket Amsterdam - Hamburg",
+      "qty_milli": 1000,
+      "unit_price_cents": 1430,
+      "net_cents": 1430,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Express 12:00 Amsterdam - Berlin",
+      "qty_milli": 1000,
+      "unit_price_cents": 3275,
+      "net_cents": 3275,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Palette Amsterdam - München",
+      "qty_milli": 1000,
+      "unit_price_cents": 16800,
+      "net_cents": 16800,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Europaket Amsterdam - Köln",
+      "qty_milli": 1000,
+      "unit_price_cents": 1190,
+      "net_cents": 1190,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Mautzuschlag",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 986,
+      "vat_rate_bp": 0
+     }
+    ],
+    "net_cents": 26061,
+    "vat_cents": 0,
+    "gross_cents": 26061,
+    "vat_rows": [
+     {
+      "rate_bp": 0,
+      "base_cents": 26061,
+      "vat_cents": 0
+     }
+    ]
+   },
+   "ms": 6133.458299999998,
+   "certainty": "check",
+   "right": true,
+   "why": null,
+   "evidence": [
+    "The AI model read an invoice, but that was not found on the document. Compare it with the document."
+   ]
+  },
+  {
+   "label": {
+    "id": "p11",
+    "file": "p11.pdf",
+    "layout": "accountant-sidecolumn",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Supplier details in a right-hand column; two IBANs, the second is a client-funds account; payment term written as a word (\"dertig dagen\"), so the due date is derived.",
+    "supplier": "Van Loenen & Partners Accountants B.V.",
+    "vat_id": "NL818044639B01",
+    "company_no": "32091746",
+    "iban": "NL08DEMO0440092218",
+    "number": "20260934",
+    "date": "2026-09-30",
+    "due_date": "2026-10-30",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Samenstellen jaarrekening 2025",
+      "quantity": "14.5",
+      "price": "128.00",
+      "net": "1856.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Aangifte vennootschapsbelasting 2025",
+      "quantity": "3.25",
+      "price": "128.00",
+      "net": "416.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Assistentie administratie",
+      "quantity": "6",
+      "price": "74.50",
+      "net": "447.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Kantoorkosten 5%",
+      "quantity": null,
+      "price": null,
+      "net": "135.95",
+      "vat_rate": "21"
+     }
+    ],
+    "net": "2854.95",
+    "vat": "599.54",
+    "total": "3454.49"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": false,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_prices": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Van Loenen & Partners B.V.",
+     "vat_id": "NL818044639B01",
+     "company_no": "32091746",
+     "iban": "NL08DEMO0440092218",
+     "email": "info@vanloenen.example",
+     "street": "Plantsoenlaan 14",
+     "postal_code": "1405 CM",
+     "city": "Bussum",
+     "country": "NL"
+    },
+    "number": "20260934",
+    "issue_date": "2026-09-30",
+    "due_date": "2026-10-30",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Samenstellen jaarrekening 2025",
+      "qty_milli": 14500,
+      "unit_price_cents": 12800,
+      "net_cents": 185600,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Aangifte vennootschapsbelasting 2025",
+      "qty_milli": 3250,
+      "unit_price_cents": 12800,
+      "net_cents": 41600,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Assistentie administratie",
+      "qty_milli": 6000,
+      "unit_price_cents": 7450,
+      "net_cents": 44700,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Kantoorkosten 5%",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 13595,
+      "vat_rate_bp": 2100
+     }
+    ],
+    "net_cents": 285495,
+    "vat_cents": 59954,
+    "gross_cents": 345449,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 285495,
+      "vat_cents": 59954
+     }
+    ]
+   },
+   "ms": 5597.701699999976,
+   "certainty": "sure",
+   "right": true,
+   "why": null,
+   "evidence": []
+  },
+  {
+   "label": {
+    "id": "p12",
+    "file": "p12.pdf",
+    "layout": "accountant-sidecolumn",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": true,
+    "note": "WRONG: line 1 says 456,00 but 7,5 hours at 62,00 is 465,00 (swapped digits); subtotal, VAT and total follow the wrong line.",
+    "supplier": "Administratiekantoor Cijfermeester",
+    "vat_id": "NL188402755B02",
+    "company_no": "50813394",
+    "iban": "NL36DEMO0631150092",
+    "number": "2026/217",
+    "date": "2026-10-30",
+    "due_date": "2026-11-13",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Verwerken administratie september en oktober",
+      "quantity": "7.5",
+      "price": "62.00",
+      "net": "456.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Btw-aangifte derde kwartaal",
+      "quantity": "1.5",
+      "price": "62.00",
+      "net": "93.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Salarisverwerking 3 medewerkers, oktober",
+      "quantity": null,
+      "price": null,
+      "net": "48.00",
+      "vat_rate": "21"
+     }
+    ],
+    "net": "597.00",
+    "vat": "125.37",
+    "total": "722.37"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": false,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": false,
+    "vat": false,
+    "total": true,
+    "line_amounts": false,
+    "line_quantities": false,
+    "line_prices": false,
+    "line_vat_rates": false
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Cijfermeester B.V.",
+     "vat_id": "NL188402755B02",
+     "company_no": "50813394",
+     "iban": "NL36DEMO0631150092",
+     "email": "post@cijfermeester.example",
+     "street": "Sluisstraat 23",
+     "postal_code": "1541 BB",
+     "city": "Koog aan de Zaan",
+     "country": "NL"
+    },
+    "number": "2026/217",
+    "issue_date": "2026-10-30",
+    "due_date": "2026-11-13",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Verwerken administratie september en oktober",
+      "qty_milli": 7500,
+      "unit_price_cents": 6200,
+      "net_cents": 45600,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Btw-aangifte derde kwartaal",
+      "qty_milli": 1500,
+      "unit_price_cents": 6200,
+      "net_cents": 9300,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Salarisverwerking 3 medewerkers, oktober",
+      "qty_milli": null,
+      "unit_price_cents": 4800,
+      "net_cents": 4800,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Omzetbelasting 21%",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 12537,
+      "vat_rate_bp": 2100
+     }
+    ],
+    "net_cents": 72237,
+    "vat_cents": 0,
+    "gross_cents": 72237,
+    "vat_rows": [
+     {
+      "rate_bp": 0,
+      "base_cents": 72237,
+      "vat_cents": 0
+     }
+    ]
+   },
+   "ms": 5063.906799999997,
+   "certainty": "unsure",
+   "right": false,
+   "why": "net, vat",
+   "evidence": [
+    "Line 1: 7.5 × €62.00 is €465.00, but the document says €456.00",
+    "The document has a line that is not in the proposal: \"Honorarium en kosten\" (597.00). Compare it with the document.",
+    "The separate lines could not be read well. The totals are right, so the proposal has one line per VAT rate."
+   ]
+  },
+  {
+   "label": {
+    "id": "p13",
+    "file": "p13.pdf",
+    "layout": "saas-invoice",
+    "language": "en",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "US company in USD, dates in month/day/year order (11/03/2026 is 3 November), no tax row, a negative proration line.",
+    "supplier": "Loomdesk Software, Inc.",
+    "vat_id": null,
+    "company_no": null,
+    "iban": null,
+    "number": "LD4C81E7-0009",
+    "date": "2026-11-03",
+    "due_date": "2026-11-10",
+    "currency": "USD",
+    "lines": [
+     {
+      "description": "Team plan (per seat)",
+      "quantity": "6",
+      "price": "18.00",
+      "net": "108.00",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Extra storage 100 GB",
+      "quantity": "2",
+      "price": "5.00",
+      "net": "10.00",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Unused time on Team plan after 10/21/2026",
+      "quantity": null,
+      "price": null,
+      "net": "-7.55",
+      "vat_rate": "0"
+     }
+    ],
+    "net": "110.45",
+    "vat": "0.00",
+    "total": "110.45"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": false,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_prices": true,
+    "line_vat_rates": false
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Loomdesk Software, Inc.",
+     "vat_id": "NLVAT",
+     "company_no": null,
+     "iban": null,
+     "email": "billing@loomdesk.example",
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "NL"
+    },
+    "number": "LD4C81E7-0009",
+    "issue_date": "2026-11-03",
+    "due_date": "2026-11-10",
+    "currency": "USD",
+    "lines": [
+     {
+      "description": "Team plan (per seat)",
+      "qty_milli": 6000,
+      "unit_price_cents": 1800,
+      "net_cents": 10800,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Extra storage 100 GB",
+      "qty_milli": 2000,
+      "unit_price_cents": 500,
+      "net_cents": 1000,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Unused time on Team plan after 10/21/2026",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": -755,
+      "vat_rate_bp": null
+     }
+    ],
+    "net_cents": 11045,
+    "vat_cents": 0,
+    "gross_cents": 11045,
+    "vat_rows": [
+     {
+      "rate_bp": 0,
+      "base_cents": 11045,
+      "vat_cents": 0
+     }
+    ]
+   },
+   "ms": 3281.5225999999966,
+   "certainty": "sure",
+   "right": true,
+   "why": null,
+   "evidence": []
+  },
+  {
+   "label": {
+    "id": "p14",
+    "file": "p14.pdf",
+    "layout": "saas-invoice",
+    "language": "en",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Irish company, reverse charge; due date equals the invoice date; a discount line without quantity.",
+    "supplier": "Inkwell Cloud Services Limited",
+    "vat_id": "IE3628104O",
+    "company_no": null,
+    "iban": null,
+    "number": "INK-2026-55019",
+    "date": "2026-09-15",
+    "due_date": "2026-09-15",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Inkwell Business, annual subscription",
+      "quantity": "1",
+      "price": "1188.00",
+      "net": "1188.00",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Promotion: 15% off first year",
+      "quantity": null,
+      "price": null,
+      "net": "-178.20",
+      "vat_rate": "0"
+     }
+    ],
+    "net": "1009.80",
+    "vat": "0.00",
+    "total": "1009.80"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_prices": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Inkwell Cloud Services Limited",
+     "vat_id": "IE3628104O",
+     "company_no": null,
+     "iban": null,
+     "email": "accounts@inkwell.example",
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "IE"
+    },
+    "number": "INK-2026-55019",
+    "issue_date": "2026-09-15",
+    "due_date": "2026-09-15",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Inkwell Business, annual subscription",
+      "qty_milli": 1000,
+      "unit_price_cents": 118800,
+      "net_cents": 118800,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Promotion: 15% off first year",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": -17820,
+      "vat_rate_bp": 0
+     }
+    ],
+    "net_cents": 100980,
+    "vat_cents": 0,
+    "gross_cents": 100980,
+    "vat_rows": [
+     {
+      "rate_bp": 0,
+      "base_cents": 100980,
+      "vat_cents": 0
+     }
+    ]
+   },
+   "ms": 3079.386200000008,
+   "certainty": "sure",
+   "right": true,
+   "why": null,
+   "evidence": []
+  },
+  {
+   "label": {
+    "id": "p15",
+    "file": "p15.pdf",
+    "layout": "erp-dense-wholesale",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "VAT per line as a letter code (H = 21%, L = 9%, N = 0%) explained in the VAT table; discount column; a negative quantity for returned deposit crates; two IBANs (second is a blocked account); due date derived from \"21 dagen netto\".",
+    "supplier": "Horecagroothandel De Kromme Lepel B.V.",
+    "vat_id": "NL811603581B01",
+    "company_no": "37114082",
+    "iban": "NL46DEMO0360071190",
+    "number": "6104471",
+    "date": "2026-09-17",
+    "due_date": "2026-10-08",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Havermelk barista 1 L",
+      "quantity": "48",
+      "price": "1.79",
+      "net": "77.33",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Volle melk houdbaar 1 L",
+      "quantity": "60",
+      "price": "1.12",
+      "net": "67.20",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Speculaasjes verpakt 200 st",
+      "quantity": "8",
+      "price": "13.60",
+      "net": "108.80",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Karamelsiroop 0,7 L",
+      "quantity": "6",
+      "price": "6.95",
+      "net": "36.49",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Koffiebeker karton 8 oz",
+      "quantity": "2000",
+      "price": "0.0785",
+      "net": "157.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Deksel 80 mm wit",
+      "quantity": "2000",
+      "price": "0.0312",
+      "net": "62.40",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Vaatwastabletten 150 st",
+      "quantity": "2",
+      "price": "31.95",
+      "net": "60.71",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Statiegeld krat retour",
+      "quantity": "-4",
+      "price": "3.85",
+      "net": "-15.40",
+      "vat_rate": "0"
+     }
+    ],
+    "net": "554.53",
+    "vat": "84.90",
+    "total": "639.43"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_prices": true,
+    "line_vat_rates": false
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Horecagroothandel De Kromme Lepel B.V.",
+     "vat_id": "NL811603581B01",
+     "company_no": "37114082",
+     "iban": "NL46DEMO0360071190",
+     "email": null,
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "NL"
+    },
+    "number": "6104471",
+    "issue_date": "2026-09-17",
+    "due_date": "2026-10-08",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Havermelk barista 1 L",
+      "qty_milli": 48000,
+      "unit_price_cents": 179,
+      "net_cents": 7733,
+      "vat_rate_bp": 1000,
+      "discount_bp": 1000
+     },
+     {
+      "description": "Volle melk houdbaar 1 L",
+      "qty_milli": 60000,
+      "unit_price_cents": 112,
+      "net_cents": 6720,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Speculaasjes verpakt 200 st",
+      "qty_milli": 8000,
+      "unit_price_cents": 1360,
+      "net_cents": 10880,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Karamelsiroop 0,7 L",
+      "qty_milli": 6000,
+      "unit_price_cents": 695,
+      "net_cents": 3649,
+      "vat_rate_bp": 1250,
+      "discount_bp": 1250
+     },
+     {
+      "description": "Koffiebeker karton 8 oz",
+      "qty_milli": 2000000,
+      "unit_price_cents": 8,
+      "net_cents": 15700,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Deksel 80 mm wit",
+      "qty_milli": 2000000,
+      "unit_price_cents": 3,
+      "net_cents": 6240,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Vaatwastabletten 150 st",
+      "qty_milli": 2000,
+      "unit_price_cents": 3195,
+      "net_cents": 6071,
+      "vat_rate_bp": 500,
+      "discount_bp": 500
+     },
+     {
+      "description": "Statiegeld krat retour",
+      "qty_milli": -4000,
+      "unit_price_cents": 385,
+      "net_cents": -1540,
+      "vat_rate_bp": null
+     }
+    ],
+    "net_cents": 55453,
+    "vat_cents": 8490,
+    "gross_cents": 63943,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 28011,
+      "vat_cents": 5882
+     },
+     {
+      "rate_bp": 900,
+      "base_cents": 28982,
+      "vat_cents": 2608
+     },
+     {
+      "rate_bp": 0,
+      "base_cents": -1540,
+      "vat_cents": 0
+     }
+    ]
+   },
+   "ms": 7627.3681000000215,
+   "certainty": "check",
+   "right": true,
+   "why": null,
+   "evidence": [
+    "The VAT could not be recomputed per rate",
+    "The separate lines could not be read well. The totals are right, so the proposal has one line per VAT rate."
+   ]
+  },
+  {
+   "label": {
+    "id": "p16",
+    "file": "p16.pdf",
+    "layout": "erp-dense-wholesale",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "29 lines over two pages, 9% and 21% mixed with letter codes, four-decimal prices and a discount column; due date derived.",
+    "supplier": "Horecagroothandel De Kromme Lepel B.V.",
+    "vat_id": "NL811603581B01",
+    "company_no": "37114082",
+    "iban": "NL46DEMO0360071190",
+    "number": "6109982",
+    "date": "2026-10-29",
+    "due_date": "2026-11-19",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Suikersticks rietsuiker 4 g",
+      "quantity": "4",
+      "price": "18.95",
+      "net": "75.80",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Suikersticks wit 4 g",
+      "quantity": "6",
+      "price": "14.20",
+      "net": "85.20",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Koffiemelk cups 7,5 g",
+      "quantity": "5",
+      "price": "11.35",
+      "net": "53.91",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Havermelk barista 1 L",
+      "quantity": "48",
+      "price": "1.79",
+      "net": "77.33",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Amandeldrank barista 1 L",
+      "quantity": "24",
+      "price": "2.05",
+      "net": "44.28",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Volle melk houdbaar 1 L",
+      "quantity": "60",
+      "price": "1.12",
+      "net": "67.20",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Speculaasjes verpakt 200 st",
+      "quantity": "8",
+      "price": "13.60",
+      "net": "108.80",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Stroopwafel mini 150 st",
+      "quantity": "3",
+      "price": "21.75",
+      "net": "65.25",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Chocoladeboontjes puur",
+      "quantity": "2.5",
+      "price": "14.80",
+      "net": "37.00",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Thee Earl Grey 100 zakjes",
+      "quantity": "4",
+      "price": "8.45",
+      "net": "33.80",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Thee muntblad los",
+      "quantity": "1.5",
+      "price": "23.90",
+      "net": "35.85",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Thee rooibos 100 zakjes",
+      "quantity": "4",
+      "price": "7.95",
+      "net": "31.80",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Karamelsiroop 0,7 L",
+      "quantity": "6",
+      "price": "6.95",
+      "net": "36.49",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Vanillesiroop 0,7 L",
+      "quantity": "6",
+      "price": "6.95",
+      "net": "36.49",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Hazelnootsiroop 0,7 L",
+      "quantity": "3",
+      "price": "6.95",
+      "net": "18.24",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Cacaopoeder 22/24",
+      "quantity": "3",
+      "price": "12.65",
+      "net": "37.95",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Mineraalwater blauw 24x25 cl",
+      "quantity": "10",
+      "price": "9.85",
+      "net": "98.50",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Mineraalwater rood 24x25 cl",
+      "quantity": "6",
+      "price": "9.85",
+      "net": "59.10",
+      "vat_rate": "9"
+     },
+     {
+      "description": "Koffiebeker karton 8 oz",
+      "quantity": "2000",
+      "price": "0.0785",
+      "net": "157.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Koffiebeker karton 12 oz",
+      "quantity": "1000",
+      "price": "0.0960",
+      "net": "96.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Deksel 80 mm wit",
+      "quantity": "2000",
+      "price": "0.0312",
+      "net": "62.40",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Roerhoutjes 14 cm 1000 st",
+      "quantity": "5",
+      "price": "4.10",
+      "net": "20.50",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Servetten 1-laags 33x33",
+      "quantity": "4",
+      "price": "16.45",
+      "net": "65.80",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Vaatwastabletten 150 st",
+      "quantity": "2",
+      "price": "31.95",
+      "net": "60.71",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Ontkalker vloeibaar 5 L",
+      "quantity": "2",
+      "price": "18.40",
+      "net": "36.80",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Handzeep navulling 5 L",
+      "quantity": "1",
+      "price": "13.95",
+      "net": "13.95",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Vuilniszak 70x110 grijs",
+      "quantity": "3",
+      "price": "5.85",
+      "net": "17.55",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Theedoek blokruit 6 st",
+      "quantity": "2",
+      "price": "12.50",
+      "net": "25.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Bezorgkosten",
+      "quantity": "1",
+      "price": "7.50",
+      "net": "7.50",
+      "vat_rate": "21"
+     }
+    ],
+    "net": "1566.20",
+    "vat": "208.54",
+    "total": "1774.74"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_prices": true,
+    "line_vat_rates": false
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Horecagroothandel De Kromme Lepel B.V.",
+     "vat_id": "NL811603581B01",
+     "company_no": "37114082",
+     "iban": "NL46DEMO0360071190",
+     "email": null,
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "NL"
+    },
+    "number": "6109982",
+    "issue_date": "2026-10-29",
+    "due_date": "2026-11-19",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Suikersticks rietsuiker 4 g",
+      "qty_milli": 4000,
+      "unit_price_cents": 1895,
+      "net_cents": 7580,
+      "vat_rate_bp": 900
+     },
+     {
+      "description": "Suikersticks wit 4 g",
+      "qty_milli": 6000,
+      "unit_price_cents": 1420,
+      "net_cents": 8520,
+      "vat_rate_bp": 900
+     },
+     {
+      "description": "Koffiemelk cups 7,5 g",
+      "qty_milli": 5000,
+      "unit_price_cents": 1135,
+      "net_cents": 5391,
+      "vat_rate_bp": 500,
+      "discount_bp": 500
+     },
+     {
+      "description": "Havermelk barista 1 L",
+      "qty_milli": 48000,
+      "unit_price_cents": 179,
+      "net_cents": 7733,
+      "vat_rate_bp": 1000,
+      "discount_bp": 1000
+     },
+     {
+      "description": "Amandeldrank barista 1 L",
+      "qty_milli": 24000,
+      "unit_price_cents": 205,
+      "net_cents": 4428,
+      "vat_rate_bp": 1000,
+      "discount_bp": 1000
+     },
+     {
+      "description": "Volle melk houdbaar 1 L",
+      "qty_milli": 60000,
+      "unit_price_cents": 112,
+      "net_cents": 6720,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Speculaasjes verpakt 200 st",
+      "qty_milli": 8000,
+      "unit_price_cents": 1360,
+      "net_cents": 10880,
+      "vat_rate_bp": 900
+     },
+     {
+      "description": "Stroopwafel mini 150 st",
+      "qty_milli": 3000,
+      "unit_price_cents": 2175,
+      "net_cents": 6525,
+      "vat_rate_bp": 900
+     },
+     {
+      "description": "Chocoladeboontjes puur",
+      "qty_milli": 2500,
+      "unit_price_cents": 1480,
+      "net_cents": 3700,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Thee Earl Grey 100 zakjes",
+      "qty_milli": 4000,
+      "unit_price_cents": 845,
+      "net_cents": 3380,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Thee muntblad los",
+      "qty_milli": 1500,
+      "unit_price_cents": 2390,
+      "net_cents": 3585,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Thee rooibos 100 zakjes",
+      "qty_milli": 4000,
+      "unit_price_cents": 795,
+      "net_cents": 3180,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Karamelsiroop 0,7 L",
+      "qty_milli": 6000,
+      "unit_price_cents": 695,
+      "net_cents": 3649,
+      "vat_rate_bp": 1250,
+      "discount_bp": 1250
+     },
+     {
+      "description": "Vanillesiroop 0,7 L",
+      "qty_milli": 6000,
+      "unit_price_cents": 695,
+      "net_cents": 3649,
+      "vat_rate_bp": 1250,
+      "discount_bp": 1250
+     },
+     {
+      "description": "Hazelnootsiroop 0,7 L",
+      "qty_milli": 3000,
+      "unit_price_cents": 695,
+      "net_cents": 1824,
+      "vat_rate_bp": 1250,
+      "discount_bp": 1250
+     },
+     {
+      "description": "Cacaopoeder 22/24",
+      "qty_milli": 3000,
+      "unit_price_cents": 1265,
+      "net_cents": 3795,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Mineraalwater blauw 24x25 cl",
+      "qty_milli": 10000,
+      "unit_price_cents": 985,
+      "net_cents": 9850,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Mineraalwater rood 24x25 cl",
+      "qty_milli": 6000,
+      "unit_price_cents": 985,
+      "net_cents": 5910,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Koffiebeker karton 8 oz",
+      "qty_milli": 2000000,
+      "unit_price_cents": 8,
+      "net_cents": 15700,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Koffiebeker karton 12 oz",
+      "qty_milli": 1000000,
+      "unit_price_cents": 10,
+      "net_cents": 9600,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Deksel 80 mm wit",
+      "qty_milli": 2000000,
+      "unit_price_cents": 3,
+      "net_cents": 6240,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Roerhoutjes 14 cm 1000 st",
+      "qty_milli": 5000,
+      "unit_price_cents": 410,
+      "net_cents": 2050,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Servetten 1-laags 33x33",
+      "qty_milli": 4000,
+      "unit_price_cents": 1645,
+      "net_cents": 6580,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Vaatwastabletten 150 st",
+      "qty_milli": 2000,
+      "unit_price_cents": 3195,
+      "net_cents": 6071,
+      "vat_rate_bp": 500,
+      "discount_bp": 500
+     },
+     {
+      "description": "Ontkalker vloeibaar 5 L",
+      "qty_milli": 2000,
+      "unit_price_cents": 1840,
+      "net_cents": 3680,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Handzeep navulling 5 L",
+      "qty_milli": 1000,
+      "unit_price_cents": 1395,
+      "net_cents": 1395,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Vuilniszak 70x110 grijs",
+      "qty_milli": 3000,
+      "unit_price_cents": 585,
+      "net_cents": 1755,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Theedoek blokruit 6 st",
+      "qty_milli": 2000,
+      "unit_price_cents": 1250,
+      "net_cents": 2500,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Bezorgkosten",
+      "qty_milli": 1000,
+      "unit_price_cents": 750,
+      "net_cents": 750,
+      "vat_rate_bp": null
+     }
+    ],
+    "net_cents": 156620,
+    "vat_cents": 20854,
+    "gross_cents": 177474,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 56321,
+      "vat_cents": 11827
+     },
+     {
+      "rate_bp": 900,
+      "base_cents": 100299,
+      "vat_cents": 9027
+     }
+    ]
+   },
+   "ms": 20732.18400000001,
+   "certainty": "check",
+   "right": true,
+   "why": null,
+   "evidence": [
+    "The VAT could not be recomputed per rate",
+    "The separate lines could not be read well. The totals are right, so the proposal has one line per VAT rate."
+   ]
+  },
+  {
+   "label": {
+    "id": "p17",
+    "file": "p17.pdf",
+    "layout": "craftsman-word",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Home-made template; only a payment term is printed, so the due date is derived; travel costs without quantity; an execution date next to the invoice date.",
+    "supplier": "Loodgietersbedrijf J. Wagenaar",
+    "vat_id": "NL104729569B01",
+    "company_no": "35028814",
+    "iban": "NL30DEMO0151770283",
+    "number": "2026-88",
+    "date": "2026-10-07",
+    "due_date": "2026-10-21",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Arbeidsloon",
+      "quantity": "3.5",
+      "price": "58.00",
+      "net": "203.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Wateraansluiting espressomachine",
+      "quantity": "1",
+      "price": "86.40",
+      "net": "86.40",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Koperen leiding 15 mm",
+      "quantity": "4",
+      "price": "7.25",
+      "net": "29.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Voorrijkosten",
+      "quantity": null,
+      "price": null,
+      "net": "35.00",
+      "vat_rate": "21"
+     }
+    ],
+    "net": "353.40",
+    "vat": "74.21",
+    "total": "427.61"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_prices": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Loodgietersbedrijf J. Wagenaar B.V.",
+     "vat_id": "NL104729569B01",
+     "company_no": "35028814",
+     "iban": "NL30DEMO0151770283",
+     "email": null,
+     "street": "Dorpsstraat 112",
+     "postal_code": "1531 HN",
+     "city": "Wormer",
+     "country": "NL"
+    },
+    "number": "2026-88",
+    "issue_date": "2026-10-07",
+    "due_date": "2026-10-21",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Arbeidsloon",
+      "qty_milli": 3500,
+      "unit_price_cents": 5800,
+      "net_cents": 20300,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Wateraansluiting espressomachine",
+      "qty_milli": 1000,
+      "unit_price_cents": 8640,
+      "net_cents": 8640,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Koperen leiding 15 mm",
+      "qty_milli": 4000,
+      "unit_price_cents": 725,
+      "net_cents": 2900,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Voorrijkosten",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 3500,
+      "vat_rate_bp": 2100
+     }
+    ],
+    "net_cents": 35340,
+    "vat_cents": 7421,
+    "gross_cents": 42761,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 35340,
+      "vat_cents": 7421
+     }
+    ]
+   },
+   "ms": 4448.010600000009,
+   "certainty": "sure",
+   "right": true,
+   "why": null,
+   "evidence": []
+  },
+  {
+   "label": {
+    "id": "p18",
+    "file": "p18.pdf",
+    "layout": "craftsman-word",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": true,
+    "note": "WRONG: subtotal 2.055,00 + VAT 431,55 = 2.486,55, but the total says 2.478,55 (typed by hand).",
+    "supplier": "Timmerwerken Ruud Koster",
+    "vat_id": "NL206193841B03",
+    "company_no": "64190027",
+    "iban": "NL89DEMO0288140066",
+    "number": "26031",
+    "date": "2026-11-04",
+    "due_date": "2026-11-18",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Maken en plaatsen toonbank eiken",
+      "quantity": "1",
+      "price": "1480.00",
+      "net": "1480.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Wandplanken 180 cm",
+      "quantity": "4",
+      "price": "65.00",
+      "net": "260.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Uren afwerking",
+      "quantity": "6",
+      "price": "52.50",
+      "net": "315.00",
+      "vat_rate": "21"
+     }
+    ],
+    "net": "2055.00",
+    "vat": "431.55",
+    "total": "2478.55"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_prices": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Timmerwerken Ruud Koster B.V.",
+     "vat_id": "NL206193841B03",
+     "company_no": "64190027",
+     "iban": "NL89DEMO0288140066",
+     "email": null,
+     "street": "Achterlaan 3a",
+     "postal_code": "1452 PK",
+     "city": "Ilpendam",
+     "country": "NL"
+    },
+    "number": "26031",
+    "issue_date": "2026-11-04",
+    "due_date": "2026-11-18",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Maken en plaatsen toonbank eiken",
+      "qty_milli": 1000,
+      "unit_price_cents": 148000,
+      "net_cents": 148000,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Wandplanken 180 cm",
+      "qty_milli": 4000,
+      "unit_price_cents": 6500,
+      "net_cents": 26000,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Uren afwerking",
+      "qty_milli": 6000,
+      "unit_price_cents": 5250,
+      "net_cents": 31500,
+      "vat_rate_bp": 2100
+     }
+    ],
+    "net_cents": 205500,
+    "vat_cents": 43155,
+    "gross_cents": 247855
+   },
+   "ms": 3856.9951,
+   "certainty": "unsure",
+   "right": false,
+   "why": "total",
+   "evidence": [
+    "€2,055.00 + €431.55 VAT is €2,486.55, but the total incl. VAT is €2,478.55",
+    "The draft comes to €2,486.55, the document says €2,478.55"
+   ]
+  },
+  {
+   "label": {
+    "id": "p19",
+    "file": "p19.pdf",
+    "layout": "garage-workshop",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Garage invoice with subtotals per section; the 0% line is not marked as such (rates only appear in the totals), so vat_rate per line is null; already paid by card, no due date.",
+    "supplier": "Autobedrijf Molenaar Purmerend B.V.",
+    "vat_id": "NL806148391B01",
+    "company_no": "36050719",
+    "iban": "NL50DEMO0225500981",
+    "number": "W26-20117",
+    "date": "2026-09-24",
+    "due_date": null,
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Grote beurt volgens schema",
+      "quantity": "2.8",
+      "price": "89.50",
+      "net": "250.60",
+      "vat_rate": null
+     },
+     {
+      "description": "Remblokken voor vervangen",
+      "quantity": "1.2",
+      "price": "89.50",
+      "net": "107.40",
+      "vat_rate": null
+     },
+     {
+      "description": "Oliefilter",
+      "quantity": "1",
+      "price": "14.85",
+      "net": "14.85",
+      "vat_rate": null
+     },
+     {
+      "description": "Motorolie 5W30",
+      "quantity": "6.5",
+      "price": "13.20",
+      "net": "85.80",
+      "vat_rate": null
+     },
+     {
+      "description": "Remblokken set voorzijde",
+      "quantity": "1",
+      "price": "68.95",
+      "net": "68.95",
+      "vat_rate": null
+     },
+     {
+      "description": "Milieutoeslag",
+      "quantity": null,
+      "price": null,
+      "net": "4.50",
+      "vat_rate": null
+     },
+     {
+      "description": "APK afmeldkosten",
+      "quantity": null,
+      "price": null,
+      "net": "5.10",
+      "vat_rate": null
+     }
+    ],
+    "net": "537.20",
+    "vat": "111.74",
+    "total": "648.94"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": false,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_prices": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Molenaar Auto",
+     "vat_id": "NL806148391B01",
+     "company_no": "36050719",
+     "iban": "NL50DEMO0225500981",
+     "email": "werkplaats@molenaar-auto.example",
+     "street": "Edisonstraat 19",
+     "postal_code": "1446 XR",
+     "city": "Purmerend",
+     "country": "NL"
+    },
+    "number": "W26-20117",
+    "issue_date": "2026-09-24",
+    "due_date": null,
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Grote beurt volgens schema",
+      "qty_milli": 2800,
+      "unit_price_cents": 8950,
+      "net_cents": 25060,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Remblokken voor vervangen",
+      "qty_milli": 1200,
+      "unit_price_cents": 8950,
+      "net_cents": 10740,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Oliefilter",
+      "qty_milli": 1000,
+      "unit_price_cents": 1485,
+      "net_cents": 1485,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Motorolie 5W30",
+      "qty_milli": 6500,
+      "unit_price_cents": 1320,
+      "net_cents": 8580,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Remblokken set voorzijde",
+      "qty_milli": 1000,
+      "unit_price_cents": 6895,
+      "net_cents": 6895,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Milieutoeslag",
+      "qty_milli": 4500,
+      "unit_price_cents": null,
+      "net_cents": 450,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "APK afmeldkosten",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 510,
+      "vat_rate_bp": null
+     }
+    ],
+    "net_cents": 53720,
+    "vat_cents": 11174,
+    "gross_cents": 64894,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 53210,
+      "vat_cents": 11174
+     },
+     {
+      "rate_bp": 0,
+      "base_cents": 510,
+      "vat_cents": 0
+     }
+    ]
+   },
+   "ms": 6331.266799999983,
+   "certainty": "check",
+   "right": true,
+   "why": null,
+   "evidence": [
+    "The VAT could not be recomputed per rate",
+    "The separate lines could not be read well. The totals are right, so the proposal has one line per VAT rate."
+   ]
+  },
+  {
+   "label": {
+    "id": "p20",
+    "file": "p20.pdf",
+    "layout": "garage-workshop",
+    "language": "nl",
+    "type": "other",
+    "wrong_on_purpose": false,
+    "note": "Quotation (\"prijsopgave\") that looks exactly like the invoices of the same garage.",
+    "supplier": "Autobedrijf Molenaar Purmerend B.V.",
+    "vat_id": "NL806148391B01",
+    "company_no": "36050719",
+    "iban": "NL50DEMO0225500981",
+    "number": null,
+    "date": null,
+    "due_date": null,
+    "currency": null,
+    "lines": [],
+    "net": null,
+    "vat": null,
+    "total": null
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "other",
+    "party": {
+     "name": null,
+     "vat_id": null,
+     "company_no": null,
+     "iban": null,
+     "email": null,
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": null
+    },
+    "number": null,
+    "issue_date": null,
+    "due_date": null,
+    "currency": null,
+    "lines": [],
+    "net_cents": null,
+    "vat_cents": null,
+    "gross_cents": null
+   },
+   "ms": 3903.9953000000096,
+   "certainty": "none",
+   "right": true,
+   "why": "{\"nl\":\"Dit is geen factuur en geen bestelling. Het document is bewaard; er is niets voorgesteld.\",\"en\":\"This is neither an invoice nor an order. The document is kept; nothing was suggested.\"}"
+  },
+  {
+   "label": {
+    "id": "p21",
+    "file": "p21.pdf",
+    "layout": "insurer-absolute",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Insurance: exempt from VAT; the 21% insurance tax is a charged line, not VAT; supplier prints no VAT id; insured amounts are distractors.",
+    "supplier": "Onderlinge Verzekeringsmaatschappij De Vuurbaak U.A.",
+    "vat_id": null,
+    "company_no": "22007719",
+    "iban": "NL45DEMO0070311256",
+    "number": "N26-781.204",
+    "date": "2026-11-10",
+    "due_date": "2026-12-10",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Premie bedrijfsaansprakelijkheid",
+      "quantity": null,
+      "price": null,
+      "net": "318.75",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Premie inventaris en goederen",
+      "quantity": null,
+      "price": null,
+      "net": "442.10",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Pakketkorting 8%",
+      "quantity": null,
+      "price": null,
+      "net": "-60.87",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Poliskosten",
+      "quantity": null,
+      "price": null,
+      "net": "7.50",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Assurantiebelasting 21%",
+      "quantity": null,
+      "price": null,
+      "net": "148.57",
+      "vat_rate": "0"
+     }
+    ],
+    "net": "856.05",
+    "vat": "0.00",
+    "total": "856.05"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_vat_rates": false
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Onderlinge Verzekeringsmaatschappij De Vuurbaak U.A.",
+     "vat_id": null,
+     "company_no": "22007719",
+     "iban": "NL45DEMO0070311256",
+     "email": null,
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": null
+    },
+    "number": "N26-781.204",
+    "issue_date": "2026-11-10",
+    "due_date": "2026-12-10",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Premie bedrijfsaansprakelijkheid",
+      "qty_milli": null,
+      "unit_price_cents": 31875,
+      "net_cents": 31875,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Premie inventaris en goederen",
+      "qty_milli": null,
+      "unit_price_cents": 44210,
+      "net_cents": 44210,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Pakketkorting 8%",
+      "qty_milli": null,
+      "unit_price_cents": -6087,
+      "net_cents": -6087,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Poliskosten",
+      "qty_milli": null,
+      "unit_price_cents": 750,
+      "net_cents": 750,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "Assurantiebelasting 21%",
+      "qty_milli": null,
+      "unit_price_cents": 14857,
+      "net_cents": 14857,
+      "vat_rate_bp": 2100
+     }
+    ],
+    "net_cents": 85605,
+    "vat_cents": 0,
+    "gross_cents": 85605,
+    "vat_rows": [
+     {
+      "rate_bp": 0,
+      "base_cents": 85605,
+      "vat_cents": 0
+     }
+    ]
+   },
+   "ms": 5538.960399999982,
+   "certainty": "check",
+   "right": true,
+   "why": null,
+   "evidence": [
+    "The AI model read an invoice, but that was not found on the document. Compare it with the document.",
+    "The separate lines could not be read well. The totals are right, so the proposal has one line per VAT rate."
+   ]
+  },
+  {
+   "label": {
+    "id": "p22",
+    "file": "p22.pdf",
+    "layout": "insurer-absolute",
+    "language": "nl",
+    "type": "other",
+    "wrong_on_purpose": false,
+    "note": "Payment reminder that mentions the original invoice number, its date and amount.",
+    "supplier": "Onderlinge Verzekeringsmaatschappij De Vuurbaak U.A.",
+    "vat_id": null,
+    "company_no": "22007719",
+    "iban": "NL45DEMO0070311256",
+    "number": null,
+    "date": null,
+    "due_date": null,
+    "currency": null,
+    "lines": [],
+    "net": null,
+    "vat": null,
+    "total": null
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "other",
+    "party": {
+     "name": null,
+     "vat_id": null,
+     "company_no": null,
+     "iban": null,
+     "email": null,
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": null
+    },
+    "number": null,
+    "issue_date": null,
+    "due_date": null,
+    "currency": null,
+    "lines": [],
+    "net_cents": null,
+    "vat_cents": null,
+    "gross_cents": null
+   },
+   "ms": 2947.853000000003,
+   "certainty": "none",
+   "right": true,
+   "why": "{\"nl\":\"Dit is geen factuur en geen bestelling. Het document is bewaard; er is niets voorgesteld.\",\"en\":\"This is neither an invoice nor an order. The document is kept; nothing was suggested.\"}"
+  },
+  {
+   "label": {
+    "id": "p23",
+    "file": "p23.pdf",
+    "layout": "hotel-folio",
+    "language": "en",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Hotel folio: amounts per line include VAT, so net per line is null; three rates; paid at checkout, so the balance is 0.00 but the total is not.",
+    "supplier": "Hotel Het Veerhuys B.V.",
+    "vat_id": "NL819177209B01",
+    "company_no": "10038827",
+    "iban": "NL09DEMO0100334471",
+    "number": "118830",
+    "date": "2026-10-09",
+    "due_date": null,
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Accommodation room 214",
+      "quantity": null,
+      "price": null,
+      "net": null,
+      "vat_rate": "21"
+     },
+     {
+      "description": "City tax 1 person",
+      "quantity": null,
+      "price": null,
+      "net": null,
+      "vat_rate": "0"
+     },
+     {
+      "description": "Breakfast buffet",
+      "quantity": null,
+      "price": null,
+      "net": null,
+      "vat_rate": "9"
+     },
+     {
+      "description": "Restaurant, table 12 - food",
+      "quantity": null,
+      "price": null,
+      "net": null,
+      "vat_rate": "9"
+     },
+     {
+      "description": "Restaurant, table 12 - wine",
+      "quantity": null,
+      "price": null,
+      "net": null,
+      "vat_rate": "21"
+     },
+     {
+      "description": "Accommodation room 214",
+      "quantity": null,
+      "price": null,
+      "net": null,
+      "vat_rate": "21"
+     },
+     {
+      "description": "City tax 1 person",
+      "quantity": null,
+      "price": null,
+      "net": null,
+      "vat_rate": "0"
+     },
+     {
+      "description": "Breakfast buffet",
+      "quantity": null,
+      "price": null,
+      "net": null,
+      "vat_rate": "9"
+     },
+     {
+      "description": "Parking 2 nights",
+      "quantity": null,
+      "price": null,
+      "net": null,
+      "vat_rate": "21"
+     }
+    ],
+    "net": "339.53",
+    "vat": "60.82",
+    "total": "400.35"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Hotel Het Veerhuys B.V.",
+     "vat_id": "NL819177209B01",
+     "company_no": "10038827",
+     "iban": "NL09DEMO0100334471",
+     "email": null,
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "NL"
+    },
+    "number": "118830",
+    "issue_date": "2026-10-09",
+    "due_date": null,
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Accommodation room 214",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 11116,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "City tax 1 person",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 380,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Breakfast buffet",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 1789,
+      "vat_rate_bp": 900
+     },
+     {
+      "description": "Restaurant, table 12 - food",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 3830,
+      "vat_rate_bp": 900
+     },
+     {
+      "description": "Restaurant, table 12 - wine",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 1074,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Accommodation room 214",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 11116,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "City tax 1 person",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 380,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Breakfast buffet",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 1789,
+      "vat_rate_bp": 900
+     },
+     {
+      "description": "Parking 2 nights",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 2479,
+      "vat_rate_bp": 2100
+     }
+    ],
+    "net_cents": 33953,
+    "vat_cents": 6082,
+    "gross_cents": 40035,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 25785,
+      "vat_cents": 5415
+     },
+     {
+      "rate_bp": 900,
+      "base_cents": 7408,
+      "vat_cents": 667
+     },
+     {
+      "rate_bp": 0,
+      "base_cents": 760,
+      "vat_cents": 0
+     }
+    ]
+   },
+   "ms": 8274.622499999998,
+   "certainty": "unsure",
+   "right": false,
+   "why": "net, vat, total",
+   "evidence": [
+    "The lines add up to €400.35, but the total excl. VAT is €339.53",
+    "€339.53 + €67.49 VAT is €407.02, but the total incl. VAT is €400.35",
+    "The VAT per rate adds up to €72.79, but the document says €67.49",
+    "The draft comes to €473.14, the document says €400.35"
+   ]
+  },
+  {
+   "label": {
+    "id": "p24",
+    "file": "p24.pdf",
+    "layout": "hotel-folio",
+    "language": "de",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "German hotel with German VAT (7% and 19%); amounts per line include VAT, so net per line is null; balance 0,00 after card payment.",
+    "supplier": "Gasthof Zur Alten Rösterei GmbH & Co. KG",
+    "vat_id": "DE307182642",
+    "company_no": null,
+    "iban": "DE05999999990080443200",
+    "number": "RE-26-3304",
+    "date": "2026-11-06",
+    "due_date": null,
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Übernachtung Einzelzimmer",
+      "quantity": null,
+      "price": null,
+      "net": null,
+      "vat_rate": "7"
+     },
+     {
+      "description": "Frühstück",
+      "quantity": null,
+      "price": null,
+      "net": null,
+      "vat_rate": "7"
+     },
+     {
+      "description": "Übernachtung Einzelzimmer",
+      "quantity": null,
+      "price": null,
+      "net": null,
+      "vat_rate": "7"
+     },
+     {
+      "description": "Minibar",
+      "quantity": null,
+      "price": null,
+      "net": null,
+      "vat_rate": "19"
+     },
+     {
+      "description": "Frühstück",
+      "quantity": null,
+      "price": null,
+      "net": null,
+      "vat_rate": "7"
+     },
+     {
+      "description": "Tiefgarage 2 Tage",
+      "quantity": null,
+      "price": null,
+      "net": null,
+      "vat_rate": "19"
+     }
+    ],
+    "net": "277.50",
+    "vat": "23.90",
+    "total": "301.40"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Gasthof Zur Alten Rösterei GmbH & Co. KG",
+     "vat_id": "DE307182642",
+     "company_no": null,
+     "iban": "DE05999999990080443200",
+     "email": null,
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "DE"
+    },
+    "number": "RE-26-3304",
+    "issue_date": "2026-11-06",
+    "due_date": null,
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Übernachtung Einzelzimmer",
+      "qty_milli": 1000,
+      "unit_price_cents": null,
+      "net_cents": 10468,
+      "vat_rate_bp": 700
+     },
+     {
+      "description": "Frühstück",
+      "qty_milli": 1000,
+      "unit_price_cents": null,
+      "net_cents": 1542,
+      "vat_rate_bp": 700
+     },
+     {
+      "description": "Übernachtung Einzelzimmer",
+      "qty_milli": 1000,
+      "unit_price_cents": null,
+      "net_cents": 10467,
+      "vat_rate_bp": 700
+     },
+     {
+      "description": "Minibar",
+      "qty_milli": 1000,
+      "unit_price_cents": null,
+      "net_cents": 706,
+      "vat_rate_bp": 1900
+     },
+     {
+      "description": "Frühstück",
+      "qty_milli": 1000,
+      "unit_price_cents": null,
+      "net_cents": 1542,
+      "vat_rate_bp": 700
+     },
+     {
+      "description": "Tiefgarage 2 Tage",
+      "qty_milli": 1000,
+      "unit_price_cents": null,
+      "net_cents": 3025,
+      "vat_rate_bp": 1900
+     }
+    ],
+    "net_cents": 27750,
+    "vat_cents": 2390,
+    "gross_cents": 30140,
+    "vat_rows": [
+     {
+      "rate_bp": 1900,
+      "base_cents": 3731,
+      "vat_cents": 709
+     },
+     {
+      "rate_bp": 700,
+      "base_cents": 24019,
+      "vat_cents": 1681
+     }
+    ]
+   },
+   "ms": 5855.9986999999965,
+   "certainty": "check",
+   "right": true,
+   "why": null,
+   "evidence": [
+    "The AI model read an invoice, but that was not found on the document. Compare it with the document.",
+    "The supplier charges €23.90 of foreign VAT. It cannot be deducted in your return, so it is a cost on a line of its own."
+   ]
+  },
+  {
+   "label": {
+    "id": "p25",
+    "file": "p25.pdf",
+    "layout": "freelancer-minimal",
+    "language": "en",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Minimal design: the invoice number and date have no labels; quantity and price of line 1 are only in the description text; due date derived.",
+    "supplier": "Studio Fenna Aalbers",
+    "vat_id": "NL230177451B04",
+    "company_no": "74820136",
+    "iban": "NL19DEMO0577330918",
+    "number": "2026-041",
+    "date": "2026-09-22",
+    "due_date": "2026-10-22",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Packaging design, autumn blend: 18 hours at 72.50",
+      "quantity": "18",
+      "price": "72.50",
+      "net": "1305.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Illustration licence (2 years)",
+      "quantity": null,
+      "price": null,
+      "net": "350.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Print proofs, at cost",
+      "quantity": null,
+      "price": null,
+      "net": "46.80",
+      "vat_rate": "21"
+     }
+    ],
+    "net": "1701.80",
+    "vat": "357.38",
+    "total": "2059.18"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": false,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_prices": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Studio Fenna Aalbers",
+     "vat_id": "NL230177451B04",
+     "company_no": "74820136",
+     "iban": "NL19DEMO0577330918",
+     "email": "fenna@studioaalbers.example",
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "NL"
+    },
+    "number": null,
+    "issue_date": "2026-09-22",
+    "due_date": "2026-10-22",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Packaging design, autumn blend: 18 hours at 72.50",
+      "qty_milli": 18000,
+      "unit_price_cents": 7250,
+      "net_cents": 130500,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Illustration licence (2 years)",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 35000,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Print proofs, at cost",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 4680,
+      "vat_rate_bp": 2100
+     }
+    ],
+    "net_cents": 170180,
+    "vat_cents": 35738,
+    "gross_cents": 205918,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 170180,
+      "vat_cents": 35738
+     }
+    ]
+   },
+   "ms": 3760.6268000000273,
+   "certainty": "unsure",
+   "right": false,
+   "why": "number",
+   "evidence": [
+    "Invoice number not found"
+   ]
+  },
+  {
+   "label": {
+    "id": "p26",
+    "file": "p26.pdf",
+    "layout": "freelancer-minimal",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Small-business scheme: no VAT and no VAT id; number and date have no labels; payment term written in words, due date derived. \"6 pagina's\" is part of the description of a fixed price, not a quantity.",
+    "supplier": "Tekstbureau Kommapunt",
+    "vat_id": null,
+    "company_no": "80661925",
+    "iban": "NL13DEMO0633918207",
+    "number": "26-09",
+    "date": "2026-11-11",
+    "due_date": "2026-11-25",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Teksten website, 6 pagina's",
+      "quantity": null,
+      "price": null,
+      "net": "540.00",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Redactie nieuwsbrief november",
+      "quantity": null,
+      "price": null,
+      "net": "95.00",
+      "vat_rate": "0"
+     }
+    ],
+    "net": "635.00",
+    "vat": "0.00",
+    "total": "635.00"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": false,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Tekstbureau Kommapunt B.V.",
+     "vat_id": null,
+     "company_no": "80661925",
+     "iban": "NL13DEMO0633918207",
+     "email": "joost@kommapunt.example",
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": null
+    },
+    "number": null,
+    "issue_date": "2026-11-11",
+    "due_date": "2026-11-25",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Teksten website, 6 pagina's",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 54000,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Redactie nieuwsbrief november",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 9500,
+      "vat_rate_bp": 0
+     }
+    ],
+    "net_cents": 63500,
+    "vat_cents": 0,
+    "gross_cents": 63500,
+    "vat_rows": [
+     {
+      "rate_bp": 0,
+      "base_cents": 63500,
+      "vat_cents": 0
+     }
+    ]
+   },
+   "ms": 3157.952400000009,
+   "certainty": "unsure",
+   "right": false,
+   "why": "number",
+   "evidence": [
+    "Invoice number not found"
+   ]
+  },
+  {
+   "label": {
+    "id": "p27",
+    "file": "p27.pdf",
+    "layout": "uk-ltd-trade",
+    "language": "en",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "UK export invoice in GBP; date 05/11/2026 is day first; \"Tax point\" is the date; a three-decimal price and a discount column; due date derived from \"30 days\".",
+    "supplier": "Pemberley & Voss Tea Merchants Ltd",
+    "vat_id": "GB441820766",
+    "company_no": null,
+    "iban": "GB25DEMO99999941880932",
+    "number": "PV/10442",
+    "date": "2026-11-05",
+    "due_date": "2026-12-05",
+    "currency": "GBP",
+    "lines": [
+     {
+      "description": "Assam second flush, loose leaf",
+      "quantity": "25",
+      "price": "11.80",
+      "net": "280.25",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Darjeeling FTGFOP1",
+      "quantity": "10",
+      "price": "27.45",
+      "net": "274.50",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Printed tea tins 125 g",
+      "quantity": "300",
+      "price": "1.135",
+      "net": "340.50",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Carriage DAP Amsterdam",
+      "quantity": "1",
+      "price": "86.00",
+      "net": "86.00",
+      "vat_rate": "0"
+     }
+    ],
+    "net": "981.25",
+    "vat": "0.00",
+    "total": "981.25"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_prices": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Pemberley & Voss Tea Merchants Ltd",
+     "vat_id": "GB441820766",
+     "company_no": null,
+     "iban": "GB25DEMO99999941880932",
+     "email": "ledger@pemberleyvoss.example",
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "GB"
+    },
+    "number": "PV/10442",
+    "issue_date": "2026-11-05",
+    "due_date": "2026-12-05",
+    "currency": "GBP",
+    "lines": [
+     {
+      "description": "Assam second flush, loose leaf",
+      "qty_milli": 25000,
+      "unit_price_cents": 1180,
+      "net_cents": 28025,
+      "vat_rate_bp": 0,
+      "discount_bp": 500
+     },
+     {
+      "description": "Darjeeling FTGFOP1",
+      "qty_milli": 10000,
+      "unit_price_cents": 2745,
+      "net_cents": 27450,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Printed tea tins 125 g",
+      "qty_milli": 300000,
+      "unit_price_cents": 114,
+      "net_cents": 34050,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Carriage DAP Amsterdam",
+      "qty_milli": 1000,
+      "unit_price_cents": 8600,
+      "net_cents": 8600,
+      "vat_rate_bp": 0
+     }
+    ],
+    "net_cents": 98125,
+    "vat_cents": 0,
+    "gross_cents": 98125,
+    "vat_rows": [
+     {
+      "rate_bp": 0,
+      "base_cents": 98125,
+      "vat_cents": 0
+     }
+    ]
+   },
+   "ms": 4271.424899999984,
+   "certainty": "check",
+   "right": true,
+   "why": null,
+   "evidence": [
+    "Supplier outside the EU: check the VAT situation. For services the VAT is reverse-charged to you; for goods you pay VAT at import.",
+    "There is no exchange rate for GBP on 2026-11-05. Enter the rate before you approve."
+   ]
+  },
+  {
+   "label": {
+    "id": "p28",
+    "file": "p28.pdf",
+    "layout": "uk-ltd-trade",
+    "language": "en",
+    "type": "credit_note",
+    "wrong_on_purpose": false,
+    "note": "UK credit note with amounts in brackets; the original invoice number is in the same grid.",
+    "supplier": "Pemberley & Voss Tea Merchants Ltd",
+    "vat_id": "GB441820766",
+    "company_no": null,
+    "iban": "GB25DEMO99999941880932",
+    "number": "PVCR/0391",
+    "date": "2026-11-12",
+    "due_date": null,
+    "currency": "GBP",
+    "lines": [
+     {
+      "description": "Assam second flush, loose leaf",
+      "quantity": "5",
+      "price": "11.80",
+      "net": "56.05",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Printed tea tins 125 g",
+      "quantity": "24",
+      "price": "1.135",
+      "net": "27.24",
+      "vat_rate": "0"
+     }
+    ],
+    "net": "83.29",
+    "vat": "0.00",
+    "total": "83.29"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_prices": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "credit_note",
+    "party": {
+     "name": "Pemberley & Voss Tea Merchants Ltd",
+     "vat_id": "GB441820766",
+     "company_no": null,
+     "iban": "GB25DEMO99999941880932",
+     "email": "ledger@pemberleyvoss.example",
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "GB"
+    },
+    "number": "PVCR/0391",
+    "issue_date": "2026-11-12",
+    "due_date": null,
+    "currency": "GBP",
+    "lines": [
+     {
+      "description": "Assam second flush, loose leaf",
+      "qty_milli": -5000,
+      "unit_price_cents": 1180,
+      "net_cents": 5605,
+      "vat_rate_bp": 0,
+      "discount_bp": 500
+     },
+     {
+      "description": "Printed tea tins 125 g",
+      "qty_milli": -24000,
+      "unit_price_cents": 114,
+      "net_cents": 2724,
+      "vat_rate_bp": 0
+     }
+    ],
+    "net_cents": 8329,
+    "vat_cents": 0,
+    "gross_cents": 8329,
+    "vat_rows": [
+     {
+      "rate_bp": 0,
+      "base_cents": 8329,
+      "vat_cents": 0
+     }
+    ]
+   },
+   "ms": 3163.9371999999858,
+   "certainty": "unsure",
+   "right": true,
+   "why": null,
+   "evidence": [
+    "Line 1: -5 × £11.80 is -£59.00, but the document says £56.05",
+    "Line 2: -24 × £1.14 is -£27.36, but the document says £27.24",
+    "Supplier outside the EU: check the VAT situation. For services the VAT is reverse-charged to you; for goods you pay VAT at import.",
+    "There is no exchange rate for GBP on 2026-11-12. Enter the rate before you approve."
+   ]
+  },
+  {
+   "label": {
+    "id": "p29",
+    "file": "p29.pdf",
+    "layout": "eu-importer-columnwise",
+    "language": "en",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Belgian intra-EU supply at 0%; amounts as 5 655,00 with a space for thousands; four-decimal prices; a bags column next to the kilograms; the customer VAT id is printed first; text order is column by column.",
+    "supplier": "Scheldehaven Green Coffee BV",
+    "vat_id": "BE0744992167",
+    "company_no": null,
+    "iban": "BE51999044182762",
+    "number": "2026/4418",
+    "date": "2026-09-03",
+    "due_date": "2026-10-03",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Ethiopia Yirgacheffe grade 1 washed",
+      "quantity": "600",
+      "price": "9.4250",
+      "net": "5655.00",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Colombia Huila supremo",
+      "quantity": "1050",
+      "price": "8.1175",
+      "net": "8523.38",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Pallet and handling",
+      "quantity": null,
+      "price": null,
+      "net": "95.00",
+      "vat_rate": "0"
+     }
+    ],
+    "net": "14273.38",
+    "vat": "0.00",
+    "total": "14273.38"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Scheldehaven Green Coffee BV",
+     "vat_id": "BE0744992167",
+     "company_no": null,
+     "iban": "BE51999044182762",
+     "email": "trade@scheldehaven.example",
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "BE"
+    },
+    "number": "2026/4418",
+    "issue_date": "2026-09-03",
+    "due_date": "2026-10-03",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Ethiopia Yirgacheffe grade 1 washed, crop 2025/26, GrainPro",
+      "qty_milli": 600000,
+      "unit_price_cents": 943,
+      "net_cents": 565500,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Colombia Huila supremo",
+      "qty_milli": 1050000,
+      "unit_price_cents": 812,
+      "net_cents": 852338,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Pallet and handling",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 9500,
+      "vat_rate_bp": 0
+     }
+    ],
+    "net_cents": 1427338,
+    "vat_cents": 0,
+    "gross_cents": 1427338,
+    "vat_rows": [
+     {
+      "rate_bp": 0,
+      "base_cents": 1427338,
+      "vat_cents": 0
+     }
+    ]
+   },
+   "ms": 3850.6154999999562,
+   "certainty": "sure",
+   "right": true,
+   "why": null,
+   "evidence": []
+  },
+  {
+   "label": {
+    "id": "p30",
+    "file": "p30.pdf",
+    "layout": "eu-importer-columnwise",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Belgian intra-EU supply in Dutch; spaces for thousands; discount line; due date derived from \"30 dagen\"; text order is column by column.",
+    "supplier": "Scheldehaven Green Coffee BV",
+    "vat_id": "BE0744992167",
+    "company_no": null,
+    "iban": "BE51999044182762",
+    "number": "2026/5092",
+    "date": "2026-11-13",
+    "due_date": "2026-12-13",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Brazilië Santos NY2 17/18",
+      "quantity": "1200",
+      "price": "6.8850",
+      "net": "8262.00",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Guatemala SHB Antigua",
+      "quantity": "414",
+      "price": "8.9400",
+      "net": "3701.16",
+      "vat_rate": "0"
+     },
+     {
+      "description": "India Monsooned Malabar",
+      "quantity": "250",
+      "price": "7.3500",
+      "net": "1837.50",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Kwaliteitskorting lot GT-2540",
+      "quantity": null,
+      "price": null,
+      "net": "-120.00",
+      "vat_rate": "0"
+     }
+    ],
+    "net": "13680.66",
+    "vat": "0.00",
+    "total": "13680.66"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_prices": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Scheldehaven Green Coffee BV",
+     "vat_id": "BE0744992167",
+     "company_no": null,
+     "iban": "BE51999044182762",
+     "email": "trade@scheldehaven.example",
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "BE"
+    },
+    "number": "2026/5092",
+    "issue_date": "2026-11-13",
+    "due_date": "2026-12-13",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Brazilië Santos NY2 17/18",
+      "qty_milli": 1200000,
+      "unit_price_cents": 689,
+      "net_cents": 826200,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Guatemala SHB Antigua",
+      "qty_milli": 414000,
+      "unit_price_cents": 894,
+      "net_cents": 370116,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "India Monsooned Malabar",
+      "qty_milli": 250000,
+      "unit_price_cents": 735,
+      "net_cents": 183750,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Kwaliteitskorting lot GT-2540",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": -12000,
+      "vat_rate_bp": 0
+     }
+    ],
+    "net_cents": 1368066,
+    "vat_cents": 0,
+    "gross_cents": 1368066,
+    "vat_rows": [
+     {
+      "rate_bp": 0,
+      "base_cents": 1368066,
+      "vat_cents": 0
+     }
+    ]
+   },
+   "ms": 4445.269499999995,
+   "certainty": "sure",
+   "right": true,
+   "why": null,
+   "evidence": []
+  },
+  {
+   "label": {
+    "id": "p31",
+    "file": "p31.pdf",
+    "layout": "modern-bookkeeping",
+    "language": "en",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Dutch cleaning company invoicing in English with 1,234.56 notation; quantity column first.",
+    "supplier": "Brightline Window & Office Cleaning B.V.",
+    "vat_id": "NL860511376B01",
+    "company_no": "76120448",
+    "iban": "NL33DEMO0744100923",
+    "number": "20260718",
+    "date": "2026-10-31",
+    "due_date": "2026-11-14",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Office and tasting room cleaning, October",
+      "quantity": "42",
+      "price": "31.75",
+      "net": "1333.50",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Window cleaning, street side",
+      "quantity": "1",
+      "price": "85.00",
+      "net": "85.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Hygiene products",
+      "quantity": "1",
+      "price": "38.20",
+      "net": "38.20",
+      "vat_rate": "21"
+     }
+    ],
+    "net": "1456.70",
+    "vat": "305.91",
+    "total": "1762.61"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_prices": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Brightline Window & Office Cleaning B.V.",
+     "vat_id": "NL860511376B01",
+     "company_no": "76120448",
+     "iban": "NL33DEMO0744100923",
+     "email": null,
+     "street": null,
+     "postal_code": "1071 ZZ",
+     "city": "Amsterdam",
+     "country": "NL"
+    },
+    "number": "20260718",
+    "issue_date": "2026-10-31",
+    "due_date": "2026-11-14",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Office and tasting room cleaning, October",
+      "qty_milli": 42000,
+      "unit_price_cents": 3175,
+      "net_cents": 133350,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Window cleaning, street side",
+      "qty_milli": 1000,
+      "unit_price_cents": 8500,
+      "net_cents": 8500,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Hygiene products",
+      "qty_milli": 1000,
+      "unit_price_cents": 3820,
+      "net_cents": 3820,
+      "vat_rate_bp": 2100
+     }
+    ],
+    "net_cents": 145670,
+    "vat_cents": 30591,
+    "gross_cents": 176261,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 145670,
+      "vat_cents": 30591
+     }
+    ]
+   },
+   "ms": 3731.8505000000005,
+   "certainty": "sure",
+   "right": true,
+   "why": null,
+   "evidence": []
+  },
+  {
+   "label": {
+    "id": "p32",
+    "file": "p32.pdf",
+    "layout": "modern-bookkeeping",
+    "language": "nl",
+    "type": "credit_note",
+    "wrong_on_purpose": false,
+    "note": "Credit note printed with minus signs, 9% and 21% mixed; original invoice number listed among the references.",
+    "supplier": "Groenrijk Interieurbeplanting B.V.",
+    "vat_id": "NL853448024B01",
+    "company_no": "59338104",
+    "iban": "NL87DEMO0299471060",
+    "number": "CR2026-0012",
+    "date": "2026-09-29",
+    "due_date": null,
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Onderhoud beplanting kantoor",
+      "quantity": "2",
+      "price": "47.50",
+      "net": "95.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Vervanging Ficus lyrata 160 cm",
+      "quantity": "1",
+      "price": "112.00",
+      "net": "112.00",
+      "vat_rate": "9"
+     }
+    ],
+    "net": "207.00",
+    "vat": "30.03",
+    "total": "237.03"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_prices": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "credit_note",
+    "party": {
+     "name": "Groenrijk Interieurbeplanting B.V.",
+     "vat_id": "NL853448024B01",
+     "company_no": "59338104",
+     "iban": "NL87DEMO0299471060",
+     "email": null,
+     "street": null,
+     "postal_code": "1424 LB",
+     "city": "De Kwakel",
+     "country": "NL"
+    },
+    "number": "CR2026-0012",
+    "issue_date": "2026-09-29",
+    "due_date": null,
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Onderhoud beplanting kantoor juli en augustus, niet uitgevoerd",
+      "qty_milli": -2000,
+      "unit_price_cents": 4750,
+      "net_cents": 9500,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Vervanging Ficus lyrata 160 cm",
+      "qty_milli": -1000,
+      "unit_price_cents": 11200,
+      "net_cents": 11200,
+      "vat_rate_bp": 900
+     }
+    ],
+    "net_cents": 20700,
+    "vat_cents": 3003,
+    "gross_cents": 23703,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 9500,
+      "vat_cents": 1995
+     },
+     {
+      "rate_bp": 900,
+      "base_cents": 11200,
+      "vat_cents": 1008
+     }
+    ]
+   },
+   "ms": 3773.864200000011,
+   "certainty": "unsure",
+   "right": true,
+   "why": null,
+   "evidence": [
+    "Line 1: -2 × €47.50 is -€95.00, but the document says €95.00",
+    "Line 2: -1 × €112.00 is -€112.00, but the document says €112.00"
+   ]
+  },
+  {
+   "label": {
+    "id": "p33",
+    "file": "p33.pdf",
+    "layout": "din-letter",
+    "language": "de",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "German DIN letter, intra-EU 0%; five other numbers in the same block as the invoice number, delivery date above the invoice date; one price is per 100 pieces (price in the label is per piece); due date derived from \"30 Tagen netto\".",
+    "supplier": "Maschinenbau Grünwald & Söhne GmbH",
+    "vat_id": "DE148029370",
+    "company_no": null,
+    "iban": "DE82999999990301188400",
+    "number": "90026544",
+    "date": "2026-10-20",
+    "due_date": "2026-11-19",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Mahlscheiben Stahl Ø 98 mm, Paar",
+      "quantity": "2",
+      "price": "184.00",
+      "net": "368.00",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Keilriemen XPZ 1120",
+      "quantity": "4",
+      "price": "18.60",
+      "net": "74.40",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Blindnieten Alu 4x10",
+      "quantity": "250",
+      "price": "0.068",
+      "net": "17.00",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Temperaturfühler PT100",
+      "quantity": "1",
+      "price": "73.45",
+      "net": "73.45",
+      "vat_rate": "0"
+     },
+     {
+      "description": "Verpackung und Versand",
+      "quantity": null,
+      "price": null,
+      "net": "28.90",
+      "vat_rate": "0"
+     }
+    ],
+    "net": "561.75",
+    "vat": "0.00",
+    "total": "561.75"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": false,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_prices": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Maschinenbau Grünwald & Söhne GmbH",
+     "vat_id": "DE148029370",
+     "company_no": null,
+     "iban": null,
+     "email": null,
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "DE"
+    },
+    "number": "90026544",
+    "issue_date": "2026-10-20",
+    "due_date": "2026-11-19",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Mahlscheiben Stahl Ø 98 mm, Paar",
+      "qty_milli": 2000,
+      "unit_price_cents": 18400,
+      "net_cents": 36800,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Keilriemen XPZ 1120",
+      "qty_milli": 4000,
+      "unit_price_cents": 1860,
+      "net_cents": 7440,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Blindnieten Alu 4x10",
+      "qty_milli": 250000,
+      "unit_price_cents": 7,
+      "net_cents": 1700,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Temperaturfühler PT100",
+      "qty_milli": 1000,
+      "unit_price_cents": 7345,
+      "net_cents": 7345,
+      "vat_rate_bp": 0
+     },
+     {
+      "description": "Verpackung und Versand",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 2890,
+      "vat_rate_bp": 0
+     }
+    ],
+    "net_cents": 56175,
+    "vat_cents": 0,
+    "gross_cents": 56175,
+    "vat_rows": [
+     {
+      "rate_bp": 0,
+      "base_cents": 56175,
+      "vat_cents": 0
+     }
+    ]
+   },
+   "ms": 5009.461100000015,
+   "certainty": "check",
+   "right": true,
+   "why": null,
+   "evidence": [
+    "The AI model read an invoice, but that was not found on the document. Compare it with the document."
+   ]
+  },
+  {
+   "label": {
+    "id": "p34",
+    "file": "p34.pdf",
+    "layout": "din-letter",
+    "language": "nl",
+    "type": "other",
+    "wrong_on_purpose": false,
+    "note": "Order confirmation with prices, VAT and bank details; separate invoices are announced.",
+    "supplier": "Kaffitech Nederland B.V.",
+    "vat_id": "NL812733411B01",
+    "company_no": "17204563",
+    "iban": "NL37DEMO0170045539",
+    "number": null,
+    "date": null,
+    "due_date": null,
+    "currency": null,
+    "lines": [],
+    "net": null,
+    "vat": null,
+    "total": null
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "other",
+    "party": {
+     "name": null,
+     "vat_id": null,
+     "company_no": null,
+     "iban": null,
+     "email": null,
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": null
+    },
+    "number": null,
+    "issue_date": null,
+    "due_date": null,
+    "currency": null,
+    "lines": [],
+    "net_cents": null,
+    "vat_cents": null,
+    "gross_cents": null
+   },
+   "ms": 3880.792400000035,
+   "certainty": "none",
+   "right": true,
+   "why": "{\"nl\":\"Dit is geen factuur en geen bestelling. Het document is bewaard; er is niets voorgesteld.\",\"en\":\"This is neither an invoice nor an order. The document is kept; nothing was suggested.\"}"
+  },
+  {
+   "label": {
+    "id": "p35",
+    "file": "p35.pdf",
+    "layout": "agency-sidebar",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Supplier details and invoice data in a coloured side column; quantity and price are printed under the description; project budget is a distractor.",
+    "supplier": "Roodborst Reclame B.V.",
+    "vat_id": "NL856400221B01",
+    "company_no": "66102837",
+    "iban": "NL93DEMO0388210044",
+    "number": "RB-26-0207",
+    "date": "2026-09-25",
+    "due_date": "2026-10-16",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Campagneconcept \"Winterbrand\"",
+      "quantity": "16",
+      "price": "95.00",
+      "net": "1520.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Social media advertenties september",
+      "quantity": null,
+      "price": null,
+      "net": "600.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Fotografie locatie",
+      "quantity": "1",
+      "price": "485.00",
+      "net": "485.00",
+      "vat_rate": "21"
+     }
+    ],
+    "net": "2605.00",
+    "vat": "547.05",
+    "total": "3152.05"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": false,
+    "line_quantities": false,
+    "line_prices": false,
+    "line_vat_rates": false
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Roodborst Reclame B.V.",
+     "vat_id": "NL856400221B01",
+     "company_no": "66102837",
+     "iban": "NL93DEMO0388210044",
+     "email": "studio@roodborst.example",
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "NL"
+    },
+    "number": "RB-26-0207",
+    "issue_date": "2026-09-25",
+    "due_date": "2026-10-16",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Campagneconcept \"Winterbrand\"",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 60000,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Fotografie locatie",
+      "qty_milli": 1000,
+      "unit_price_cents": 48500,
+      "net_cents": 48500,
+      "vat_rate_bp": 2100
+     }
+    ],
+    "net_cents": 260500,
+    "vat_cents": 54705,
+    "gross_cents": 315205,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 260500,
+      "vat_cents": 54705
+     }
+    ]
+   },
+   "ms": 3232.838000000047,
+   "certainty": "unsure",
+   "right": true,
+   "why": null,
+   "evidence": [
+    "The lines add up to €1,085.00, but the total excl. VAT is €2,605.00",
+    "The VAT per rate adds up to €227.85, but the document says €547.05",
+    "The document has a line that is not in the proposal: \"16 oktober 2026 16 uur ×\" (95.00). Compare it with the document.",
+    "The document has a line that is not in the proposal: \"1 dag ×\" (485.00). Compare it with the document.",
+    "The separate lines could not be read well. The totals are right, so the proposal has one line per VAT rate."
+   ]
+  },
+  {
+   "label": {
+    "id": "p36",
+    "file": "p36.pdf",
+    "layout": "agency-sidebar",
+    "language": "en",
+    "type": "invoice",
+    "wrong_on_purpose": true,
+    "note": "WRONG: VAT 21% is calculated over 1,900.00 (before the discount) instead of over the subtotal 1,750.00; it should be 367.50.",
+    "supplier": "North Pier Media B.V.",
+    "vat_id": "NL859088169B01",
+    "company_no": "72294410",
+    "iban": "NL50DEMO0822770915",
+    "number": "2026-NP-118",
+    "date": "2026-10-15",
+    "due_date": "2026-11-14",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Podcast sponsorship, episodes 41-44",
+      "quantity": "4",
+      "price": "375.00",
+      "net": "1500.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Audio production",
+      "quantity": "5",
+      "price": "80.00",
+      "net": "400.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Loyalty discount",
+      "quantity": null,
+      "price": null,
+      "net": "-150.00",
+      "vat_rate": "21"
+     }
+    ],
+    "net": "1750.00",
+    "vat": "399.00",
+    "total": "2149.00"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": true,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": false,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": false,
+    "line_prices": false,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "North Pier Media B.V.",
+     "vat_id": "NL859088169B01",
+     "company_no": "72294410",
+     "iban": "NL50DEMO0822770915",
+     "email": "finance@northpier.example",
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "NL"
+    },
+    "number": "2026-NP-118",
+    "issue_date": "2026-10-15",
+    "due_date": null,
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Podcast sponsorship, episodes 41-44",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": 150000,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Autumn series",
+      "qty_milli": 5000,
+      "unit_price_cents": 8000,
+      "net_cents": 40000,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Loyalty discount",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": -15000,
+      "vat_rate_bp": 2100
+     }
+    ],
+    "net_cents": 175000,
+    "vat_cents": 39900,
+    "gross_cents": 214900
+   },
+   "ms": 3638.574200000032,
+   "certainty": "unsure",
+   "right": false,
+   "why": "vat, total",
+   "evidence": [
+    "The VAT per rate adds up to €367.50, but the document says €399.00",
+    "The document has a line that is not in the proposal: \"5 hours ×\" (80.00). Compare it with the document.",
+    "The draft comes to €2,117.50, the document says €2,149.00"
+   ]
+  },
+  {
+   "label": {
+    "id": "p37",
+    "file": "p37.pdf",
+    "layout": "till-monospace",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Monospaced till receipt that counts as an invoice; VAT per line as a digit code; paid by debit card, no due date and no IBAN.",
+    "supplier": "Zelfbedieningsgroothandel Voorraadhuis B.V.",
+    "vat_id": "NL804291561B01",
+    "company_no": "33204918",
+    "iban": null,
+    "number": "0412-3-008817",
+    "date": "2026-11-07",
+    "due_date": null,
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "KOFFIEFILTER NR4 100ST",
+      "quantity": "6",
+      "price": "2.19",
+      "net": "13.14",
+      "vat_rate": "21"
+     },
+     {
+      "description": "HAVERDRANK BARISTA 6X1L",
+      "quantity": "4",
+      "price": "10.74",
+      "net": "42.96",
+      "vat_rate": "9"
+     },
+     {
+      "description": "KANDIJKOEK 12 PLAK",
+      "quantity": "2",
+      "price": "2.85",
+      "net": "5.70",
+      "vat_rate": "9"
+     },
+     {
+      "description": "CITROEN NET",
+      "quantity": "1.5",
+      "price": "2.60",
+      "net": "3.90",
+      "vat_rate": "9"
+     },
+     {
+      "description": "ACTIEKORTING HAVERDRANK",
+      "quantity": null,
+      "price": null,
+      "net": "-4.30",
+      "vat_rate": "9"
+     },
+     {
+      "description": "AFWASMIDDEL 5L",
+      "quantity": "1",
+      "price": "9.95",
+      "net": "9.95",
+      "vat_rate": "21"
+     },
+     {
+      "description": "STATIEGELD",
+      "quantity": "4",
+      "price": "0.15",
+      "net": "0.60",
+      "vat_rate": "0"
+     }
+    ],
+    "net": "71.95",
+    "vat": "9.19",
+    "total": "81.14"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": false,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_prices": true,
+    "line_vat_rates": false
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Voorraadhuis B.V.",
+     "vat_id": "NL804291561B01",
+     "company_no": "33204918",
+     "iban": null,
+     "email": null,
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "NL"
+    },
+    "number": "0412-3-008817",
+    "issue_date": "2026-11-07",
+    "due_date": null,
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "KOFFIEFILTER NR4 100ST",
+      "qty_milli": 6000,
+      "unit_price_cents": 219,
+      "net_cents": 1314,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "HAVERDRANK BARISTA 6X1L",
+      "qty_milli": 4000,
+      "unit_price_cents": 1074,
+      "net_cents": 4296,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "KANDIJKOEK 12 PLAK",
+      "qty_milli": 2000,
+      "unit_price_cents": 285,
+      "net_cents": 570,
+      "vat_rate_bp": 900
+     },
+     {
+      "description": "CITROEN NET",
+      "qty_milli": 1500,
+      "unit_price_cents": 260,
+      "net_cents": 390,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "ACTIEKORTING HAVERDRANK",
+      "qty_milli": null,
+      "unit_price_cents": null,
+      "net_cents": -430,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "AFWASMIDDEL 5L",
+      "qty_milli": 1000,
+      "unit_price_cents": 995,
+      "net_cents": 995,
+      "vat_rate_bp": null
+     },
+     {
+      "description": "STATIEGELD",
+      "qty_milli": 4000,
+      "unit_price_cents": 15,
+      "net_cents": 60,
+      "vat_rate_bp": null
+     }
+    ],
+    "net_cents": 7195,
+    "vat_cents": 919,
+    "gross_cents": 8114,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 2309,
+      "vat_cents": 485
+     },
+     {
+      "rate_bp": 900,
+      "base_cents": 4826,
+      "vat_cents": 434
+     },
+     {
+      "rate_bp": 0,
+      "base_cents": 60,
+      "vat_cents": 0
+     }
+    ]
+   },
+   "ms": 6762.550099999993,
+   "certainty": "check",
+   "right": true,
+   "why": null,
+   "evidence": [
+    "The VAT could not be recomputed per rate",
+    "The separate lines could not be read well. The totals are right, so the proposal has one line per VAT rate."
+   ]
+  },
+  {
+   "label": {
+    "id": "p38",
+    "file": "p38.pdf",
+    "layout": "till-monospace",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Monospaced till invoice on account; a weight of 2,480 (kg) as quantity; discount of 10% is stated under the line and already in the amount; due date derived.",
+    "supplier": "Zelfbedieningsgroothandel Voorraadhuis B.V.",
+    "vat_id": "NL804291561B01",
+    "company_no": "33204918",
+    "iban": "NL84DEMO0040228817",
+    "number": "0412-9-001203",
+    "date": "2026-09-14",
+    "due_date": "2026-09-28",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "PAPIEREN TAS BRUIN 250ST",
+      "quantity": "2",
+      "price": "27.40",
+      "net": "54.80",
+      "vat_rate": "21"
+     },
+     {
+      "description": "THEEGLAS STAPELBAAR 12ST",
+      "quantity": "3",
+      "price": "15.95",
+      "net": "47.85",
+      "vat_rate": "21"
+     },
+     {
+      "description": "GEMBERSIROOP 750ML",
+      "quantity": "4",
+      "price": "5.45",
+      "net": "19.62",
+      "vat_rate": "9"
+     },
+     {
+      "description": "DADELS ONTPIT",
+      "quantity": "2.480",
+      "price": "7.50",
+      "net": "18.60",
+      "vat_rate": "9"
+     },
+     {
+      "description": "SCHOONMAAKDOEK 10ST",
+      "quantity": "5",
+      "price": "3.15",
+      "net": "15.75",
+      "vat_rate": "21"
+     }
+    ],
+    "net": "156.62",
+    "vat": "28.30",
+    "total": "184.92"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": false,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_quantities": true,
+    "line_prices": true,
+    "line_vat_rates": false
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "Voorraadhuishandel Voorraadhuis B.V.",
+     "vat_id": "NL804291561B01",
+     "company_no": "33204918",
+     "iban": "NL84DEMO0040228817",
+     "email": null,
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "NL"
+    },
+    "number": "0412-9-001203",
+    "issue_date": "2026-09-14",
+    "due_date": "2026-09-28",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "PAPIEREN TAS BRUIN 250ST",
+      "qty_milli": 2000,
+      "unit_price_cents": 2740,
+      "net_cents": 5480,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "THEEGLAS STAPELBAAR 12ST",
+      "qty_milli": 3000,
+      "unit_price_cents": 1595,
+      "net_cents": 4785,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "GEMBERSIROOP 750ML",
+      "qty_milli": 4000,
+      "unit_price_cents": 545,
+      "net_cents": 1962,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "DADELS ONTPIT",
+      "qty_milli": 2480,
+      "unit_price_cents": 750,
+      "net_cents": 1860,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "SCHOONMAAKDOEK 10ST",
+      "qty_milli": 5000,
+      "unit_price_cents": 315,
+      "net_cents": 1575,
+      "vat_rate_bp": 2100
+     }
+    ],
+    "net_cents": 15662,
+    "vat_cents": 2830,
+    "gross_cents": 18492,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 11840,
+      "vat_cents": 2486
+     },
+     {
+      "rate_bp": 900,
+      "base_cents": 3822,
+      "vat_cents": 344
+     }
+    ]
+   },
+   "ms": 5537.124699999986,
+   "certainty": "unsure",
+   "right": true,
+   "why": null,
+   "evidence": [
+    "Line 3: 4 × €5.45 is €21.80, but the document says €19.62",
+    "The VAT per rate adds up to €32.89, but the document says €28.30",
+    "The separate lines could not be read well. The totals are right, so the proposal has one line per VAT rate."
+   ]
+  },
+  {
+   "label": {
+    "id": "p39",
+    "file": "p39.pdf",
+    "layout": "payment-slip",
+    "language": "nl",
+    "type": "invoice",
+    "wrong_on_purpose": false,
+    "note": "Association fee with a payment slip at the bottom; the logo is an abbreviation and the legal name only appears in the slip; due date derived. \"2 extra abonnementen\" has no unit price, so quantity is null.",
+    "supplier": "Vereniging Amsterdamse Koffiebranders",
+    "vat_id": "NL009182445B01",
+    "company_no": "40531127",
+    "iban": "NL78DEMO0005112209",
+    "number": "C26/0183",
+    "date": "2026-09-10",
+    "due_date": "2026-10-10",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Lidmaatschap 2026-2027, categorie B (tot 25 ton)",
+      "quantity": null,
+      "price": null,
+      "net": "395.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Bijdrage Open Branderijdag 4 oktober 2026",
+      "quantity": null,
+      "price": null,
+      "net": "150.00",
+      "vat_rate": "21"
+     },
+     {
+      "description": "Vakblad, 2 extra abonnementen",
+      "quantity": null,
+      "price": null,
+      "net": "57.00",
+      "vat_rate": "21"
+     }
+    ],
+    "net": "602.00",
+    "vat": "126.42",
+    "total": "728.42"
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true,
+    "supplier": false,
+    "vat_id": true,
+    "company_no": true,
+    "iban": true,
+    "number": true,
+    "date": true,
+    "due_date": true,
+    "currency": true,
+    "net": true,
+    "vat": true,
+    "total": true,
+    "line_amounts": true,
+    "line_vat_rates": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "purchase_invoice",
+    "party": {
+     "name": "VAK",
+     "vat_id": "NL009182445B01",
+     "company_no": "40531127",
+     "iban": "NL78DEMO0005112209",
+     "email": null,
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": "NL"
+    },
+    "number": "C26/0183",
+    "issue_date": "2026-09-10",
+    "due_date": "2026-10-10",
+    "currency": "EUR",
+    "lines": [
+     {
+      "description": "Lidmaatschap 2026-2027, categorie B (tot 25 ton)",
+      "qty_milli": 1000,
+      "unit_price_cents": 39500,
+      "net_cents": 39500,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Bijdrage Open Branderijdag 4 oktober 2026",
+      "qty_milli": 1000,
+      "unit_price_cents": 15000,
+      "net_cents": 15000,
+      "vat_rate_bp": 2100
+     },
+     {
+      "description": "Vakblad, 2 extra abonnementen",
+      "qty_milli": 1000,
+      "unit_price_cents": 5700,
+      "net_cents": 5700,
+      "vat_rate_bp": 2100
+     }
+    ],
+    "net_cents": 60200,
+    "vat_cents": 12642,
+    "gross_cents": 72842,
+    "vat_rows": [
+     {
+      "rate_bp": 2100,
+      "base_cents": 60200,
+      "vat_cents": 12642
+     }
+    ]
+   },
+   "ms": 5095.208099999989,
+   "certainty": "check",
+   "right": true,
+   "why": null,
+   "evidence": [
+    "The AI model read an invoice, but that was not found on the document. Compare it with the document."
+   ]
+  },
+  {
+   "label": {
+    "id": "p40",
+    "file": "p40.pdf",
+    "layout": "payment-slip",
+    "language": "en",
+    "type": "other",
+    "wrong_on_purpose": false,
+    "note": "Account statement listing several invoice numbers and amounts, with bank details and an amount to pay.",
+    "supplier": "Blue Heron Logistics B.V.",
+    "vat_id": "NL850881705B01",
+    "company_no": "53019926",
+    "iban": "NL71DEMO0155209941",
+    "number": null,
+    "date": null,
+    "due_date": null,
+    "currency": null,
+    "lines": [],
+    "net": null,
+    "vat": null,
+    "total": null
+   },
+   "engine": "ollama:llama3.1:latest",
+   "fields": {
+    "type": true
+   },
+   "same": true,
+   "extracted": {
+    "doc_type": "other",
+    "party": {
+     "name": null,
+     "vat_id": null,
+     "company_no": null,
+     "iban": null,
+     "email": null,
+     "street": null,
+     "postal_code": null,
+     "city": null,
+     "country": null
+    },
+    "number": null,
+    "issue_date": null,
+    "due_date": null,
+    "currency": null,
+    "lines": [],
+    "net_cents": null,
+    "vat_cents": null,
+    "gross_cents": null
+   },
+   "ms": 3314.337600000028,
+   "certainty": "none",
+   "right": true,
+   "why": "{\"nl\":\"Dit is geen factuur en geen bestelling. Het document is bewaard; er is niets voorgesteld.\",\"en\":\"This is neither an invoice nor an order. The document is kept; nothing was suggested.\"}"
+  }
+ ]
+}

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { FIXTURES, INVOICES, score } from '../fixtures'
 import { readDocument } from '../read'
 import { writeTextPdf } from '../textpdf'
-import { classify, finish, parseByRules, parseDate, type RawInvoice } from './invoice'
+import { classify, finish, isAddress, NOTHING, parseByRules, parseDate, termIn, type RawInvoice } from './invoice'
 
 // What the rules are known to miss per fixture. A foreign address is not read (Dutch postcodes only).
 const KNOWN_MISSES: Record<string, string[]> = {
@@ -162,6 +162,7 @@ Graag overmaken op NL44RABO0123456789 t.n.v. Schoonmaakbedrijf Blink`
       doc_type: 'purchase_invoice',
       party: { name: 'Schoonmaakbedrijf Blink', vat_id: 'NL002345678B91', company_no: '01234567', iban: 'NL44RABO0123456789', email: null, street: 'Zonnelaan 4', postal_code: '9742 BL', city: 'Groningen', country: 'NL' },
       number: '2026-311', issue_date: '2026-10-30', due_date: '2026-11-13',
+      vat_rows: [{ rate_bp: 2100, base_cents: 29500, vat_cents: 6195 }],
       currency: null, // no currency sign anywhere: not guessed
       lines: [
         { description: 'Schoonmaak kantoor (per beurt)', qty_milli: 4000, unit_price_cents: 6250, net_cents: 25000, vat_rate_bp: 2100 },
@@ -277,5 +278,104 @@ describe('order e-mails', () => {
 
   it('finds no lines in a prose order', () => {
     expect(mail('Graag bestel ik twintig kilo koffiebonen en zes dozen bekers.').lines).toEqual([])
+  })
+})
+
+describe('found in review', () => {
+  it('a VAT row read as the last line is dropped, not spread over the lines as if prices had VAT in them', () => {
+    const x = finish('purchase_invoice', {
+      ...NOTHING, number: 'X1', issue_date: '2026-11-10', currency: 'EUR',
+      lines: [
+        { description: 'Koffie', qty_milli: 1000, unit_price_cents: 100_00, net_cents: 100_00, vat_rate_bp: 2100 },
+        { description: 'BTW 21%', qty_milli: null, unit_price_cents: null, net_cents: 21_00, vat_rate_bp: null },
+      ],
+      vat_rows: [{ rate_bp: 2100, cents: 21_00 }], net_cents: 100_00, gross_cents: 121_00,
+    })
+    expect(x.lines).toEqual([{ description: 'Koffie', qty_milli: 1000, unit_price_cents: 100_00, net_cents: 100_00, vat_rate_bp: 2100 }])
+  })
+
+  it('a long line without a term is searched in linear time', () => {
+    const started = performance.now()
+    expect(termIn('pay '.repeat(30_000))).toBeNull()
+    expect(performance.now() - started).toBeLessThan(1000)
+    expect(termIn('Betaling binnen 30 dagen na factuurdatum')).toBe(30)
+  })
+})
+
+describe('the invoice number under its label', () => {
+  it('reads the number in the label\'s column, not another invoice the page mentions', () => {
+    const text = [
+      'Demo Klant B.V.                              Factuurnummer',
+      'Dorpsstraat 1                                2026-4471',
+      '                                             Factuurdatum',
+      '                                             02-11-2026',
+      'FACTUUR',
+      'Advies                                       100,00',
+      'Totaal excl. btw                             100,00',
+      'Btw 21%                                       21,00',
+      'Te betalen                                   121,00',
+      'Let op: factuur 2026-3990 van € 74,20 staat nog open.',
+    ].join('\n')
+    expect(parseByRules(text).number).toBe('2026-4471')
+    const alone = ['                    Factuurnummer', 'Dorpsstraat 1', '                    F-118', 'FACTUUR', 'Te betalen   121,00'].join('\n')
+    expect(parseByRules(alone).number).toBe('F-118')
+  })
+})
+
+describe('found in the second review', () => {
+  const table = `FACTUUR
+Factuurnummer: 2026-118
+Factuurdatum: 10-11-2026
+
+Omschrijving                    Aantal    Prijs     BTW    Bedrag
+Espressobonen 1 kg                 40    € 14,00     9%   €   560,00
+
+Subtotaal excl. BTW                                       €   560,00
+BTW 9%                                                    €    50,40
+Totaal te betalen                                         €   610,40`
+
+  it('a delivery address is never the supplier', () => {
+    const page = `Keizersgracht 1\n1015 AA Amsterdam\n\nAan: Noordkade Koffie B.V., Noordkade 12, 1013 AB Amsterdam\nAfleveradres: Café De Gouden Lepel B.V., Oudegracht 88, 3511 AV Utrecht\n\n${table}`
+    expect(parseByRules(page).party.name).not.toBe('Café De Gouden Lepel B.V.')
+    const shared = `Bakkerij van Dam\nKerkstraat 3\n\nAfleveradres: Hotel van Gogh B.V., Oudegracht 88, 3511 AV Utrecht\n\n${table}`
+    expect(parseByRules(shared).party.name).toBe('Bakkerij van Dam') // "van" is no reason to take another company
+  })
+
+  it.each([['Keizersgracht 1', true], ['Zuiderparkweg 44a', true], ['1015 AA Amsterdam', true], ['Hotel 1883', false], ['Route 66', false], ['Bakkerij 2000', false]])( // "2020 IT Solutions" reads as a postcode with a city: a warning, never a wrong "zeker"
+    'isAddress(%s) is %s', (s, yes) => expect(isAddress(s)).toBe(yes))
+
+  it('a dollar invoice from the United States prints the month first', () => {
+    const page = `Mountain Roasters Inc.\n12 Pine Street, Denver CO 80202, United States\n\nINVOICE\nInvoice number: MR-5512\nInvoice date: 11/03/2026\n\nDescription        Qty    Unit price      Amount\nGreen beans 60 kg    2      $410.00      $820.00\n\nTotal (USD)                              $820.00`
+    expect(parseByRules(page).issue_date).toBe('2026-11-03')
+  })
+})
+
+describe('found in the third review', () => {
+  const tail = `\nTotaal excl. btw                                   100,00\nBtw 21%                                             21,00\nTotaal incl. btw                                 € 121,00\n\nIBAN NL91ABNA0417164300  KvK 12345678  BTW NL001234567B01`
+  const head = 'Koffie Express B.V.\nStationsstraat 1\n3511 AB Utrecht\n\n'
+
+  it('a last line that equals the VAT is a line, not the VAT row', () => {
+    const page = `${head}Factuur\nFactuurnummer: F-2026-001\nFactuurdatum: 03-11-2026\n\nOmschrijving                 Aantal    Prijs     Bedrag (EUR, incl. btw)\nEspressomachine                   1   100,00     100,00\nOntkalker                         1    21,00      21,00\n${tail}`
+    expect(parseByRules(page).lines.map((l) => l.description)).toEqual(['Espressomachine', 'Ontkalker'])
+  })
+
+  it('a bank in the footer is not the supplier', () => {
+    const page = `Aan: Klant B.V.\nDorpsweg 2\n1234 AB Ergens\n\nFactuur\nFactuurnummer: F-2026-002\nFactuurdatum: 03-11-2026\n\nOmschrijving        Bedrag\nAdvies              100,00\n${tail}\nBank: ING Bank N.V.`
+    expect(parseByRules(page).party.name).not.toBe('ING Bank N.V.')
+  })
+
+  it('"USA" in a description does not make the dates American', () => {
+    const page = `${head}Invoice\nInvoice number: F-2026-003\nInvoice date: 05/11/2026\n\nDescription                  Qty      Price     Amount\nCoffee beans, origin USA          1   $100.00    $100.00\nTotal                                            $100.00`
+    expect(parseByRules(page).issue_date).toBe('2026-11-05')
+  })
+
+  it('a credit note with the invoice it corrects next to it does not take that number', () => {
+    const page = `${head}Creditnota\nCreditnotanummer        Factuurnummer\nCN-0007                 F2026-042\nDatum: 03-11-2026\n\nRetour espressomachine     -100,00\nTotaal                     -100,00`
+    expect(parseByRules(page).number).not.toBe('F2026-042')
+  })
+
+  it('a number that starts left of its label is read whole, or not at all', () => {
+    const page = `${head}Factuur\n(customer)                              Factuurnummer\n                                     2026-0042\n${tail}`
+    expect(['2026-0042', null]).toContain(parseByRules(page).number)
   })
 })

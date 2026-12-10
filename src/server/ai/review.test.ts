@@ -74,6 +74,7 @@ Totaal te betalen                                         €   779,35
 const BILL = bill('VD-2026-0412')
 /** What a model that reads BILL faithfully answers. */
 const READ = {
+  document_type: 'invoice',
   supplier_name: 'Branderij Van Dijk B.V.', supplier_company_number: '85998877', supplier_vat_id: 'NL859988776B01', supplier_iban: 'NL94BANK0502030405',
   invoice_number: 'VD-2026-0412', invoice_date: '2026-11-10', due_date: '2026-12-10', payment_term_days: null, currency: 'EUR',
   lines: [
@@ -190,8 +191,8 @@ describe('ai-AI-1: a model answer that is not what the page says is not "zeker"'
   })
 
   const cases: [string, object, string][] = [
-    ['quantity x 10 with matching totals', { lines: [{ ...READ.lines[0], quantity: 400, line_total_excl_vat: 5600 }, READ.lines[1]], vat_breakdown: [{ vat_rate_percent: 9, vat_amount: 517.95 }], total_excl_vat: 5755, total_incl_vat: 6272.95 }, 'page.gross_cents'],
-    ['a dropped line with matching totals', { lines: [READ.lines[0]], vat_breakdown: [{ vat_rate_percent: 9, vat_amount: 50.4 }], total_excl_vat: 560, total_incl_vat: 610.4 }, 'page.gross_cents'],
+    ['quantity x 10 with matching totals', { lines: [{ ...READ.lines[0], quantity: 400, line_total_excl_vat: 5600 }, READ.lines[1]], vat_breakdown: [{ vat_rate_percent: 9, vat_amount: 517.95 }], total_excl_vat: 5755, total_incl_vat: 6272.95 }, 'invoice.lines'], // totals that are not on the page are replaced by the printed ones; the draft then differs from the document
+    ['a dropped line with matching totals', { lines: [READ.lines[0]], vat_breakdown: [{ vat_rate_percent: 9, vat_amount: 50.4 }], total_excl_vat: 560, total_incl_vat: 610.4 }, 'invoice.lines'], // totals that are not on the page are replaced by the printed ones; the draft then differs from the document
     ['every amount negative', {
       lines: READ.lines.map((l) => ({ ...l, quantity: -l.quantity, line_total_excl_vat: -l.line_total_excl_vat })),
       vat_breakdown: [{ vat_rate_percent: 9, vat_amount: -64.35 }], total_excl_vat: -715, total_incl_vat: -779.35,
@@ -203,9 +204,61 @@ describe('ai-AI-1: a model answer that is not what the page says is not "zeker"'
     it(`${name}: a warning, and approve-all skips it`, async () => {
       const p = await read(change)
       expect(certaintyOf(p.confidence)).not.toBe('sure')
-      expect(p.evidence.find((e) => e.field === field)).toMatchObject({ kind: 'warning' })
+      expect(['warning', 'check_failed']).toContain(p.evidence.find((e) => e.field === field)?.kind)
     })
   }
+})
+
+describe('ai-AI-3: the model alone does not decide what kind of document it is, nor which date counts', () => {
+  const readPage = (text: string, change: object) => daemon(() => ({ ...READ, ...change }), async (settings) => {
+    const f = testDb()
+    const { proposal } = await drop(f.db, 'doc.txt', text, settings)
+    expect(proposal!.engine).toBe('ollama:llama3.1:latest')
+    return proposal!
+  })
+  const warned = (p: Proposal, field: string) => {
+    expect(certaintyOf(p.confidence)).not.toBe('sure')
+    expect(p.evidence.find((e) => e.field === field)).toMatchObject({ kind: 'warning' })
+  }
+
+  it('a bill the model calls a credit note', async () => warned(await readPage(BILL, { document_type: 'credit_note' }), 'page.doc_type'))
+
+  it('a credit note the model calls a bill', async () => {
+    const credit = BILL.replace('FACTUUR', 'CREDITNOTA').replace('Factuurnummer', 'Creditnotanummer')
+    warned(await readPage(credit, {}), 'page.doc_type')
+  })
+
+  it('a quotation the model calls a bill', async () => {
+    const quote = BILL.replace('FACTUUR', 'OFFERTE').replace('Factuurnummer', 'Offertenummer').replace('Factuurdatum', 'Datum').replace(/Vervaldatum.*\n/, '')
+    warned(await readPage(quote, {}), 'page.doc_type')
+  })
+
+  it('a delivery date taken for the invoice date', async () => {
+    const delivered = BILL.replace('Vervaldatum', 'Leverdatum: 03-11-2026\nVervaldatum')
+    warned(await readPage(delivered, { invoice_date: '03-11-2026' }), 'page.issue_date')
+    expect(certaintyOf((await readPage(delivered, {})).confidence)).toBe('sure') // the labelled date is still certain
+  })
+
+  it('a subtotal that leaves out the last line, and a reader that leaves out the same line', async () => {
+    // the lines add up to 715,00 + 45,00, but the document's own totals forget the bag of sugar
+    const short = BILL.replace('Decafbonen 1 kg                    10    € 15,50     9%   €   155,00',
+      'Decafbonen 1 kg                    10    € 15,50     9%   €   155,00\nRietsuiker 5 kg                     2    € 22,50     9%   €    45,00')
+    const p = await readPage(short, {}) // the model reads the two lines that match the totals
+    warned(p, 'page.lines')
+    expect(p.evidence.find((e) => e.field === 'page.lines')!.text.en).toContain('Rietsuiker 5 kg')
+    const f = testDb()
+    const byRules = (await drop(f.db, 'short.txt', short)).proposal!
+    expect(certaintyOf(byRules.confidence)).not.toBe('sure')
+  })
+
+  it('a subtotal per section is not a missing line', async () => {
+    const sections = BILL
+      .replace('€   560,00\n', '€   560,00\nSubtotaal bonen                                           €   560,00\n')
+      .replace('€   155,00\n', '€   155,00\nSubtotaal decaf                                           €   155,00\n')
+    const p = await readPage(sections, {})
+    expect(p.evidence.filter((e) => e.field === 'page.lines')).toEqual([])
+    expect(certaintyOf(p.confidence)).toBe('sure')
+  })
 })
 
 describe('ai-AI-2: a command read by the model is only "zeker" when the patterns read the same', () => {

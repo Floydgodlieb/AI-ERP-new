@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading test — Helder docs</title>
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('helder.docs.theme');if(t)d.dataset.theme=t}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!window.Helder)d.classList.remove('motion')},2500)}})();</script>
+<style>
+/* page-specific only */
+.gap { margin: 34px 0 12px; }
+.tr-wrap { overflow-x: auto; max-width: 100%; }
+.tr { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+.tr th, .tr td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--border); }
+.tr .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tr-list { max-width: 90ch; margin: 0; padding-left: 1.3em; display: grid; gap: 9px; color: var(--text-secondary); }
+.tr-list strong { color: var(--text-primary); }
+.foot { padding: 18px clamp(16px, 4vw, 56px) 36px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.85rem; }
+</style>
+</head>
+<body data-page="reading">
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Helder <small>docs</small></a>
+<nav class="nav" aria-label="Documents"><a href="index.html" data-nav="index">Overview</a><a href="prd.html" data-nav="prd">PRD</a><a href="architecture.html" data-nav="blueprint">Blueprint</a><a href="build-plan.html" data-nav="plan">Build plan</a><a href="privacy.html" data-nav="privacy">Privacy</a><a href="test-report.html" data-nav="test">Test report</a><a href="reading-test.html" data-nav="reading">Reading test</a></nav>
+<button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></header>
+
+<main>
+
+<section class="sec" id="result" data-title="Result">
+  <div class="sec-head">
+    <div class="eyebrow">Reading test</div>
+    <h1>How well Helder reads supplier invoices</h1>
+    <p>64 made-up supplier documents in 32 layouts, in Dutch, English and German, each with the answer a careful person would read from it. Someone who had never seen how Helder reads made them. Helder read each one with the local AI model (llama3.1, 8B, on the same PC) and once more without any AI.</p>
+  </div>
+  <div class="grid" style="--min: 190px">
+    <div class="stat"><div class="stat-label">Ready to book, hidden set</div><div class="stat-value">65%</div><div class="stat-note">13 of 20 invoices, with AI. Was 10%</div></div>
+    <div class="stat"><div class="stat-label">Fields read right, hidden set</div><div class="stat-value">88%</div><div class="stat-note">305 of 347, with AI. Was 40%</div></div>
+    <div class="stat"><div class="stat-label">"Certain" but wrong</div><div class="stat-value">0</div><div class="stat-note">in all 64, with and without AI</div></div>
+    <div class="stat"><div class="stat-label">Planted mistakes flagged</div><div class="stat-value">5 of 5</div><div class="stat-note">invoices that contradict themselves</div></div>
+  </div>
+  <p class="callout gap"><strong>What this means.</strong> About two in three invoices come out fully right, but Helder is seldom sure of it: it calls only a few invoices "certain" and leaves the rest for a person to check. That is on purpose. The one thing that must never happen, an invoice marked "certain" that is wrong, did not happen in the final run.</p>
+</section>
+
+<section class="sec" id="how" data-title="How it was measured">
+  <div class="sec-head">
+    <div class="eyebrow">Method</div>
+    <h2>A practice set and a hidden set</h2>
+  </div>
+  <div class="grid" style="--min: 260px">
+    <div class="card"><h3>Practice set: 40 documents</h3><p>Used to find and fix what Helder read wrong. Its score is too optimistic, because Helder was improved on exactly these documents.</p></div>
+    <div class="card"><h3>Hidden set: 24 documents</h3><p>Not looked at while improving. Only totals were printed, so the score says how Helder does on layouts it has not seen. It was measured once with the final code.</p></div>
+    <div class="card"><h3>What "ready to book" means</h3><p>Helder proposes a bill for a known supplier, and the proposal has the right supplier, number, date, currency, totals, VAT and sign. Quotations, reminders and other documents that are not invoices do not count here.</p></div>
+  </div>
+  <p class="gap" style="max-width: 86ch">One exception: after the hidden set was measured, one hidden document was marked "certain" while it was wrong. To fix that, one document (h10) was looked at, with permission. Its subtotal leaves out the last line, and the AI left out the same line, so everything added up. Helder now compares every line on the page with the proposal. All numbers on this page are from the run after that fix, so h10 is no longer a fully clean test.</p>
+</section>
+
+<section class="sec" id="figures" data-title="Results">
+  <div class="sec-head">
+    <div class="eyebrow">Results</div>
+    <h2>Before and after, per set</h2>
+  </div>
+  <div class="tr-wrap"><table class="tr">
+    <thead><tr><th></th><th class="num">Practice, start</th><th class="num">Practice, now</th><th class="num">Hidden, start</th><th class="num">Hidden, now</th></tr></thead>
+    <tbody>
+      <tr><td>Ready to book, with AI</td><td class="num">9 of 33</td><td class="num">30 of 33</td><td class="num">2 of 20</td><td class="num"><strong>13 of 20</strong></td></tr>
+      <tr><td>Fields read right, with AI</td><td class="num">72%</td><td class="num">93%</td><td class="num">40%</td><td class="num"><strong>88%</strong></td></tr>
+      <tr><td>Ready to book, without AI</td><td class="num">6 of 33</td><td class="num">9 of 33</td><td class="num">0 of 20</td><td class="num">0 of 20</td></tr>
+      <tr><td>"Certain" and right, with AI</td><td class="num"></td><td class="num">13 of 13</td><td class="num"></td><td class="num">2 of 2</td></tr>
+      <tr><td>"Certain" but wrong</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>Same answer every time</td><td class="num"></td><td class="num">40 of 40</td><td class="num"></td><td class="num">24 of 24</td></tr>
+      <tr><td>Seconds per document, with AI</td><td class="num"></td><td class="num">4.5 (max 31)</td><td class="num"></td><td class="num">4.4 (max 33)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="gap">Per field, hidden set, with AI</h3>
+  <div class="tr-wrap"><table class="tr">
+    <thead><tr><th>Field</th><th class="num">Right</th><th>Field</th><th class="num">Right</th></tr></thead>
+    <tbody>
+      <tr><td>Kind of document</td><td class="num">22 of 24</td><td>Total excl. VAT</td><td class="num">21 of 22</td></tr>
+      <tr><td>Supplier</td><td class="num">21 of 22</td><td>VAT</td><td class="num">20 of 22</td></tr>
+      <tr><td>VAT number</td><td class="num">21 of 22</td><td>Total incl. VAT</td><td class="num">21 of 22</td></tr>
+      <tr><td>KvK number</td><td class="num">22 of 22</td><td>Line amounts</td><td class="num">15 of 20</td></tr>
+      <tr><td>IBAN</td><td class="num">19 of 22</td><td>Line quantities</td><td class="num">14 of 21</td></tr>
+      <tr><td>Invoice number</td><td class="num">19 of 22</td><td>Line prices</td><td class="num">15 of 19</td></tr>
+      <tr><td>Invoice date</td><td class="num">19 of 22</td><td>Line VAT rates</td><td class="num">14 of 21</td></tr>
+      <tr><td>Due date</td><td class="num">20 of 22</td><td>Currency</td><td class="num">22 of 22</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="sec" id="changes" data-title="What changed">
+  <div class="sec-head">
+    <div class="eyebrow">Changes</div>
+    <h2>What made the difference</h2>
+  </div>
+  <ol class="tr-list">
+    <li><strong>The own company is taken off the page first.</strong> The AI kept taking the customer (you) for the supplier. Your name, address and numbers are now blanked before anyone reads the page.</li>
+    <li><strong>Every amount the AI reads must be printed on the page.</strong> An amount that is not there is replaced by what the fixed rules read.</li>
+    <li><strong>The AI says what kind of document it is,</strong> so quotations, reminders and statements no longer become bills. Its word alone is not enough: when the fixed rules see something else, the proposal is not "certain".</li>
+    <li><strong>VAT rows, discounts and prices with VAT in them</strong> are worked out in code, not by the AI.</li>
+    <li><strong>Every line on the page must be in the proposal.</strong> This came from the hidden set, see above.</li>
+    <li><strong>Three independent reviews</strong> looked for ways a wrong reading could still come out "certain". They found sixteen problems; fifteen are fixed and have a test. Still open: when the lines do not match the totals, Helder proposes one line per VAT rate, and those lines are not linked to your stock items. Such a proposal is never "certain".</li>
+  </ol>
+  <h3 class="gap">Not covered by this test</h3>
+  <ul class="tr-list">
+    <li>Real invoices. All 64 are made up, and none is a scan or a photo.</li>
+    <li>Bigger AI models. Only llama3.1 8B was measured, on an RTX 3070 Ti.</li>
+    <li>Reading without AI is still weak on unknown layouts: 0 of 20 on the hidden set. It is a fallback, never wrongly "certain", but it needs a person.</li>
+  </ul>
+  <h3 class="gap">Run it yourself</h3>
+  <p style="max-width: 86ch">Ollama must be running for the AI mode. Leave out <code>--quiet</code> only for the practice set: the hidden set should stay hidden.</p>
+  <pre><code>npx tsx aitest/score.ts aitest/practice model
+npx tsx aitest/score.ts aitest/hidden model --quiet</code></pre>
+</section>
+
+</main>
+
+<footer class="foot">Helder docs, written 10 Dec 2026. The documents and labels are in <code>aitest/</code> (see <code>aitest/LABELS.md</code>). Like the product, this page loads nothing from the network.</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

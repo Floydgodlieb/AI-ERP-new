@@ -1,9 +1,10 @@
 // The deterministic checks every extraction passes through, whoever read the document (model, rules or the
 // UBL parser). Certainty and score come only from these checks, never from a model's opinion of itself.
 import type { ISODate } from '../../shared/dates'
-import { BP_SCALE, QTY_SCALE, formatMoney, formatQty, mulDiv, parseQty, taxOn } from '../../shared/money'
+import { BP_SCALE, QTY_SCALE, formatMoney, formatQty, lineNet, mulDiv, parseQty, taxOn } from '../../shared/money'
 import type { Evidence, ExtractedInvoice } from '../../shared/types'
 import { isValidIban, normalizeIban } from '../../shared/validators'
+import { isAddress } from './rules/invoice'
 
 export type Certainty = 'sure' | 'check' | 'unsure'
 export interface Checked { extracted: ExtractedInvoice; evidence: Evidence[]; certainty: Certainty; score: number }
@@ -62,6 +63,9 @@ export function checkExtraction(input: ExtractedInvoice, ctx: { today: ISODate; 
 
     if (!x.party.name) failed('party.name', (nl) => (nl ? 'Naam van de leverancier niet gevonden' : 'Supplier name not found'))
     else if (isOwn) failed('party.name', (nl) => (nl ? `Als leverancier is uw eigen bedrijf gelezen (${x.party.name})` : `Your own company was read as the supplier (${x.party.name})`))
+    // a postcode, or a street with a house number, is an address that was taken for the name
+    else if (isAddress(x.party.name))
+      warn('party.name', (nl) => (nl ? `Als naam van de leverancier is een adres gelezen (${x.party.name})` : `An address was read as the supplier's name (${x.party.name})`))
     else ok('party.name', (nl) => (nl ? `Leverancier gelezen: ${x.party.name}` : `Supplier read: ${x.party.name}`))
 
     if (!issued) failed('issue_date', (nl) => (nl ? 'Factuurdatum niet gevonden' : 'Invoice date not found'))
@@ -97,6 +101,7 @@ export function checkExtraction(input: ExtractedInvoice, ctx: { today: ISODate; 
         return failed(`lines.${i}.qty_milli`, (nl) => (nl ? `Regel ${no}: aantal of prijs is onwaarschijnlijk groot` : `Line ${no}: quantity or price is implausibly large`))
       }
       const calc = mulDiv(q, p, QTY_SCALE)
+      if (l.discount_bp && Math.abs(lineNet(q, Math.abs(p), l.discount_bp) - Math.abs(n)) <= 1) return // the printed discount explains it
       if (2 * Math.abs(n * QTY_SCALE - q * p) <= Math.abs(q) + 2 * QTY_SCALE) return
       off++
       // the one repair: the reader took a number from the description for the quantity ("250 st.", "1kg") and

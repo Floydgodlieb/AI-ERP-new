@@ -49,6 +49,7 @@ const mixed = fixture('nl_mixed_rates')
 
 // What the model answers for the fixtures, in its own shape: decimals, a VAT row per rate, a payment term.
 const MIXED = {
+  document_type: 'invoice',
   supplier_name: 'Groothandel De Linde B.V.', supplier_company_number: '30123456', supplier_vat_id: 'NL001234567B01', supplier_iban: 'NL91ABNA0417164300',
   invoice_number: '2026-10417', invoice_date: '2026-11-03', due_date: '2026-12-03', payment_term_days: 30, currency: 'EUR',
   lines: [
@@ -68,15 +69,17 @@ describe('extractInvoice with a model', () => {
 
     expect(calls).toHaveLength(1)
     const [system, user] = calls[0].messages
-    expect(system.content).toMatch(/^You are a data-extraction engine for supplier invoices written in Dutch or English\.\nRules:\n- Copy values from the document\. Never calculate/)
-    expect(system.content).toMatch(/- The supplier is the company that sent the invoice, not the customer it is addressed to\.\nReturn only JSON\.$/)
+    expect(system.content).toMatch(/^You are a data-extraction engine for supplier invoices written in Dutch, English or German\.\nRules:\n- Copy values from the document\. Never calculate/)
+    expect(system.content).toMatch(/"\(customer\)" is the customer the invoice is addressed to\. It is never the supplier\./)
+    expect(system.content).toMatch(/Without VAT both are the same\.\nReturn only JSON\.$/)
     expect(user).toEqual({ role: 'user', content: `Invoice text:\n"""\n${mixed.text}\n"""` })
-    expect(calls[0].options.num_predict).toBe(1500)
+    expect(calls[0].options.num_predict).toBe(4000)
     expect(calls[0].format.required).toEqual([
-      'supplier_name', 'supplier_company_number', 'supplier_vat_id', 'supplier_iban', 'invoice_number', 'invoice_date', 'due_date',
+      'document_type', 'supplier_name', 'supplier_company_number', 'supplier_vat_id', 'supplier_iban', 'invoice_number', 'invoice_date', 'due_date',
       'payment_term_days', 'currency', 'lines', 'vat_breakdown', 'total_excl_vat', 'total_incl_vat',
     ])
     expect(calls[0].format.properties.currency).toEqual({ type: 'string', enum: ['EUR', 'USD', 'GBP'] })
+    expect(calls[0].format.properties.document_type.enum).toEqual(['invoice', 'credit_note', 'quotation', 'order_confirmation', 'delivery_note', 'reminder', 'statement', 'other'])
     expect(calls[0].format.properties.lines.items.required).toEqual(['description', 'quantity', 'unit_price', 'vat_rate_percent', 'line_total_excl_vat'])
   })
 
@@ -90,6 +93,7 @@ describe('extractInvoice with a model', () => {
   it('does in code what the model gets wrong: invented KvK, its own due date, spaces in the IBAN, missing line rates', async () => {
     const f = fixture('nl_services_term_discount')
     chat = () => says({
+      document_type: 'invoice',
       supplier_name: 'Installatiebedrijf Van Dijk V.O.F.',
       supplier_company_number: '12345678', // made from the VAT digits, as measured
       supplier_vat_id: 'NL123456789B01', supplier_iban: 'NL20 INGB 0001 2345 67',
@@ -104,13 +108,13 @@ describe('extractInvoice with a model', () => {
       vat_breakdown: [{ vat_rate_percent: 21, vat_amount: 42.46 }],
       total_excl_vat: 202.2, total_incl_vat: 244.66,
     })
-    expect((await extractInvoice(f.text, settings)).extracted).toEqual(f.truth)
+    expect((await extractInvoice(f.text, settings)).extracted).toEqual({ ...f.truth, vat_rows: [{ rate_bp: 2100, base_cents: 20220, vat_cents: 4246 }] })
   })
 
   it('stores a credit note with positive amounts', async () => {
     const f = fixture('nl_credit_note')
     chat = () => says({
-      ...MIXED, invoice_number: 'CN-2026-0057', invoice_date: '2026-11-12', due_date: null, payment_term_days: null,
+      ...MIXED, document_type: 'credit_note', invoice_number: 'CN-2026-0057', invoice_date: '2026-11-12', due_date: null, payment_term_days: null,
       lines: [
         { description: 'Retour: Papieren bekers 250 st.', quantity: -4, unit_price: 18.9, vat_rate_percent: 21, line_total_excl_vat: -75.6 },
         { description: 'Retour: Biologische koffiebonen 1kg', quantity: -10, unit_price: 12.5, vat_rate_percent: 9, line_total_excl_vat: -125 },
@@ -126,6 +130,7 @@ describe('extractInvoice with a model', () => {
   it('no VAT rows and net = gross: VAT 0; e-mail and country come from the rules', async () => {
     const f = fixture('eu_reverse_charge')
     chat = () => says({
+      document_type: 'invoice',
       supplier_name: 'Kaffeetechnik Brandt GmbH', supplier_company_number: null, supplier_vat_id: 'DE811907980',
       supplier_iban: 'DE89170400440532013000', // llama3.1's actual answer: one digit off; the rules' reading replaces it
       invoice_number: 'RE-2026-1187', invoice_date: '2026-11-02', due_date: '2026-12-02', payment_term_days: null, currency: 'EUR',
@@ -145,7 +150,7 @@ describe('extractInvoice with a model', () => {
     chat = () => says({ ...MIXED, supplier_company_number: '001234567', supplier_vat_id: 'NL999999999B99', supplier_iban: 'NL91ABNA0417164800', invoice_number: 'INV-1', invoice_date: '03-11-2026', due_date: 'unknown', payment_term_days: null })
     const { extracted } = await extractInvoice(mixed.text, settings)
     expect(extracted.party).toMatchObject({ name: 'Groothandel De Linde B.V.', company_no: null, vat_id: 'NL001234567B01', iban: 'NL91ABNA0417164300', country: 'NL' })
-    expect(extracted).toMatchObject({ number: '2026-10417', issue_date: '2026-11-03', due_date: null })
+    expect(extracted).toMatchObject({ number: '2026-10417', issue_date: '2026-11-03', due_date: '2026-12-03' }) // the term printed on the page
   })
 
   it('an unprinted identifier the rules cannot find either becomes null; null from the model stays null', async () => {

@@ -101,13 +101,16 @@ export const matchSupplier = (db: DB, party: Party): ContactMatch => matchContac
 /** Who placed this order; same order of evidence as matchSupplier. */
 export const matchCustomer = (db: DB, party: Party): ContactMatch => matchContact(db, party, 'customer')
 
+/** Every account of the user's own company. */
+export const ownIbans = (db: DB): string[] =>
+  [getCompany(db).iban, ...all<{ iban: string }>(db, 'SELECT iban FROM bank_accounts').map((b) => b.iban)].map(normalizeIban).filter(Boolean)
+
 /** True when the "other party" read from a document is the user's own company: the reader took the addressee for the sender. */
 export function isOwnCompany(db: DB, party: Party): boolean {
   const own = getCompany(db)
-  const ibans = [own.iban, ...all<{ iban: string }>(db, 'SELECT iban FROM bank_accounts').map((b) => b.iban)].map(normalizeIban).filter(Boolean)
   return (!!vatId(party.vat_id) && vatId(party.vat_id) === vatId(own.vat_id))
     || (!!exactly(party.company_no) && exactly(party.company_no) === exactly(own.company_no))
-    || (!!party.iban && ibans.includes(normalizeIban(party.iban)))
+    || (!!party.iban && ownIbans(db).includes(normalizeIban(party.iban)))
     || (!!normName(party.name) && normName(party.name) === normName(own.name))
 }
 

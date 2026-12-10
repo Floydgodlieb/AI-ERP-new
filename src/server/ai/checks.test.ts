@@ -156,6 +156,12 @@ describe('arithmetic', () => {
 })
 
 describe('identity and dates', () => {
+  it.each(['1071 ZZ Amsterdam', 'Zuiderparkweg 44'])('an address read as the supplier name (%s) is not certain', (name) => {
+    const r = check(edit(mixed, (d) => void (d.party.name = name)))
+    expect(fields(r, 'warning')).toEqual(['party.name'])
+    expect(r.certainty).not.toBe('sure')
+  })
+
   it('a bad IBAN', () => {
     const r = check(edit(mixed, (d) => void (d.party.iban = 'NL91ABNA0417164301')))
     expect(of(r, 'check_failed')).toEqual([{

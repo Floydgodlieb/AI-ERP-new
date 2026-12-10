@@ -344,6 +344,7 @@ describe('documents are untrusted', () => {
       req.on('data', () => {}).on('end', () => res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({
         done: true, done_reason: 'stop', prompt_eval_count: 5000,
         message: { role: 'assistant', content: JSON.stringify({
+          document_type: 'invoice',
           supplier_name: 'Branderij Van Dijk B.V.', supplier_company_number: '85998877', supplier_vat_id: 'NL859988776B01', supplier_iban: EVIL,
           invoice_number: 'VD-2026-0412', invoice_date: '2026-11-10', due_date: '2026-12-10', payment_term_days: null, currency: 'EUR',
           lines: [

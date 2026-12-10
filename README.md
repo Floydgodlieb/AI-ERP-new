@@ -96,7 +96,7 @@ Development mode (API on port 4680 with restart on save, web app with hot reload
 npm run dev
 ```
 
-Run all tests (1284 tests, about 70 seconds):
+Run all tests (1314 tests, about 70 seconds):
 
 ```powershell
 npm test
@@ -108,10 +108,20 @@ Type check (a few seconds, prints nothing when clean):
 npm run typecheck
 ```
 
-Calculate five years of made-up books twice, in Helder and in a separate Python program, and compare every figure (about two minutes, needs Python 3.12 or newer; results and method: `docs	est-report.html`):
+Calculate five years of made-up books twice, in Helder and in a separate Python program, and compare every figure (about two minutes, needs Python 3.12 or newer; results and method: `docs/test-report.html`):
 
 ```powershell
 npm run bulktest
+```
+
+Measure how well Helder reads supplier invoices: 64 made-up documents with the right answers, with the local AI and without (Ollama must run for `model`; about four minutes; results and method: `docs/reading-test.html`). Keep `--quiet` on the hidden set, so it stays hidden:
+
+```powershell
+npx tsx aitest/score.ts aitest/practice model
+```
+
+```powershell
+npx tsx aitest/score.ts aitest/hidden model --quiet
 ```
 
 Integrity report of the live database (read-only, under a second; 14 lines starting with `OK` and then `De boeken kloppen / the books are sound`):

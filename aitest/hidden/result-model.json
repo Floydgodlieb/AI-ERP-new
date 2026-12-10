@@ -1,0 +1,132 @@
+{
+ "summary": {
+  "set": "hidden",
+  "mode": "model",
+  "engine": [
+   "ollama:llama3.1:latest"
+  ],
+  "documents": 24,
+  "repeats": 1,
+  "fields": [
+   {
+    "field": "type",
+    "right": 22,
+    "of": 24
+   },
+   {
+    "field": "supplier",
+    "right": 21,
+    "of": 22
+   },
+   {
+    "field": "vat_id",
+    "right": 21,
+    "of": 22
+   },
+   {
+    "field": "company_no",
+    "right": 22,
+    "of": 22
+   },
+   {
+    "field": "iban",
+    "right": 19,
+    "of": 22
+   },
+   {
+    "field": "number",
+    "right": 19,
+    "of": 22
+   },
+   {
+    "field": "date",
+    "right": 19,
+    "of": 22
+   },
+   {
+    "field": "due_date",
+    "right": 20,
+    "of": 22
+   },
+   {
+    "field": "currency",
+    "right": 22,
+    "of": 22
+   },
+   {
+    "field": "net",
+    "right": 21,
+    "of": 22
+   },
+   {
+    "field": "vat",
+    "right": 20,
+    "of": 22
+   },
+   {
+    "field": "total",
+    "right": 21,
+    "of": 22
+   },
+   {
+    "field": "line_amounts",
+    "right": 15,
+    "of": 20
+   },
+   {
+    "field": "line_quantities",
+    "right": 14,
+    "of": 21
+   },
+   {
+    "field": "line_prices",
+    "right": 15,
+    "of": 19
+   },
+   {
+    "field": "line_vat_rates",
+    "right": 14,
+    "of": 21
+   }
+  ],
+  "all_fields": {
+   "right": 305,
+   "of": 347
+  },
+  "ready_to_book": {
+   "right": 13,
+   "of": 20
+  },
+  "by_language": {
+   "nl": {
+    "right": 8,
+    "of": 12
+   },
+   "en": {
+    "right": 4,
+    "of": 6
+   },
+   "de": {
+    "right": 1,
+    "of": 2
+   }
+  },
+  "certain": {
+   "right": 2,
+   "of": 2
+  },
+  "certain_but_wrong": 0,
+  "mistakes_flagged": {
+   "right": 2,
+   "of": 2
+  },
+  "same_every_time": {
+   "right": 24,
+   "of": 24
+  },
+  "seconds": {
+   "median": 4.4,
+   "slowest": 33.2
+  }
+ }
+}

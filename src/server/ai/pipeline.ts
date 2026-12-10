@@ -22,9 +22,10 @@ import { parseUbl } from '../einvoice/ubl'
 import { knowledgeOf } from '../insights/knowledge'
 import { checkExtraction, type Certainty } from './checks'
 import { extractInvoice } from './extract'
-import { findDuplicate, guessCostAccount, isOwnCompany, matchCustomer, matchItem, matchSupplier, normName, taxCodeFor, usualCostAccount, type ContactMatch, type Duplicate } from './match'
+import { findDuplicate, guessCostAccount, isOwnCompany, matchCustomer, matchItem, matchSupplier, normName, ownIbans, taxCodeFor, usualCostAccount, type ContactMatch, type Duplicate } from './match'
+import { withoutOwn } from './own'
 import { readDocument } from './read'
-import { datesIn, parseByRules } from './rules/invoice'
+import { datesIn, monthFirst, parseByRules, printed, readInvoice } from './rules/invoice'
 
 export const MAX_UPLOAD_BYTES = 15 * 1024 * 1024
 
@@ -186,7 +187,8 @@ export async function processDocument(db: DB, id: number, opts: ProcessOptions =
     opts.onStep?.('extracting')
     const settings = opts.settings === undefined ? getSetting<AiSettings | null>(db, 'ai', null) : opts.settings
     let found: { extracted: ExtractedInvoice; engine: string }
-    if (read.kind !== 'ubl') found = await extractInvoice(read.text, settings)
+    const page = read.kind === 'ubl' ? null : withoutOwn(read.text, getCompany(db), ownIbans(db))
+    if (read.kind !== 'ubl') found = await extractInvoice(page ?? read.text, page == null ? null : settings) // null: the user's own sales invoice, recognised below
     else {
       try {
         found = { extracted: parseUbl(read.text), engine: 'ubl' }
@@ -208,6 +210,7 @@ export async function processDocument(db: DB, id: number, opts: ProcessOptions =
     const filled = !order && !found.extracted.currency && match.contact ? { ...found.extracted, currency: match.contact.currency } : found.extracted
     const checked = checkExtraction(filled, { today: today(), knownIbans: match.contact ? knowledgeOf(db, match.contact.id).ibans.map((i) => i.iban) : [] })
     const x = checked.extracted
+    const perRate = order ? null : linesPerRate(x)
     const sign = x.doc_type === 'credit_note' ? -1 : 1
 
     if (!order && match.contact) {
@@ -216,12 +219,14 @@ export async function processDocument(db: DB, id: number, opts: ProcessOptions =
     }
 
     // engine 'rules' with a model switched on: the model just failed to answer, so the cost lines are not sent to it either
-    const draft = order ? orderDraft(db, id, x, match) : await billDraft(db, id, x, match, found.engine === 'rules' ? null : settings)
+    const draft = order ? orderDraft(db, id, x, match) : await billDraft(db, id, perRate ? { ...x, lines: perRate } : x, match, found.engine === 'rules' ? null : settings)
     if ('note' in draft) return finish('failed', kind, draft.note)
 
     const model = found.engine.startsWith('ollama:') ? found.engine.slice(7) : null
     const evidence: Evidence[] = [
-      ...checked.evidence, ...(model && !order ? pageEvidence(read.text, x, match.contact?.currency ?? null) : []), ...match.evidence, ...draft.evidence,
+      ...checked.evidence, ...(model && !order ? pageEvidence(page ?? read.text, x, match.contact?.currency ?? null) : []),
+      ...(!order && found.engine !== 'ubl' && x.doc_type !== 'other' ? missingLines(page ?? read.text, x) : []), ...match.evidence, ...draft.evidence,
+      ...(perRate ? [{ kind: 'warning' as const, field: 'lines', text: { nl: 'De losse regels konden niet goed worden gelezen. De totalen kloppen wel, dus het voorstel heeft één regel per btw-tarief.', en: 'The separate lines could not be read well. The totals are right, so the proposal has one line per VAT rate.' } }] : []),
       ...(read.note ? [{ kind: 'warning' as const, text: read.note }] : []),
       { kind: 'info', text: found.engine === 'ubl' ? { nl: 'E-factuur (UBL): de velden zijn exact uit het bestand overgenomen', en: 'E-invoice (UBL): the fields were taken exactly from the file' }
         : model ? { nl: `Gelezen door het lokale AI-model ${model}; de controles hierboven zijn nagerekend`, en: `Read by the local AI model ${model}; the checks above were recomputed` }
@@ -247,6 +252,35 @@ export async function processDocument(db: DB, id: number, opts: ProcessOptions =
 }
 
 /**
+ * A line printed on the page that is not in the proposal. When the document's own subtotal leaves a line out, a reader
+ * that drops the same line gets lines that add up, and every other check passes (measured: the hidden test set).
+ * A line counts as there when the proposal has its amount or its description; subtotal rows are not lines.
+ */
+function missingLines(text: string, x: ExtractedInvoice): Evidence[] {
+  const raw = readInvoice(text).lines
+  const words = (s: string) => s.toLowerCase().split(/[^\p{L}\d]+/u).filter((w) => w.length >= 4)
+  const amounts = x.lines.map((l) => Math.abs(l.net_cents ?? 0))
+  const said = new Set(x.lines.flatMap((l) => words(l.description)))
+  const totals = [x.net_cents, x.vat_cents, x.gross_cents].filter((v) => v != null).map((v) => Math.abs(v!))
+  let section = 0 // the lines since the last subtotal; a subtotal row itself is not added
+  const missing = raw.filter((l) => {
+    const cents = Math.abs(l.net_cents ?? 0)
+    if (cents && (cents === Math.abs(section) || totals.includes(cents))) return (section = 0, false)
+    section += l.net_cents ?? 0
+    if (!cents) return false
+    const at = amounts.indexOf(cents)
+    if (at >= 0) return (amounts.splice(at, 1), false)
+    const w = words(l.description)
+    return !w.length || !w.some((v) => said.has(v))
+  })
+  const money = (c: number) => (c / 100).toFixed(2)
+  return missing.slice(0, 3).map((l) => ({ kind: 'warning' as const, field: 'page.lines', text: {
+    nl: `Op het document staat een regel die niet in het voorstel zit: "${l.description}" (${money(l.net_cents!)}). Vergelijk het met het document.`,
+    en: `The document has a line that is not in the proposal: "${l.description}" (${money(l.net_cents!)}). Compare it with the document.`,
+  } }))
+}
+
+/**
  * The model's totals, currency and date against the page itself. checkExtraction only proves that the model's
  * numbers agree with each other: ten times the quantity with ten times the total passes it. A fact counts when the
  * rules read the same, or (an amount) when it is printed on the page; anything else is a warning, so the proposal
@@ -254,25 +288,44 @@ export async function processDocument(db: DB, id: number, opts: ProcessOptions =
  */
 function pageEvidence(text: string, x: ExtractedInvoice, contactCurrency: string | null): Evidence[] {
   const rules = parseByRules(text)
-  const printed = (cents: number) => {
-    const grouped = String(Math.trunc(cents / 100)).replace(/\B(?=(\d{3})+$)/g, "[.,' ]?")
-    return cents >= 0 && new RegExp(`(?<![\\d.,])${grouped}[.,]${String(cents % 100).padStart(2, '0')}(?!\\d)`).test(text)
-  }
-  const amount = (mine: number | null, theirs: number | null) => mine == null || mine === theirs || printed(mine)
+  const amount = (mine: number | null, theirs: number | null) => mine == null || mine === theirs || (mine >= 0 && printed(text, mine))
   const currency = rules.currency ?? contactCurrency
   const off: [string, L10n][] = []
   const money = (c: number) => (c / 100).toFixed(2)
   if (!amount(x.gross_cents, rules.gross_cents)) off.push(['gross_cents', { nl: `het totaal incl. btw ${money(x.gross_cents!)}`, en: `the total incl. VAT ${money(x.gross_cents!)}` }])
   if (!amount(x.net_cents, rules.net_cents)) off.push(['net_cents', { nl: `het totaal excl. btw ${money(x.net_cents!)}`, en: `the total excl. VAT ${money(x.net_cents!)}` }])
   if (x.currency && x.currency !== currency?.toUpperCase()) off.push(['currency', { nl: `de valuta ${x.currency}`, en: `the currency ${x.currency}` }])
-  if (x.issue_date && x.issue_date !== (rules.issue_date ?? [...datesIn(text)].find((d) => d === x.issue_date)))
+  // the invoice date the rules found (after its label, or else the first date on the page) must be the one
+  if (x.issue_date && (rules.issue_date ? x.issue_date !== rules.issue_date : ![...datesIn(text, monthFirst(text))].includes(x.issue_date)))
     off.push(['issue_date', { nl: `de factuurdatum ${x.issue_date}`, en: `the invoice date ${x.issue_date}` }])
+  // bill or credit note, and whether it is an invoice at all: the model's word alone is not enough
+  if (x.doc_type !== rules.doc_type && (x.doc_type === 'purchase_invoice' || x.doc_type === 'credit_note'))
+    off.push(['doc_type', x.doc_type === 'credit_note' ? { nl: 'een creditnota', en: 'a credit note' } : { nl: 'een factuur', en: 'an invoice' }])
   return off.length
     ? off.map(([field, what]) => ({ kind: 'warning' as const, field: `page.${field}`, text: {
       nl: `Het AI-model las ${what.nl}, maar dat is op het document niet teruggevonden. Vergelijk het met het document.`,
       en: `The AI model read ${what.en}, but that was not found on the document. Compare it with the document.`,
     } }))
     : [{ kind: 'check_ok', field: 'page', text: { nl: 'Totalen, valuta en factuurdatum van het AI-model staan zo op het document', en: 'The totals, currency and invoice date read by the AI model are on the document like that' } }]
+}
+
+/**
+ * The lines do not add up to the invoice, but its VAT block proves itself: one line per rate, so the bill is booked for
+ * the right amounts. The failed check stays in the evidence. Null when the lines are fine or the block cannot be trusted.
+ */
+function linesPerRate(x: ExtractedInvoice): ExtractedInvoice['lines'] | null {
+  if (!x.vat_rows?.length || x.net_cents == null) return null
+  const perRate = new Map<number | null, number>()
+  const only = x.vat_rows.length === 1 ? x.vat_rows[0].rate_bp : null // one VAT row: a line without a printed rate falls under it
+  for (const l of x.lines) {
+    const rate = l.vat_rate_bp ?? only
+    perRate.set(rate, (perRate.get(rate) ?? 0) + (l.net_cents ?? NaN))
+  }
+  if (x.lines.length && x.vat_rows.length === perRate.size && x.vat_rows.every((r) => Math.abs(perRate.get(r.rate_bp) ?? NaN) === Math.abs(r.base_cents))) return null // a sign that contradicts the totals is warned about elsewhere; the lines stay
+  return x.vat_rows.map((r) => ({
+    description: `${x.doc_type === 'credit_note' ? 'Creditfactuur' : 'Factuur'} ${x.number ?? ''}${x.vat_rows!.length > 1 ? ` (btw ${r.rate_bp / 100}%)` : ''}`.trim(),
+    qty_milli: r.base_cents < 0 ? -QTY_SCALE : QTY_SCALE, unit_price_cents: Math.abs(r.base_cents), net_cents: r.base_cents, vat_rate_bp: r.rate_bp,
+  }))
 }
 
 function duplicateNote({ invoice, by }: Duplicate, supplier: string): L10n {

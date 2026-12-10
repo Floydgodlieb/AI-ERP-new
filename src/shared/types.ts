@@ -286,10 +286,13 @@ export const ExtractedInvoice = z.object({
     unit_price_cents: nint, // excl. tax
     net_cents: nint,
     vat_rate_bp: nint,
+    discount_bp: z.int().optional(), // a printed line discount that explains the line total
   })),
   net_cents: nint,
   vat_cents: nint,
   gross_cents: nint,
+  // the VAT block, when it adds up: one row per rate, net + VAT. The way out when the lines cannot be read
+  vat_rows: z.array(z.object({ rate_bp: z.int(), base_cents: z.int(), vat_cents: z.int() })).optional(),
 })
 export type ExtractedInvoice = z.infer<typeof ExtractedInvoice>
 

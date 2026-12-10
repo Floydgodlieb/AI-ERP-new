@@ -120,9 +120,12 @@ async function pdfPages(data: Uint8Array): Promise<string[]> {
       }
       pages.push([...rows.entries()].sort((a, b) => b[0] - a[0]).map(([, row]) => {
         let line = ''
+        let end = -Infinity
         for (const it of row.sort((a, b) => a.x - b.x)) {
           const col = Math.round((it.x - minX) / charW)
-          line = (line.length && col <= line.length ? line + ' ' : line.padEnd(col)) + it.str
+          // no gap: a word in pieces, as some fonts store "koffie" (ko-ffi-e)
+          line = (it.x - end < 0.12 * charW ? line : line.length && col <= line.length ? line + ' ' : line.padEnd(col)) + it.str
+          end = it.x + it.w
         }
         return line.trimEnd()
       }).join('\n'))
