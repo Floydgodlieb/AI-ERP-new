@@ -2,24 +2,26 @@
 // checked and matched, and ends as ONE proposal - a pre-filled draft bill or sales invoice next to its source -
 // or as a document with a sentence that says why there is nothing to approve.
 // A document is untrusted input. Nothing in it can do more than fill the fields of a proposal a person looks at:
-// this file writes the documents table and calls createProposal, nothing else.
+// this file writes the documents table and calls createProposal, nothing else - except that a small supplier invoice
+// whose every check passed is approved at once when the owner's autopilot settings allow it (on by default, capped).
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import type { z } from 'zod'
 import { DomainError, notFound } from '../../shared/errors'
-import { BP_SCALE, QTY_SCALE, formatMoney, formatQty, lineNet, mulDiv, taxOn } from '../../shared/money'
+import { BP_SCALE, QTY_SCALE, formatMoney, formatQty, lineNet, mulDiv, taxOn, toBase } from '../../shared/money'
 import { MAX_INVOICE_LINES, type AiSettings, type DocumentRow, type Evidence, type ExtractedInvoice, type InvoiceProposalPayload, type L10n } from '../../shared/types'
-import { isEuCountry } from '../../shared/validators'
+import { isEuCountry, normalizeIban } from '../../shared/validators'
 import { today } from '../clock'
 import { getCompany } from '../core/company'
 import { previewTotals } from '../core/documents'
 import { rateOn } from '../core/fx'
 import { listTaxCodes } from '../core/masterdata'
-import { createProposal, type Proposal } from '../core/proposals'
-import { all, get, getSetting, run, type DB } from '../db'
+import { approveProposal, createProposal, type Proposal, type ProposalInput } from '../core/proposals'
+import { all, get, getSetting, run, tx, type DB } from '../db'
 import { parseUbl } from '../einvoice/ubl'
 import { knowledgeOf } from '../insights/knowledge'
+import { autopilotSettings } from '../insights/settings'
 import { checkExtraction, type Certainty } from './checks'
 import { extractInvoice } from './extract'
 import { findDuplicate, guessCostAccount, isOwnCompany, matchCustomer, matchItem, matchSupplier, normName, ownIbans, taxCodeFor, usualCostAccount, type ContactMatch, type Duplicate } from './match'
@@ -232,14 +234,30 @@ export async function processDocument(db: DB, id: number, opts: ProcessOptions =
         : model ? { nl: `Gelezen door het lokale AI-model ${model}; de controles hierboven zijn nagerekend`, en: `Read by the local AI model ${model}; the checks above were recomputed` }
         : { nl: 'Gelezen met vaste regels, zonder AI-model', en: 'Read by fixed rules, without an AI model' } },
     ]
+    // amounts: a high one is always flagged, a small faultless one from a known supplier is accepted at once
+    const auto = order ? null : autopilotSettings(db)
+    const gross = !auto || x.doc_type !== 'purchase_invoice' || x.gross_cents == null ? null
+      : inBase(db, x.gross_cents, x.currency ?? match.contact?.currency ?? getCompany(db).base_currency, x.issue_date ?? today())
+    if (auto && gross != null && gross >= auto.bill_high_cents) evidence.push(highAmount(gross, auto.bill_high_cents, getCompany(db).base_currency))
     // the same invoice arriving as another file (PDF and UBL, a re-scan) must not become a second proposal
     const who = match.contact ? `c${match.contact.id}` : normName(x.party.name)
-    const proposal = createProposal(db, {
+    const input: ProposalInput = {
       kind: order ? 'invoice' : 'bill', title: draft.title,
       payload: { invoice: draft.invoice, new_contact: match.contact ? null : match.new_contact },
       evidence, confidence: CONFIDENCE[certaintyFrom(evidence)], engine: found.engine, document_id: id,
       dedupe_key: !order && x.number && who ? `doc:bill:${who}:${x.number.trim().toLowerCase()}` : null,
-    })
+    }
+    const fresh = input.dedupe_key == null || !get(db, 'SELECT 1 FROM proposals WHERE dedupe_key = ?', input.dedupe_key)
+    if (auto?.auto_accept_bills && fresh && trusted(db, match, x.party.iban) && gross != null && gross > 0 && gross <= auto.bill_auto_max_cents && certaintyFrom(evidence) === 'sure') {
+      try {
+        tx(db, () => approveProposal(db, createProposal(db, { ...input, evidence: [...evidence, autoAccepted(auto.bill_auto_max_cents, getCompany(db).base_currency)] }).id, undefined, 'autopilot'))
+        return finish('processed', kind, null)
+      } catch (e) {
+        // whatever went wrong, the invoice still reaches a person as a proposal
+        if (!(e instanceof DomainError)) console.error(`[helder] document ${id} could not be accepted automatically`, e)
+      }
+    }
+    const proposal = createProposal(db, input)
     return finish('processed', kind, proposal.document_id === id ? null : alreadyProposed(proposal))
   } catch (e) {
     if (!(e instanceof DomainError)) console.error(`[helder] document ${id} could not be processed`, e) // a DomainError explains itself on the document
@@ -248,6 +266,43 @@ export async function processDocument(db: DB, id: number, opts: ProcessOptions =
     } catch {
       return doc // the database itself is gone (demo data was reset while this ran)
     }
+  }
+}
+
+/**
+ * A supplier safe enough to accept from without a look: an active supplier recognised by more than its name, and, when
+ * the document prints an IBAN, one known for this supplier. A name and a new account number could be anyone.
+ */
+function trusted(db: DB, match: ContactMatch, iban: string | null | undefined): boolean {
+  const c = match.contact
+  if (!c || !c.active || (c.kind !== 'supplier' && c.kind !== 'both') || match.by === 'name' || match.by == null) return false
+  return !iban || knowledgeOf(db, c.id).ibans.some((k) => normalizeIban(k.iban) === normalizeIban(iban))
+}
+
+/** An amount in the base currency, or null when there is no exchange rate for it. */
+function inBase(db: DB, cents: number, currency: string, date: string): number | null {
+  try {
+    return toBase(cents, rateOn(db, currency, date))
+  } catch (e) {
+    if (e instanceof DomainError) return null
+    throw e
+  }
+}
+
+const highAmount = (gross: number, from: number, base: string): Evidence => {
+  const eur = moneyIn(base)
+  return {
+  kind: 'warning', field: 'amount_high', text: l10n((nl) => nl
+    ? `Hoog bedrag: ${eur(gross, nl)} (vanaf ${eur(from, nl)} kijkt altijd iemand mee)`
+    : `High amount: ${eur(gross, nl)} (from ${eur(from, nl)} a person always checks)`),
+  }
+}
+const autoAccepted = (max: number, base: string): Evidence => {
+  const eur = moneyIn(base)
+  return {
+  kind: 'info', field: 'auto', text: l10n((nl) => nl
+    ? `Automatisch geaccepteerd: alle controles kloppen en het bedrag is niet hoger dan ${eur(max, nl)}. Het blijft een concept tot je het boekt`
+    : `Accepted automatically: every check passed and the amount is at most ${eur(max, nl)}. It stays a draft until you post it`),
   }
 }
 

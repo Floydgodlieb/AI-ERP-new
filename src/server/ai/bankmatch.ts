@@ -291,7 +291,7 @@ export async function proposeBankMatches(db: DB, opts: { useModel?: boolean } = 
       try {
         tx(db, () => approveProposal(db, createProposal(db, { ...input, evidence: [...m.evidence, ev('info', both((nl) => nl
           ? `Automatisch geboekt: factuurnummer, bedrag en rekeningnummer kloppen precies (ingesteld tot ${money(auto.auto_book_max_cents, nl)}). Ongedaan maken kan bij de bankregel`
-          : `Booked automatically: invoice number, amount and account number match exactly (allowed up to ${money(auto.auto_book_max_cents, nl)}). It can be undone on the bank line`), 'auto')] }).id))
+          : `Booked automatically: invoice number, amount and account number match exactly (allowed up to ${money(auto.auto_book_max_cents, nl)}). It can be undone on the bank line`), 'auto')] }).id, undefined, 'autopilot'))
         result.auto_booked++
         return true
       } catch (e) {

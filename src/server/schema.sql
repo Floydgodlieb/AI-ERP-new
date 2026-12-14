@@ -516,7 +516,7 @@ CREATE TABLE insight_state (
 CREATE TABLE audit_log (
   id        INTEGER PRIMARY KEY,
   at        TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
-  actor     TEXT NOT NULL,                         -- 'user' | 'ai:<engine>' | 'system' | 'seed'
+  actor     TEXT NOT NULL,                         -- 'user' | 'autopilot' | 'ai:<engine>' | 'system' | 'seed'
   action    TEXT NOT NULL,                         -- 'invoice.post', 'proposal.approve', ...
   entity    TEXT NOT NULL,
   entity_id INTEGER,

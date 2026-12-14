@@ -33,15 +33,17 @@ describe('sample documents', () => {
   }, 120_000)
   afterAll(() => vi.unstubAllEnvs())
 
-  it('the inbox opens with a proposal of every certainty, an order and the planted duplicate', () => {
+  it('the inbox opens with a proposal of every certainty, an order and the planted duplicate; the small clean bill is accepted at once', () => {
     const inbox = inboxFiles(db, asOf)
     const docs = all<{ id: number; filename: string; status: string; error: string | null }>(db, 'SELECT id, filename, status, error FROM documents ORDER BY id')
     expect(docs.map((d) => [d.filename, d.status, d.error])).toEqual(inbox.map((f) => [f.name, 'processed', null]))
-    expect(docs.map((d) => outcome(db, d.id))).toEqual(inbox.map((f) => ({ ...f.expect, status: 'pending', is_new: f.expect!.contact === null })))
+    // autopilot accepts a faultless bill from a known supplier up to EUR 500 (on by default): the clean Lindhout bill
+    const auto = (f: (typeof inbox)[number]) => f.expect!.kind === 'bill' && f.expect!.certainty === 'sure'
+    expect(docs.map((d) => outcome(db, d.id))).toEqual(inbox.map((f) => ({ ...f.expect, status: auto(f) ? 'approved' : 'pending', is_new: f.expect!.contact === null })))
     expect(inbox.map((f) => f.expect!.certainty).sort()).toEqual(['check', 'sure', 'sure', 'unsure'])
     expect(inbox.map((f) => f.expect!.kind).sort()).toEqual(['bill', 'bill', 'bill', 'invoice'])
     const pending = all<{ dedupe_key: string | null; engine: string }>(db, "SELECT dedupe_key, engine FROM proposals WHERE status = 'pending'")
-    expect(pending).toHaveLength(5)
+    expect(pending).toHaveLength(4)
     expect(pending.filter((p) => p.dedupe_key === 'seed:duplicate-bill')).toHaveLength(1)
     expect(pending.every((p) => p.engine === 'rules')).toBe(true) // no model was asked
     expect(verifyBooks(db).ok).toBe(true)

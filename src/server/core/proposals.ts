@@ -133,18 +133,18 @@ function apply(db: DB, p: ProposalRow, payload: unknown): { result_type: string;
 }
 
 /**
- * A person approves, optionally after editing the payload: it is checked again and handed to the core with origin
+ * A person (or autopilot, within the owner's settings) approves, optionally after editing the payload: it is checked again and handed to the core with origin
  * 'ai_approved'. If the core refuses, nothing is written and the proposal stays pending.
  * Throws NOT_FOUND, PROPOSAL_DECIDED, createProposal's validation codes, CONTACT_REQUIRED + the codes of the core function.
  */
-export function approveProposal(db: DB, id: number, editedPayload?: unknown): Proposal {
+export function approveProposal(db: DB, id: number, editedPayload?: unknown, actor: 'user' | 'autopilot' = 'user'): Proposal {
   return tx(db, () => {
     const p = pending(db, id)
     const payload = checked(p.kind, editedPayload ?? JSON.parse(p.payload))
     const result = apply(db, p, payload)
     run(db, `UPDATE proposals SET status = 'approved', payload = ?, result_type = ?, result_id = ?, decided_at = ${NOW} WHERE id = ?`,
       JSON.stringify(payload), result.result_type, result.result_id, id)
-    audit(db, 'user', 'proposal.approve', 'proposal', id, { kind: p.kind, ...result, edited: editedPayload != null })
+    audit(db, actor, 'proposal.approve', 'proposal', id, { kind: p.kind, ...result, edited: editedPayload != null })
     return getProposal(db, id)
   })
 }

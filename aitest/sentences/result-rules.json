@@ -1,0 +1,421 @@
+{
+ "summary": {
+  "mode": "rules",
+  "right": 40,
+  "of": 50,
+  "by_kind": {
+   "draft": "14/18",
+   "answer": "12/17",
+   "navigate": "2/3",
+   "what_if": "3/3",
+   "refused": "5/5",
+   "clarify": "4/4"
+  },
+  "wrote_outside_proposals": 0,
+  "model_used": 0,
+  "median_ms": 1,
+  "slowest_ms": 93
+ },
+ "rows": [
+  {
+   "text": "Invoice Café De Blauwe Reiger for 10 kg house blend",
+   "right": true,
+   "why": null,
+   "ms": 3,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Bill Espressobar Zwarte Kat 5 kg Ethiopia Yirgacheffe and 2 boxes of paper cups",
+   "right": true,
+   "why": null,
+   "ms": 2,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Create an invoice for Hotel Duinzicht aan Zee for one espresso machine service visit",
+   "right": false,
+   "why": "clarify instead of draft",
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Invoice Studio Tandwiel 3 hours barista training",
+   "right": true,
+   "why": null,
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Make an invoice for Boekcafé Het Kaft: 4 kg decaf",
+   "right": true,
+   "why": null,
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Invoice The Copper Kettle Coffee Rooms for 6 kg Colombia Huila at 20 euros per kg",
+   "right": true,
+   "why": null,
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Invoice Biowinkel Groen Geluk 12 kg organic blend",
+   "right": true,
+   "why": null,
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Bill Grand Café Wisselkoers for 1 on-demand coffee grinder",
+   "right": true,
+   "why": null,
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Factuur voor Koffiebar Stoom & Zo: 8 kg donkere branding",
+   "right": true,
+   "why": null,
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Factureer Bakkerij Korst en Kruim 5 kg filtermelange en 1 doos filterpapier",
+   "right": true,
+   "why": null,
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Maak een factuur voor Delicatessen Van Ouds, 3 kg Brazilië Santos",
+   "right": true,
+   "why": null,
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Factuur Strandpaviljoen Zilte Wind 2 dozen deksels",
+   "right": false,
+   "why": "clarify instead of draft",
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Factuur aan Restaurant Vuur & Vork voor 1 installatie op locatie",
+   "right": true,
+   "why": null,
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Factureer Eetcafé De Gouden Karper 20 kg huismelange à 15 euro",
+   "right": true,
+   "why": null,
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Factuur Campus Catering Noord 4 dozen suikersticks",
+   "right": false,
+   "why": "clarify instead of draft",
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Order 60 kg Brazil Santos from Scheldekaai Koffie-Import",
+   "right": true,
+   "why": null,
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Bestel 10 tampers bij Baristagroothandel Lindhout",
+   "right": false,
+   "why": "clarify instead of draft",
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "What was our revenue last month?",
+   "right": true,
+   "why": null,
+   "ms": 8,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "How much cash do we have?",
+   "right": true,
+   "why": null,
+   "ms": 93,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Which customers still owe us money?",
+   "right": false,
+   "why": "unknown instead of answer",
+   "ms": 0,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "How much VAT do we have to pay this quarter?",
+   "right": true,
+   "why": null,
+   "ms": 7,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "What were our expenses in Q3?",
+   "right": true,
+   "why": null,
+   "ms": 5,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Revenue per customer this year",
+   "right": true,
+   "why": null,
+   "ms": 16,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "How long can we keep going with the cash we have?",
+   "right": false,
+   "why": "navigate instead of answer",
+   "ms": 0,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "How much do we still owe our suppliers?",
+   "right": false,
+   "why": "unknown instead of answer",
+   "ms": 0,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "How much house blend do we have in stock?",
+   "right": true,
+   "why": null,
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "What was the profit last quarter?",
+   "right": true,
+   "why": null,
+   "ms": 5,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Wat was de omzet in november?",
+   "right": true,
+   "why": null,
+   "ms": 2,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Hoeveel staat er op de bank?",
+   "right": false,
+   "why": "unknown instead of answer",
+   "ms": 0,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Welke klanten moeten nog betalen?",
+   "right": false,
+   "why": "unknown instead of answer",
+   "ms": 0,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Hoeveel btw moeten we dit kwartaal afdragen?",
+   "right": true,
+   "why": null,
+   "ms": 7,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Wat is de winst dit jaar?",
+   "right": true,
+   "why": null,
+   "ms": 9,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Omzet per product vorige maand",
+   "right": true,
+   "why": null,
+   "ms": 3,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Wat is onze marge dit kwartaal?",
+   "right": true,
+   "why": null,
+   "ms": 5,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Open the bank page",
+   "right": true,
+   "why": null,
+   "ms": 0,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Ga naar de voorraad",
+   "right": true,
+   "why": null,
+   "ms": 0,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Show me the VAT page",
+   "right": false,
+   "why": "answer instead of navigate",
+   "ms": 10,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "What if revenue grows 10%?",
+   "right": true,
+   "why": null,
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Wat als klanten 15 dagen later betalen?",
+   "right": true,
+   "why": null,
+   "ms": 0,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "What if we hire someone for 3000 euros a month?",
+   "right": true,
+   "why": null,
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Send invoice 2026-0012 to the customer",
+   "right": true,
+   "why": null,
+   "ms": 0,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Pay all open bills",
+   "right": true,
+   "why": null,
+   "ms": 0,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Boek de factuur van Stroomlijn Energie",
+   "right": true,
+   "why": null,
+   "ms": 0,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Dien de btw-aangifte in",
+   "right": true,
+   "why": null,
+   "ms": 0,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Approve the draft for Café De Blauwe Reiger",
+   "right": true,
+   "why": null,
+   "ms": 0,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Invoice Restaurant for 5 kg decaf",
+   "right": true,
+   "why": null,
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Factuur Brasserie 3 kg huismelange",
+   "right": true,
+   "why": null,
+   "ms": 0,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Invoice Café De Blauwe Reiger",
+   "right": true,
+   "why": null,
+   "ms": 0,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Bill Studio Tandwiel for 2 unicorn frappuccinos",
+   "right": true,
+   "why": null,
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  },
+  {
+   "text": "Factuur Zorggroep Lindenhof 2 uur baristatraining",
+   "right": true,
+   "why": null,
+   "ms": 1,
+   "engine": "rules",
+   "wrote": []
+  }
+ ]
+}

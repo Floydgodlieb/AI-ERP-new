@@ -12,7 +12,7 @@ import { getCompany, initCompany } from '../core/company'
 import { createInvoice, getInvoice, postInvoice } from '../core/documents'
 import { setRate } from '../core/fx'
 import { accountByRole } from '../core/ledger'
-import { createContact, getContact, listTaxCodes } from '../core/masterdata'
+import { createContact, getContact, listTaxCodes, updateContact } from '../core/masterdata'
 import { approveProposal, getProposal, listProposals, type Proposal } from '../core/proposals'
 import { get, openDb, run, setSetting, type DB } from '../db'
 import { buildUbl } from '../einvoice/ubl'
@@ -283,6 +283,7 @@ describe('e-invoices (UBL)', () => {
     const buyer = openDb(':memory:')
     initCompany(buyer, { ...TEST_COMPANY, name: 'Café De Gouden Lepel', company_no: '80112233', vat_id: 'NL801122338B01', iban: 'NL04BANK0417164300' })
     const supplier = createContact(buyer, { kind: 'supplier', name: TEST_COMPANY.name, vat_id: TEST_COMPANY.vat_id, iban: TEST_COMPANY.iban, default_account_id: accountByRole(buyer, 'expense_default').id }).id
+    setSetting(buyer, 'autopilot', { auto_accept_bills: false }) // this test approves it itself
 
     const { doc, proposal } = await drop(buyer, 'factuur.xml', xml, 'application/xml')
     expect(doc).toMatchObject({ status: 'processed', kind: 'purchase_invoice', error: null })
@@ -551,4 +552,76 @@ describe.skipIf(!live)('live Ollama', () => {
     const { invoice } = getInvoice(f.db, approveProposal(f.db, proposal!.id).result_id!)
     expect(invoice).toMatchObject({ kind: 'purchase', status: 'draft', external_ref: fx.truth.number, gross_fc: fx.truth.gross_cents })
   }, 300_000)
+})
+
+// Teacher's feedback (10 Dec 2026): small faultless bills go through on their own, everything else is flagged, a person
+// always checks above the limit, and a really high amount gets its own warning. BILL is EUR 779.35 from a known supplier.
+describe('supplier invoices by amount (autopilot settings)', () => {
+  const withSettings = (s: Record<string, unknown>) => {
+    const f = testDb()
+    setSetting(f.db, 'autopilot', s)
+    return f
+  }
+  const auditActor = (db: DB, id: number) => get<{ actor: string }>(db, "SELECT actor FROM audit_log WHERE action = 'proposal.approve' AND entity_id = ?", id)?.actor
+
+  it('accepts a faultless bill from a known supplier at once when it is within the limit, as a draft, logged as autopilot', async () => {
+    const f = withSettings({ bill_auto_max_cents: 800_00 })
+    const { doc, proposal } = await drop(f.db, 'factuur.txt', BILL)
+    expect(doc).toMatchObject({ status: 'processed', error: null })
+    expect(proposal).toMatchObject({ kind: 'bill', status: 'approved', confidence: 95, result_type: 'invoice' })
+    expect(proposal!.evidence.find((e) => e.field === 'auto')?.text.en).toMatch(/^Accepted automatically: every check passed and the amount is at most €800\.00/)
+    expect(getInvoice(f.db, proposal!.result_id!).invoice).toMatchObject({ kind: 'purchase', status: 'draft', gross_fc: 779_35 })
+    expect(count(f.db, 'journal_entries')).toBe(0) // nothing is posted: that stays a person's step
+    expect(auditActor(f.db, proposal!.id)).toBe('autopilot')
+  })
+
+  it('above the limit the same bill waits for a person (default limit EUR 500)', async () => {
+    const f = testDb()
+    const { proposal } = await drop(f.db, 'factuur.txt', BILL)
+    expect(proposal).toMatchObject({ status: 'pending', confidence: 95 })
+    expect(proposal!.evidence.some((e) => e.field === 'auto' || e.field === 'amount_high')).toBe(false)
+  })
+
+  it('switched off, nothing is accepted on its own', async () => {
+    const f = withSettings({ auto_accept_bills: false, bill_auto_max_cents: 800_00 })
+    expect((await drop(f.db, 'factuur.txt', BILL)).proposal).toMatchObject({ status: 'pending' })
+  })
+
+  it('flags a high amount, which also keeps it from being accepted on its own', async () => {
+    const f = withSettings({ bill_auto_max_cents: 1_000_00, bill_high_cents: 700_00 })
+    const { proposal } = await drop(f.db, 'factuur.txt', BILL)
+    expect(proposal).toMatchObject({ status: 'pending' })
+    expect(certaintyOf(proposal!.confidence)).toBe('check')
+    expect(proposal!.evidence.find((e) => e.field === 'amount_high')).toMatchObject({
+      kind: 'warning', text: { en: 'High amount: €779.35 (from €700.00 a person always checks)', nl: 'Hoog bedrag: € 779,35 (vanaf € 700,00 kijkt altijd iemand mee)' },
+    })
+  })
+
+  it('never accepts on its own from an archived supplier, a name-only match, or an account number new for the supplier', async () => {
+    const archived = withSettings({ bill_auto_max_cents: 1_000_00 })
+    updateContact(archived.db, archived.supplierNl, { active: false })
+    expect((await drop(archived.db, 'factuur.txt', BILL)).proposal).toMatchObject({ status: 'pending' })
+
+    const byName = withSettings({ bill_auto_max_cents: 1_000_00 })
+    const nameOnly = BILL.replace('KvK 85998877 | BTW NL859988776B01\n', '').replace('IBAN NL94 BANK 0502 0304 05\n', '')
+    const p = (await drop(byName.db, 'factuur.txt', nameOnly)).proposal!
+    expect(p).toMatchObject({ status: 'pending' })
+
+    const newIban = withSettings({ bill_auto_max_cents: 1_000_00 })
+    updateContact(newIban.db, newIban.supplierNl, { iban: null })
+    expect((await drop(newIban.db, 'factuur.txt', BILL.replace('IBAN NL94 BANK 0502 0304 05', 'IBAN NL91 ABNA 0417 1643 00'))).proposal).toMatchObject({ status: 'pending' })
+  })
+
+  it('never accepts a bill with a warning, from a new supplier, or a credit note on its own', async () => {
+    for (const fx of INVOICES) {
+      const f = withSettings({ bill_auto_max_cents: 1e9 })
+      setRate(f.db, 'GBP', '2026-01-01', 1_150_000)
+      const { proposal } = await drop(f.db, `${fx.name}.txt`, fx.text)
+      expect(proposal, fx.name).toMatchObject({ status: 'pending' }) // every fixture is from a supplier Helder does not know yet
+    }
+    const f = withSettings({ bill_auto_max_cents: 1e9 })
+    const { proposal } = await drop(f.db, 'factuur.txt', BILL.replace('Espressobonen 1 kg                 40    € 14,00', 'Espressobonen 1 kg                 40    € 14,50'))
+    expect(certaintyOf(proposal!.confidence)).not.toBe('sure')
+    expect(proposal).toMatchObject({ status: 'pending' })
+  })
 })

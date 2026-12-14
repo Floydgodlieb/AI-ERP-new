@@ -1,6 +1,6 @@
 import { Card, PageHeader, Segmented } from '../../components/ui'
 import { useI18n, type Lang } from '../../lib/i18n'
-import { AiCard, AutopilotCard } from './Ai'
+import { AiCard, AutopilotCard, BillsCard } from './Ai'
 import CompanyCard from './Company'
 import { BankAccountsCard, FxCard } from './Money'
 import StartOverCard from './StartOver'
@@ -24,6 +24,7 @@ export default function SettingsPage() {
           </Card>
           <AiCard />
           <AutopilotCard />
+          <BillsCard />
           <StartOverCard />
         </div>
       </div>

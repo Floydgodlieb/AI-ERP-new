@@ -33,7 +33,7 @@ test('settings shows every section from the API data, in both languages', () => 
     available: true, engine: 'ollama', model: 'gemma4:12b', models: [{ name: 'gemma4:12b', size: 1, vision: true }], enabled: true, reachable: true, vision: true,
     features: [{ key: 'scans', label: { nl: 'Scans lezen', en: 'Reading scans' }, without_model: { nl: 'Niet mogelijk', en: 'Not possible' } }],
   } satisfies AiStatusView)
-  client.setQueryData(['/settings/autopilot', null], { auto_book_exact: false, auto_book_max_cents: 250000, reminder_after_days: 10 } satisfies AutopilotSettings)
+  client.setQueryData(['/settings/autopilot', null], { auto_book_exact: false, auto_book_max_cents: 250000, reminder_after_days: 10, auto_accept_bills: true, bill_auto_max_cents: 50000, bill_high_cents: 500000 } satisfies AutopilotSettings)
   client.setQueryData(['/settings/bank-accounts', null], [{ id: 1, name: 'Zakelijke rekening', iban: 'NL00DEMO0123456789', currency: 'EUR', account_id: 11, account_code: '1100' }] satisfies BankAccountView[])
   client.setQueryData(['/settings/fx', null], [{ currency: 'USD', date: '2026-11-01', rate_micro: 920000 }] satisfies FxRate[])
 

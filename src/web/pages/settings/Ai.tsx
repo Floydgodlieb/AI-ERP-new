@@ -130,3 +130,53 @@ export function AutopilotCard() {
     </Card>
   )
 }
+
+/** A money setting that is saved with its own button once it differs from what is stored. */
+function MoneySetting({ label, hint, stored, saving, onSave }: { label: string; hint: string; stored: number; saving: boolean; onSave: (cents: number, done: () => void) => void }) {
+  const { t } = useI18n()
+  const [typed, setTyped] = useState<number | null | undefined>(undefined) // undefined = as stored
+  const value = typed === undefined ? stored : typed
+  return (
+    <Field label={label} hint={hint}>
+      <span className="flex gap-2">
+        <span className="min-w-0 flex-1">
+          <MoneyInput value={value} onChange={setTyped} />
+        </span>
+        {value != null && value >= 0 && value !== stored && (
+          <Button variant="primary" loading={saving} onClick={() => onSave(value, () => setTyped(undefined))}>
+            {t('common.save')}
+          </Button>
+        )}
+      </span>
+    </Field>
+  )
+}
+
+/** Supplier invoices by amount: small faultless ones are accepted on their own (on by default), high ones are flagged. */
+export function BillsCard() {
+  const { t } = useI18n()
+  const fmt = useFmt()
+  const q = useApiQuery<AutopilotSettings>('/settings/autopilot')
+  const save = useApiMutation((patch: Partial<AutopilotSettings>) => api.put<AutopilotSettings>('/settings/autopilot', patch))
+  const a = q.data
+  if (!a) return <Card title={t('settings.bills.title')}>{q.isPending ? <Skeleton className="h-40 w-full" /> : <ErrorState error={q.error} onRetry={() => q.refetch()} />}</Card>
+  return (
+    <Card title={t('settings.bills.title')} action={<Badge tone={a.auto_accept_bills ? 'brand' : 'neutral'}>{t(a.auto_accept_bills ? 'settings.auto.on' : 'settings.auto.off')}</Badge>}>
+      <div className="space-y-4">
+        <p className="text-ink-2">{t('settings.bills.text')}</p>
+        <Toggle
+          checked={a.auto_accept_bills}
+          disabled={save.isPending}
+          onChange={(auto_accept_bills) => save.mutate({ auto_accept_bills })}
+          label={t('settings.bills.auto')}
+          hint={a.auto_accept_bills ? t('settings.bills.autoOn', { amount: fmt.money(a.bill_auto_max_cents) }) : t('settings.bills.autoOff')}
+        />
+        <div className="grid gap-3 md:grid-cols-2">
+          <MoneySetting label={t('settings.bills.max')} hint={t('settings.bills.maxHint')} stored={a.bill_auto_max_cents} saving={save.isPending} onSave={(bill_auto_max_cents, done) => save.mutate({ bill_auto_max_cents }, { onSuccess: done })} />
+          <MoneySetting label={t('settings.bills.high')} hint={t('settings.bills.highHint')} stored={a.bill_high_cents} saving={save.isPending} onSave={(bill_high_cents, done) => save.mutate({ bill_high_cents }, { onSuccess: done })} />
+        </div>
+        {save.isError && <ErrorState error={save.error} />}
+      </div>
+    </Card>
+  )
+}

@@ -324,4 +324,4 @@ known limits) are in `research/foundation-notes.md`; the exported API of every f
   `remote_model` or a `cloud` name), checks the address again at every call, and follows no redirect and no proxy; the app page gets a Content-Security-Policy that allows this
   server only. `src/server/privacy.test.ts` records every TCP connection while all read routes and AI functions are used.
 - `npm run demo` (`src/server/demo.ts`): fictional data in `data/demo`, port 4681, made new at every start.
-- Settings key `autopilot` (`src/server/insights/settings.ts`): everything off by default.
+- Settings key `autopilot` (`src/server/insights/settings.ts`): booking bank lines is off by default. Accepting small supplier invoices as a draft is on by default (up to EUR 500, every check passed, trusted supplier); from EUR 5,000 an invoice gets a high-amount warning.

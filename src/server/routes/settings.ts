@@ -71,6 +71,7 @@ const AiPatch = z.strictObject({
 
 const AutopilotPatch = z.strictObject({
   auto_book_exact: z.boolean(), auto_book_max_cents: z.int().min(0).max(1e12), reminder_after_days: z.int().min(0).max(365),
+  auto_accept_bills: z.boolean(), bill_auto_max_cents: z.int().min(0).max(1e12), bill_high_cents: z.int().min(0).max(1e12),
 } satisfies Record<keyof AutopilotSettings, z.ZodType>).partial()
 
 const BankAccountInput = z.strictObject({ name: str(80).min(1), iban: str(40).min(1), account_code: str(20).min(1).optional() })

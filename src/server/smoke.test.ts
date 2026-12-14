@@ -328,18 +328,20 @@ describe('the demo company through the API', () => {
 
   // ---- from here on the tests change the books
 
-  it('the inbox holds the seeded proposals; approving the clean bill and posting it keeps the books sound', async () => {
+  it('the inbox holds the seeded proposals; the clean bill was accepted at once, and posting it keeps the books sound', async () => {
     const pending = await api.read<ProposalView[]>('/ai/proposals?status=pending')
     const read = pending.filter((p) => p.document)
-    expect(pending).toHaveLength(5)
-    expect(read.map((p) => `${p.kind}/${p.certainty}`).sort()).toEqual(['bill/check', 'bill/sure', 'bill/unsure', 'invoice/sure'])
+    expect(pending).toHaveLength(4)
+    expect(read.map((p) => `${p.kind}/${p.certainty}`).sort()).toEqual(['bill/check', 'bill/unsure', 'invoice/sure'])
     expect(pending.every((p) => p.engine === 'rules' && p.title.nl && p.title.en && p.consequence.nl)).toBe(true)
     const documents = await api.read<DocumentView[]>('/ai/documents')
     expect(documents.map((d) => [d.status, d.progress.state, d.proposal_id != null])).toEqual(Array(4).fill(['processed', 'done', true]))
 
-    const clean = read.find((p) => p.kind === 'bill' && p.certainty === 'sure')!
-    const approved = await api.send<ProposalView>('POST', `/ai/proposals/${clean.id}/approve`, {})
-    expect(approved).toMatchObject({ status: 'approved', result_type: 'invoice' })
+    const [approved] = await api.read<ProposalView[]>('/ai/proposals?status=approved')
+    const clean = approved
+    expect(approved).toMatchObject({ kind: 'bill', certainty: 'sure', status: 'approved', result_type: 'invoice' })
+    expect(approved.evidence.some((e) => e.field === 'auto')).toBe(true)
+    expect(get<{ actor: string }>(db, "SELECT actor FROM audit_log WHERE action = 'proposal.approve' AND entity_id = ?", approved.id)?.actor).toBe('autopilot')
     const draft = await api.read<InvoiceView>(`/invoices/${approved.result_id}`)
     expect(draft).toMatchObject({ invoice: { kind: 'purchase', status: 'draft' }, source_document: { id: clean.document_id }, prepared_by: { proposal_id: clean.id } })
     expect(draft.issues.filter((i) => i.severity === 'error')).toEqual([])
@@ -395,8 +397,8 @@ describe('the demo company through the API', () => {
     expect(meta).toMatchObject({ today: AS_OF, company: { name: 'De Zevende Boon Koffiebranders B.V.' } })
     await seedInboxReady(db)
     setSetting(db, 'ai', AI_OFF)
-    expect(await api.read<ProposalView[]>('/ai/proposals?status=pending')).toHaveLength(5)
-    expect(await api.read<ProposalView[]>('/ai/proposals?status=approved')).toHaveLength(0)
+    expect(await api.read<ProposalView[]>('/ai/proposals?status=pending')).toHaveLength(4)
+    expect(await api.read<ProposalView[]>('/ai/proposals?status=approved')).toHaveLength(1) // the small clean bill, by autopilot
     expect((await api.read<Counts>('/insights/counts')).bank_open).toBeGreaterThan(40)
     await integrity()
   }, 120_000)
