@@ -311,6 +311,10 @@ function open(xml: string): { credit: boolean; root: X } {
   return { credit: !tree.Invoice, root }
 }
 
+/** Every account an e-invoice asks to be paid on, also a plain account number. Throws like parseUbl. */
+export const ublAccounts = (xml: string): string[] =>
+  list(open(xml).root.PaymentMeans).flatMap((pm) => list(pm?.PayeeFinancialAccount)).map((a) => text(a, 'ID')).filter((id) => id != null).map(normalizeIban)
+
 /**
  * Read a supplier's UBL Invoice or CreditNote, whatever namespace prefixes it uses. Amounts are returned as written:
  * a CreditNote states positive amounts, `doc_type` says it is a credit. Throws UBL_UNREADABLE for anything else.

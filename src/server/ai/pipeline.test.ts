@@ -23,6 +23,7 @@ import {
   MAX_UPLOAD_BYTES, certaintyOf, coreLine, documentBytes, documentNote, documentProgress, documentQueueIdle, enqueueDocument, getDocument, ingestDocument,
   processDocument, proposalOfDocument, queueLength, safeFilename, startDocumentQueue,
 } from './pipeline'
+import { ibansAnywhere } from './rules/invoice'
 import { writeTextPdf } from './textpdf'
 
 beforeEach(() => void (process.env.HELDER_TODAY = '2026-11-16'))
@@ -263,20 +264,20 @@ describe('credit notes and orders', () => {
   })
 })
 
-describe('e-invoices (UBL)', () => {
-  /** A posted sales invoice of the test company with a discounted line at each rate, as the UBL file Helder exports. */
-  function ownExport(f: ReturnType<typeof testDb>) {
-    const { invoice } = createInvoice(f.db, {
-      kind: 'sale', contact_id: f.customerNl, issue_date: '2026-11-10',
-      lines: [
-        { item_id: f.training, description: 'Baristatraining (per uur)', qty_milli: 3000, unit_price_fc: 85_00, discount_bp: 1000, tax_code_id: taxCodeId(f.db, 'NL-S-21') },
-        { description: 'Proefpakket koffie', qty_milli: 12_000, unit_price_fc: 3_49, discount_bp: 1000, tax_code_id: taxCodeId(f.db, 'NL-S-9') },
-      ],
-    })
-    const d = postInvoice(f.db, invoice.id)
-    return { sold: d.invoice, xml: buildUbl({ invoice: d.invoice, lines: d.lines, taxLines: d.taxLines, taxCodes: listTaxCodes(f.db), seller: getCompany(f.db), buyer: d.contact }) }
-  }
+/** A posted sales invoice of the test company with a discounted line at each rate, as the UBL file Helder exports. */
+function ownExport(f: ReturnType<typeof testDb>) {
+  const { invoice } = createInvoice(f.db, {
+    kind: 'sale', contact_id: f.customerNl, issue_date: '2026-11-10',
+    lines: [
+      { item_id: f.training, description: 'Baristatraining (per uur)', qty_milli: 3000, unit_price_fc: 85_00, discount_bp: 1000, tax_code_id: taxCodeId(f.db, 'NL-S-21') },
+      { description: 'Proefpakket koffie', qty_milli: 12_000, unit_price_fc: 3_49, discount_bp: 1000, tax_code_id: taxCodeId(f.db, 'NL-S-9') },
+    ],
+  })
+  const d = postInvoice(f.db, invoice.id)
+  return { sold: d.invoice, xml: buildUbl({ invoice: d.invoice, lines: d.lines, taxLines: d.taxLines, taxCodes: listTaxCodes(f.db), seller: getCompany(f.db), buyer: d.contact }) }
+}
 
+describe('e-invoices (UBL)', () => {
   it("reads Helder's own export back as a draft bill with the same totals, at the highest certainty", async () => {
     const { sold, xml } = ownExport(testDb())
     // the customer's own administration, which knows this supplier
@@ -610,6 +611,47 @@ describe('supplier invoices by amount (autopilot settings)', () => {
     const newIban = withSettings({ bill_auto_max_cents: 1_000_00 })
     updateContact(newIban.db, newIban.supplierNl, { iban: null })
     expect((await drop(newIban.db, 'factuur.txt', BILL.replace('IBAN NL94 BANK 0502 0304 05', 'IBAN NL91 ABNA 0417 1643 00'))).proposal).toMatchObject({ status: 'pending' })
+  })
+
+  it('does not trust details anyone can copy: a VAT number under another name, an e-mail address, a second account number', async () => {
+    const IBAN = 'IBAN NL94 BANK 0502 0304 05\n'
+    const other = (s: string) => s.replace('Branderij Van Dijk B.V.', 'Koffiehandel De Vreemde B.V.')
+    const dropped = async (text: string, email: string | null = null) => {
+      const f = withSettings({ bill_auto_max_cents: 1_000_00 })
+      if (email) updateContact(f.db, f.supplierNl, { email })
+      return (await drop(f.db, 'factuur.txt', text)).proposal
+    }
+    // confidence 95: no check objects, so it is the supplier rule that keeps these for a person
+    const waits = { status: 'pending', confidence: 95 }
+    expect(await dropped(other(BILL).replace(IBAN, ''))).toMatchObject(waits)
+    expect(await dropped(other(BILL).replace('KvK 85998877 | BTW NL859988776B01\n', 'info@vandijk.example\n').replace(IBAN, ''), 'info@vandijk.example')).toMatchObject(waits)
+    expect(await dropped(BILL + '\nBetaal voortaan op NL91 ABNA 0417 1643 00\n')).toMatchObject(waits)
+    for (const written of ['NL91  ABNA  0417  1643  00', 'nl91 abna 0417 1643 00', 'NL91.ABNA.0417.1643.00', 'NL91-ABNA-0417-1643-00', 'NL91\u00a0ABNA\u00a00417\u00a01643\u00a000', 'NL91 ABNA\n0417 1643 00', 'IBANNL91ABNA0417164300'])
+      for (const bill of [BILL, BILL.replace(IBAN, '')]) expect((await dropped(`${bill}\nBetaal voortaan op ${written}\n`))!.status, written).toBe('pending')
+    // the real supplier still goes through: without an account number, and with its own one printed twice
+    expect(await dropped(BILL.replace(IBAN, ''))).toMatchObject({ status: 'approved' })
+    expect(await dropped(BILL + '\nBetaal op NL94 BANK 0502 0304 05\n')).toMatchObject({ status: 'approved' })
+    expect(await dropped(BILL + '\nIncassant-ID: NL26ZZZ332315230000, kenmerk RF18539007547034\n')).toMatchObject({ status: 'approved' })
+    // an account in any country counts; an address that happens to read as one does not
+    expect(await dropped(BILL + '\nBetaal voortaan op TR33 0006 1005 1978 6457 8413 26\n')).toMatchObject(waits)
+    expect(ibansAnywhere('Noordkade 12, 1013 AB Amsterdam, KvK 81234567, btw-id NL812345678B01')).toEqual([])
+    expect(ibansAnywhere('BR1800360305000010009795493C1 AE070331234567890123456 FO6264600001631634')).toHaveLength(3)
+  })
+
+  it('looks at every account in an e-invoice', async () => {
+    const run = async (change: (xml: string) => string) => {
+      const { xml } = ownExport(testDb())
+      const buyer = openDb(':memory:')
+      initCompany(buyer, { ...TEST_COMPANY, name: 'Café De Gouden Lepel', company_no: '80112233', vat_id: 'NL801122338B01', iban: 'NL04BANK0417164300' })
+      createContact(buyer, { kind: 'supplier', name: TEST_COMPANY.name, vat_id: TEST_COMPANY.vat_id, iban: TEST_COMPANY.iban, default_account_id: accountByRole(buyer, 'expense_default').id })
+      return (await drop(buyer, 'factuur.xml', change(xml), 'application/xml')).proposal
+    }
+    const second = (id: string) => (xml: string) => {
+      const means = /<cac:PaymentMeans>[\s\S]*?<\/cac:PaymentMeans>/.exec(xml)![0]
+      return xml.replace(means, means + means.replace(/(<cac:PayeeFinancialAccount>\s*<cbc:ID>)[^<]*/, `$1${id}`))
+    }
+    expect(await run((xml) => xml)).toMatchObject({ status: 'approved' })
+    for (const id of ['NL91ABNA0417164300', 'nl91abna0417164300', '&#78;L91ABNA0417164300', '417164300']) expect(await run(second(id)), id).toMatchObject({ status: 'pending', confidence: 95 })
   })
 
   it('never accepts a bill with a warning, from a new supplier, or a credit note on its own', async () => {

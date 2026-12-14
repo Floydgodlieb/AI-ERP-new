@@ -19,7 +19,7 @@ import { rateOn } from '../core/fx'
 import { listTaxCodes } from '../core/masterdata'
 import { approveProposal, createProposal, type Proposal, type ProposalInput } from '../core/proposals'
 import { all, get, getSetting, run, tx, type DB } from '../db'
-import { parseUbl } from '../einvoice/ubl'
+import { parseUbl, ublAccounts } from '../einvoice/ubl'
 import { knowledgeOf } from '../insights/knowledge'
 import { autopilotSettings } from '../insights/settings'
 import { checkExtraction, type Certainty } from './checks'
@@ -27,7 +27,7 @@ import { extractInvoice } from './extract'
 import { findDuplicate, guessCostAccount, isOwnCompany, matchCustomer, matchItem, matchSupplier, normName, ownIbans, taxCodeFor, usualCostAccount, type ContactMatch, type Duplicate } from './match'
 import { withoutOwn } from './own'
 import { readDocument } from './read'
-import { datesIn, monthFirst, parseByRules, printed, readInvoice } from './rules/invoice'
+import { datesIn, ibansAnywhere, monthFirst, parseByRules, printed, readInvoice } from './rules/invoice'
 
 export const MAX_UPLOAD_BYTES = 15 * 1024 * 1024
 
@@ -247,8 +247,11 @@ export async function processDocument(db: DB, id: number, opts: ProcessOptions =
       evidence, confidence: CONFIDENCE[certaintyFrom(evidence)], engine: found.engine, document_id: id,
       dedupe_key: !order && x.number && who ? `doc:bill:${who}:${x.number.trim().toLowerCase()}` : null,
     }
+    // an attached file inside an e-invoice is a wall of letters and digits in which anything can be found
+    const accounts = () => found.engine !== 'ubl' ? ibansAnywhere(read.text)
+      : [...ublAccounts(read.text), ...ibansAnywhere(read.text.replace(/<(?:[\w.-]+:)?EmbeddedDocumentBinaryObject[^<>]*>[^<]*/g, ' '))]
     const fresh = input.dedupe_key == null || !get(db, 'SELECT 1 FROM proposals WHERE dedupe_key = ?', input.dedupe_key)
-    if (auto?.auto_accept_bills && fresh && trusted(db, match, x.party.iban) && gross != null && gross > 0 && gross <= auto.bill_auto_max_cents && certaintyFrom(evidence) === 'sure') {
+    if (auto?.auto_accept_bills && fresh && trusted(db, match, x.party, accounts) && gross != null && gross > 0 && gross <= auto.bill_auto_max_cents && certaintyFrom(evidence) === 'sure') {
       try {
         tx(db, () => approveProposal(db, createProposal(db, { ...input, evidence: [...evidence, autoAccepted(auto.bill_auto_max_cents, getCompany(db).base_currency)] }).id, undefined, 'autopilot'))
         return finish('processed', kind, null)
@@ -270,13 +273,19 @@ export async function processDocument(db: DB, id: number, opts: ProcessOptions =
 }
 
 /**
- * A supplier safe enough to accept from without a look: an active supplier recognised by more than its name, and, when
- * the document prints an IBAN, one known for this supplier. A name and a new account number could be anyone.
+ * A supplier safe enough to accept from without a look: an active supplier recognised by a number of its own, not just
+ * a name or e-mail address. Every account number on the document must be known for this supplier; without one, the name
+ * must be right as well. A name, an e-mail address and a VAT number can all be copied from a real invoice.
  */
-function trusted(db: DB, match: ContactMatch, iban: string | null | undefined): boolean {
+function trusted(db: DB, match: ContactMatch, party: ExtractedInvoice['party'], accounts: () => string[]): boolean {
   const c = match.contact
-  if (!c || !c.active || (c.kind !== 'supplier' && c.kind !== 'both') || match.by === 'name' || match.by == null) return false
-  return !iban || knowledgeOf(db, c.id).ibans.some((k) => normalizeIban(k.iban) === normalizeIban(iban))
+  if (!c || !c.active || (c.kind !== 'supplier' && c.kind !== 'both')) return false
+  if (match.by !== 'vat_id' && match.by !== 'company_no' && match.by !== 'iban') return false
+  const own = ownIbans(db) // an e-invoice may name the account it is collected from
+  const printed = [...(party.iban ? [normalizeIban(party.iban)] : []), ...accounts()].filter((i) => !own.includes(i))
+  if (!printed.length) return normName(party.name) === normName(c.name)
+  const known = knowledgeOf(db, c.id).ibans.map((k) => normalizeIban(k.iban))
+  return printed.every((i) => known.includes(i))
 }
 
 /** An amount in the base currency, or null when there is no exchange rate for it. */
